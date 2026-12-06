@@ -192,7 +192,7 @@ export const CheckoutTestPage: React.FC = () => {
       name: 'নারিকেল পুলি পিঠা (১ কেজি)',
       nameEnglish: 'Traditional Narikel Puli (1 kg)',
       weight: '1 kg',
-      price: 950,
+      price: 1090,
       originalPrice: 1150,
       image: narikelPuliImg1
     },
@@ -202,7 +202,7 @@ export const CheckoutTestPage: React.FC = () => {
       name: 'নারিকেল পুলি পিঠা (৫০০ গ্রাম)',
       nameEnglish: 'Traditional Narikel Puli (500g)',
       weight: '500g',
-      price: 499,
+      price: 590,
       originalPrice: 599,
       image: narikelPuliImg2
     },
@@ -1050,7 +1050,7 @@ export const CheckoutTestPage: React.FC = () => {
                     <h4 className="font-serif-bangla font-bold text-base text-[#3A2A1E]">
                       নারিকেল পুলি পিঠা (১ কেজি)
                     </h4>
-                    <span className="text-base font-black text-[#D85A30]">৳950</span>
+                    <span className="text-base font-black text-[#D85A30]">৳1,090</span>
                   </div>
                 </div>
               </div>

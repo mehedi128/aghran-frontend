@@ -97,7 +97,7 @@ const ADDON_PRODUCTS: AddonProduct[] = [
   { id: 'pitha-2', name: 'ফুল নকশি পিঠা', image: phulNokshiThumb, prices: { '500g': 399, '1kg': 650 } },
   { id: 'pitha-3', name: 'ঝিনুক নকশি পিঠা', image: jhinukNokshiThumb, prices: { '500g': 399, '1kg': 650 } },
   { id: 'special-narikel-naru', name: 'নারকেল নাড়ু', image: narikelNaruThumb, prices: { '500g': 550, '1kg': 999 } },
-  { id: 'pitha-4', name: 'নারিকেল পুলি পিঠা', image: narikelPuliThumb, prices: { '500g': 499, '1kg': 950 } }
+  { id: 'pitha-4', name: 'নারিকেল পুলি পিঠা', image: narikelPuliThumb, prices: { '500g': 590, '1kg': 1090 } }
 ];
 const ADDON_SIZE_LABEL: Record<AddonSize, string> = { '500g': '৫০০ গ্রাম', '1kg': '১ কেজি' };
 const addonDiscountedPrice = (price: number) => Math.round(price * (100 - ADDON_DISCOUNT_PERCENT) / 100);
