@@ -256,8 +256,8 @@ export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'special-narikel-naru',
     slug: 'special-narikel-naru',
-    nameBangla: 'স্পেশাল নারকেল নাড়ু ১ কেজি',
-    nameEnglish: 'Special Narikel Naru (1 kg)',
+    nameBangla: 'স্পেশাল নারকেল নাড়ু',
+    nameEnglish: 'Special Narikel Naru',
     category: 'pitha',
     categoryBangla: 'ঐতিহ্যবাহী মিষ্টি ও নাড়ু',
     categoryEnglish: 'Traditional Sweets & Naru',
@@ -735,48 +735,6 @@ export const INITIAL_PRODUCTS: Product[] = [
     storageAdvice: 'Store in dark amber/glass bottle away from heat.'
   },
   // ==================== COMBO OFFER PACKS ====================
-  {
-    id: 'combo-nobanno-utsab',
-    slug: 'combo-nobanno-utsab',
-    nameBangla: 'নবান্ন পিঠা উৎসব কম্বো প্যাক',
-    nameEnglish: 'নবান্ন পিঠা উৎসব কম্বো (Nobanno Pitha Grand Combo)',
-    category: 'pitha',
-    categoryBangla: 'ঐতিহ্যবাহী পিঠা',
-    categoryEnglish: 'Traditional Pitha & Combos',
-    price: 1350,
-    originalPrice: 1650,
-    discountPercentage: 18,
-    weight: 'Grand Combo Pack',
-    descriptionBangla: 'নকশী পিঠা + ঝিনুক পিঠা + সুস্বাদু নারিকেল পুলি (১০ পিস প্রতি আইটেম) ও পাবনার খাঁটি ঝোলা খেজুরের গুড় নিয়ে প্রস্তুত নবান্ন পিঠা উৎসব স্পেশাল কম্বো। সম্পূর্ণ দেশি আতপ চাল ও নির্ভেজাল খেজুর গুড়ে তৈরি।',
-    descriptionEnglish: 'Grand Nobanno celebration combo pack featuring Needle-carved Leaf Nokshi Pitha (10 pcs), Crunchy Jhinuk Pitha (10 pcs), Coconut Puli (10 pcs), and Pure Jashore Date Palm Syrup (500g).',
-    shortDescription: 'নকশী পিঠা + ঝিনুক পিঠা + নারিকেল পুলি (১০ পিস প্রতি আইটেম) ও খাঁটি খেজুরের গুড়।',
-    ingredients: [
-      'হাতে কাটা নকশী পিঠা (১০ পিস)',
-      'মুচমুচে ঝিনুক পিঠা (১০ পিস)',
-      'ঐতিহ্যবাহী নারিকেল পুলি পিঠা (১০ পিস)',
-      'পাবনার খাঁটি ঝোলা খেজুর গুড় (৫০০ গ্রাম)'
-    ],
-    features: [
-      '৪টি সেরা আইটেম এক প্যাকেজে বিশেষ সাশ্রয়ী মূল্যে',
-      '১০০% নির্ভেজাল খেজুরের গুড় ও দেশি চালের গুঁড়া',
-      'প্রিমিয়াম ফুড গ্রেড বাক্সে গিফট প্যাকিং',
-      'ক্যাশ অন ডেলিভারিতে সম্পূর্ণ নিরাপদ হোম ডেলিভারি'
-    ],
-    stockStatus: 'In Stock',
-    stockCount: 30,
-    rating: 5.0,
-    reviewCount: 94,
-    images: [
-      nokshiPithaImage1,
-      nokshiPithaImage2
-    ],
-    isFeatured: true,
-    isTopSeller: true,
-    badge: 'জনপ্রিয় কম্বো',
-    origin: 'Aghran Heritage Village Kitchen',
-    shelfLife: '20 Days',
-    storageAdvice: 'Keep in an airtight box in a cool and dry place.'
-  },
 
   {
     id: 'combo-royal-heritage',
