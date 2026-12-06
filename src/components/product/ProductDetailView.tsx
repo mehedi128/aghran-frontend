@@ -7,6 +7,7 @@ import {
 import { useStore } from '../../context/StoreContext';
 import { ProductCard } from './ProductCard';
 import { trackViewContent } from '../../services/facebookTrackingService';
+import { getDefaultVariantIndex } from '../../utils/variant';
 
 export const ProductDetailView: React.FC = () => {
   const {
@@ -44,20 +45,6 @@ export const ProductDetailView: React.FC = () => {
         setTimeout(() => setIsCopied(false), 2500);
       });
     }
-  };
-
-  // Helper to find default variant index (prefer 1kg if available)
-  const getDefaultVariantIndex = (p: typeof products[0] | undefined) => {
-    if (!p?.variants || p.variants.length === 0) return 0;
-    const idx = p.variants.findIndex(v =>
-      v.name.toLowerCase().replace(/\s+/g, '').includes('1kg') ||
-      v.weight?.toLowerCase().replace(/\s+/g, '').includes('1kg') ||
-      v.name.includes('১ কেজি') ||
-      v.weight?.includes('১ কেজি') ||
-      v.name.toLowerCase().includes('1 kg') ||
-      v.weight?.toLowerCase().includes('1 kg')
-    );
-    return idx !== -1 ? idx : 0;
   };
 
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);

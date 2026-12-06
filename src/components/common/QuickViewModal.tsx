@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Star, ShoppingBag, Zap, Heart, ShieldCheck, Truck, Check } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
+import { getDefaultVariantIndex } from '../../utils/variant';
 
 export const QuickViewModal: React.FC = () => {
   const {
@@ -17,19 +18,10 @@ export const QuickViewModal: React.FC = () => {
   const [selectedVariantIndex, setSelectedVariantIndex] = useState(0);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
-  // Set default variant to 1kg on product change
+  // Set the default variant (1kg, or 500g for some products) on product change
   React.useEffect(() => {
     if (quickViewProduct?.variants) {
-      const idx = quickViewProduct.variants.findIndex(v =>
-        v.name.toLowerCase().includes('1kg') ||
-        v.weight.toLowerCase().includes('1kg') ||
-        v.name.includes('১ কেজি')
-      );
-      if (idx !== -1) {
-        setSelectedVariantIndex(idx);
-      } else {
-        setSelectedVariantIndex(0);
-      }
+      setSelectedVariantIndex(getDefaultVariantIndex(quickViewProduct));
     }
   }, [quickViewProduct]);
 

@@ -2,6 +2,7 @@ import React from 'react';
 import { ShoppingCart, Flame, ArrowRight, Zap } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { Product } from '../../types';
+import { getDefaultVariant } from '../../utils/variant';
 
 export const TopSellingCarousel: React.FC = () => {
   const { products, addToCart, buyNow, navigateTo } = useStore();
@@ -25,14 +26,8 @@ export const TopSellingCarousel: React.FC = () => {
         {/* 2x2 Grid Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {topSellers.map((product) => {
-            // Find 1kg variant if available for initial price display
-            const variant1kg = product.variants?.find(v => 
-              v.name.toLowerCase().includes('1kg') || 
-              v.weight.toLowerCase().includes('1kg') ||
-              v.name.includes('১ কেজি')
-            );
-            
-            const displayVariant = variant1kg || product.variants?.[0];
+            // Variant shown first (1kg, or 500g for some products)
+            const displayVariant = getDefaultVariant(product);
             const displayPrice = displayVariant ? displayVariant.price : product.price;
             const displayOriginalPrice = displayVariant?.originalPrice || product.originalPrice;
             const savings = displayOriginalPrice && displayOriginalPrice > displayPrice 

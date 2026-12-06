@@ -266,8 +266,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     discountPercentage: 13,
     weight: '1 kg',
     variants: [
-      { id: 'v-naru-1kg', name: '১ কেজি', weight: '1 kg', price: 999, originalPrice: 1150, inStock: true },
-      { id: 'v-naru-500g', name: '৫০০ গ্রাম', weight: '500g', price: 550, originalPrice: 650, inStock: true }
+      { id: 'v-naru-500g', name: '৫০০ গ্রাম', weight: '500g', price: 550, originalPrice: 650, inStock: true },
+      { id: 'v-naru-1kg', name: '১ কেজি', weight: '1 kg', price: 999, originalPrice: 1150, inStock: true }
     ],
     descriptionBangla: 'ঘরোয়া স্বাদ ও ঐতিহ্যের ছোঁয়ায় তৈরি খাঁটি নারকেল ও নির্ভেজাল গুড়ে প্রস্তুত আমাদের স্পেশাল নারকেল নাড়ু। সম্পূর্ণ ঘরোয়া পরিবেশে কোনো প্রকার কেমিক্যাল বা কৃত্রিম রঙ ছাড়া শতভাগ স্বাস্থ্যসম্মত উপায়ে তৈরি। মুখে দিলেই পাবেন খাঁটি নারকেলের মিষ্টি সুবাস ও পারফেক্ট স্বাদ। প্রতিদিনের মিষ্টি মুখ কিংবা উৎসব-আপ্যায়নে অতুলনীয়!',
     descriptionEnglish: 'Authentic traditional handmade Narikel Naru (sweet coconut balls) crafted with 100% pure fresh grated coconut and premium date/cane jaggery with sesame seeds. 100% homemade taste with no artificial colors or preservatives.',
@@ -450,8 +450,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     variants: [
       { id: 'v1', name: '500g', weight: '500g', price: 590, originalPrice: 599, inStock: true },
       { id: 'v2', name: '1kg', weight: '1kg', price: 1090, originalPrice: 1150, inStock: true },
-      { id: 'v3', name: '2kg', weight: '2kg', price: 1799, originalPrice: 2100, inStock: true },
-      { id: 'v4', name: '3kg', weight: '3kg', price: 2599, originalPrice: 2999, inStock: true }
+      { id: 'v3', name: '2kg', weight: '2kg', price: 2090, originalPrice: 2100, inStock: true }
     ],
     descriptionBangla: 'ভাজা নারিকেলের লোভনীয় পুর ও খাঁটি খেজুরের গুড়ে প্রস্তুত নরম সুস্বাদু ঐতিহ্যবাহী নারিকেল পুলি পিঠা। চালের নরম খোলসের ভেতরে রসালো নারিকেল ও এলাচের সুবাস মন ভরিয়ে দেয়।',
     descriptionEnglish: 'Authentic Bengali Narikel Puli dumplings stuffed with a rich, caramelized filling of grated fresh coconut, roasted sesame, and pure date palm jaggery.',

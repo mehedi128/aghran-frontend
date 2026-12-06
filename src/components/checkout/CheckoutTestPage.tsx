@@ -180,7 +180,7 @@ export const CheckoutTestPage: React.FC = () => {
       name: 'নারিকেল পুলি পিঠা (২ কেজি)',
       nameEnglish: 'Traditional Narikel Puli (2 kg)',
       weight: '2 kg',
-      price: 1799,
+      price: 2090,
       originalPrice: 2100,
       image: narikelPuliImg1,
       badge: '🚚 ফ্রি ডেলিভারি',

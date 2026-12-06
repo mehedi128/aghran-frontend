@@ -2,6 +2,7 @@ import React from 'react';
 import { ShoppingBag, Heart, Eye, Zap, Truck } from 'lucide-react';
 import { Product } from '../../types';
 import { useStore } from '../../context/StoreContext';
+import { getDefaultVariant } from '../../utils/variant';
 
 interface ProductCardProps {
   product: Product;
@@ -20,15 +21,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const isFavorited = isInWishlist(product.id);
   const isOutOfStock = product.stockStatus === 'Stock Out';
 
-  // Find 1kg variant if available for initial price display
-  const variant1kgIndex = product.variants?.findIndex(v => 
-    v.name.toLowerCase().includes('1kg') || 
-    v.weight.toLowerCase().includes('1kg') ||
-    v.name.includes('১ কেজি')
-  );
-  const defaultVariant = (variant1kgIndex !== undefined && variant1kgIndex >= 0 && product.variants)
-    ? product.variants[variant1kgIndex]
-    : product.variants?.[0];
+  // Variant shown first (1kg, or 500g for some products)
+  const defaultVariant = getDefaultVariant(product);
 
   const displayPrice = defaultVariant ? defaultVariant.price : product.price;
   const displayOriginalPrice = defaultVariant?.originalPrice || product.originalPrice;
