@@ -11,8 +11,6 @@ import {
   ArrowUpRight, 
   Lock,
   ShoppingBag,
-  X,
-  Images,
   Gift,
   Heart
 } from 'lucide-react';
@@ -32,11 +30,14 @@ import jhinukNokshiImg from '../../assets/images/jn0.png';
 import puliPithaImg from '../../assets/images/narikel_puli_pitha_1.jpg';
 import puliPithaImg2 from '../../assets/images/narikel_puli_pitha_2.jpg';
 import narikelNaruImg from '../../assets/images/narikel-naru.png';
+import puliNaru1kgPreviewImg from '../../assets/images/puli_naru_1kg_preview.jpg';
+import puliNaru500gPreviewImg from '../../assets/images/puli_naru_500g_preview.jpg';
+import utsab1kgPreviewImg from '../../assets/images/utsab_combo_1kg_preview.jpg';
+import utsab2kgPreviewImg from '../../assets/images/utsab_combo_2kg_preview.jpg';
 
 // Gallery Real Photos (nkp folder)
 import nkp001Img from '../../assets/images/nkp/nkp001.jpg';
 import nkp003Img from '../../assets/images/nkp/nkp003.jpg';
-import nkp005Img from '../../assets/images/nkp/nkp005.jpg';
 import nkp006Img from '../../assets/images/nkp/nkp006.jpg';
 
 // Clean SVG WhatsApp Icon
@@ -79,7 +80,7 @@ export const UtsabComboLandingPage: React.FC = () => {
       price: 1099,
       originalPrice: 1250,
       savings: 151,
-      image: utsabComboImg,
+      image: utsab1kgPreviewImg,
       badge: '🚚 ফ্রি হোম ডেলিভারি',
       freeDelivery: true,
       highlight: true
@@ -95,7 +96,7 @@ export const UtsabComboLandingPage: React.FC = () => {
       price: 1999,
       originalPrice: 2500,
       savings: 501,
-      image: utsabComboImg,
+      image: utsab2kgPreviewImg,
       badge: '🚚 ফ্রি হোম ডেলিভারি',
       freeDelivery: true,
       highlight: true
@@ -116,29 +117,34 @@ export const UtsabComboLandingPage: React.FC = () => {
       freeDelivery: true
     },
     {
-      id: 'opt-combo-1kg',
-      productId: 'pitha-combo-pack',
-      name: 'নকশি ও ঝিনুক স্পেশাল কম্বো (১ কেজি)',
-      nameEnglish: 'Nokshi & Jhinuk Special Combo (1 kg)',
-      description: 'নকশি ৫০০ গ্রাম + ঝিনুক ৫০০ গ্রাম (মোট ১ কেজি)',
+      id: 'opt-puli-naru-1kg',
+      productId: 'pitha-4',
+      name: 'নারিকেল পুলি ও নাড়ু কম্বো (১ কেজি)',
+      nameEnglish: 'Narikel Puli & Naru Combo (1 kg)',
+      description: 'নারিকেল পুলি ৫০০ গ্রাম + নারিকেল নাড়ু ৫০০ গ্রাম (মোট ১ কেজি)',
       weight: '1 kg',
       weightKg: 1,
-      price: 650,
-      originalPrice: 850,
+      price: 1299,
+      originalPrice: 1499,
       savings: 200,
-      image: nokshiJhinukComboImg
+      image: puliNaru1kgPreviewImg,
+      badge: '🚚 ফ্রি ডেলিভারি',
+      freeDelivery: true
     },
     {
-      id: 'opt-nokshi-1kg',
-      productId: 'pitha-1',
-      name: 'হাতে কাটা নকশি পিঠা (১ কেজি)',
-      nameEnglish: 'Nokshi Pitha (1 kg)',
-      weight: '1 kg',
-      weightKg: 1,
-      price: 650,
+      id: 'opt-puli-naru-500g',
+      productId: 'pitha-4',
+      name: 'নারিকেল পুলি ও নাড়ু কম্বো (৫০০ গ্রাম)',
+      nameEnglish: 'Narikel Puli & Naru Combo (500 g)',
+      description: 'নারিকেল পুলি ২৫০ গ্রাম + নারিকেল নাড়ু ২৫০ গ্রাম (মোট ৫০০ গ্রাম)',
+      weight: '500g',
+      weightKg: 0.5,
+      price: 690,
       originalPrice: 799,
-      savings: 149,
-      image: pataNokshiImg1
+      savings: 109,
+      image: puliNaru500gPreviewImg,
+      badge: '🚚 ফ্রি ডেলিভারি',
+      freeDelivery: true
     }
   ], []);
 
@@ -148,7 +154,6 @@ export const UtsabComboLandingPage: React.FC = () => {
   });
 
   // Lightbox Modal Image State
-  const [selectedGalleryImg, setSelectedGalleryImg] = useState<string | null>(null);
 
   // 24-Hour Rolling Countdown Timer (Nokshi Pitha style)
   const calculateTimeLeft = () => {
@@ -268,17 +273,8 @@ export const UtsabComboLandingPage: React.FC = () => {
     return activeSelectedList.reduce((sum, item) => sum + (item.price * item.quantity), 0);
   }, [activeSelectedList]);
 
-  // Total weight
-  const totalWeightKg = useMemo(() => {
-    return activeSelectedList.reduce((sum, item) => sum + (item.weightKg * item.quantity), 0);
-  }, [activeSelectedList]);
-
-  // Free delivery logic: Utsab Combo packages (1kg or 2kg) have 100% Free Delivery!
-  const isFreeDeliveryQualified = useMemo(() => {
-    const hasUtsabCombo = activeSelectedList.some(item => item.id === 'opt-utsab-1kg' || item.id === 'opt-utsab-2kg');
-    if (hasUtsabCombo) return true;
-    return totalWeightKg >= 2;
-  }, [activeSelectedList, totalWeightKg]);
+  // Free delivery logic: every package on this page has free home delivery
+  const isFreeDeliveryQualified = activeSelectedList.length > 0;
 
   const shippingFee = useMemo(() => {
     if (activeSelectedList.length === 0) return 0;
@@ -399,16 +395,6 @@ export const UtsabComboLandingPage: React.FC = () => {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Gallery items
-  const galleryItems = [
-    { src: utsabComboImg, title: 'উৎসব কম্বো প্যাক (১ কেজি)' },
-    { src: pataNokshiImg1, title: 'হাতে কাটা নকশি পিঠা (২৫০ গ্রাম)' },
-    { src: jhinukNokshiImg, title: 'মচমচে মিষ্টি ঝিনুক পিঠা (২৫০ গ্রাম)' },
-    { src: puliPithaImg, title: 'নারিকেল পুরে ভরা পুলি পিঠা (২৫০ গ্রাম)' },
-    { src: narikelNaruImg, title: 'খাঁটি গুড়ের নারিকেল নাড়ু (২৫০ গ্রাম)' },
-    { src: nkp005Img, title: 'তাজা ও পরিষ্কার কিচেনে হাতে প্রস্তুত' }
-  ];
-
   return (
     <div className="min-h-screen bg-[#FAF6EE] text-[#3A2A1E] font-bangla pb-20 selection:bg-[#FAC775] selection:text-[#3A2A1E]">
       
@@ -418,13 +404,16 @@ export const UtsabComboLandingPage: React.FC = () => {
         {/* 1. TOP NOTICE & INSTRUCTIONS BANNER (EXACT NOKSHI PITHA STYLE) */}
         <div className="text-center space-y-4">
           
-          {/* Highlighted Yellow/Gold Trust Banner */}
-          <div className="bg-gradient-to-r from-[#FFF9E6] via-[#FFF3CC] to-[#FFF9E6] border-2 border-[#E59E27] rounded-2xl p-4 sm:p-6 text-center shadow-md max-w-4xl mx-auto">
-            <p className="text-lg sm:text-2xl md:text-3xl font-serif-bangla text-[#3A2A1E] leading-snug">
-              <span className="bg-[#FFE066] text-[#7A270D] px-4 py-2 sm:px-6 sm:py-2.5 rounded-2xl font-black inline-block shadow-sm">
-                🔥 অর্ডারের পর ফ্রেশ ভেজে দেওয়া হয় • কোনো খোলা বা পোড়া তেল ব্যবহার করা হয় না
-              </span>
-            </p>
+          {/* Highlighted Offer Banner */}
+          <div className="relative max-w-3xl mx-auto rounded-3xl p-[3px] bg-gradient-to-r from-[#E59E27] via-[#FFE066] to-[#E59E27] shadow-xl">
+            <div className="rounded-[22px] bg-gradient-to-br from-[#1B5E20] via-[#2E7D32] to-[#1B5E20] px-4 py-5 sm:px-8 sm:py-7 text-center space-y-3 sm:space-y-4">
+              <p className="font-serif-bangla font-black leading-snug text-2xl sm:text-4xl md:text-5xl text-white drop-shadow-md">
+                🎉 এক প্যাকে <span className="text-[#FFE066]">৪ রকমের</span> পিঠার আনন্দ
+              </p>
+              <p className="inline-flex items-center gap-2 bg-[#D32F2F] text-white font-serif-bangla font-black text-lg sm:text-2xl md:text-3xl px-5 py-2 sm:px-7 sm:py-2.5 rounded-full shadow-lg ring-2 ring-white/70 animate-pulse">
+                🚚 সারা বাংলাদেশে <span className="text-[#FFE066]">ফ্রি</span> হোম ডেলিভারি
+              </p>
+            </div>
           </div>
 
           {/* Utsab Combo Featured Image Banner */}
@@ -434,10 +423,6 @@ export const UtsabComboLandingPage: React.FC = () => {
               alt="উৎসব কম্বো প্যাক ১ কেজি - ফ্রি হোম ডেলিভারি" 
               className="w-full h-auto object-cover rounded-3xl group-hover:scale-102 transition-transform duration-500"
             />
-            <div className="absolute top-3 left-3 bg-[#1B5E20] text-white text-xs sm:text-sm font-black font-serif-bangla px-3.5 py-1 rounded-full shadow-md border border-[#81C784]/70 flex items-center gap-1.5">
-              <Truck className="w-4 h-4 text-yellow-300" />
-              <span>🚚 সারা দেশে ফ্রি হোম ডেলিভারি</span>
-            </div>
             <div className="absolute bottom-3 right-3 bg-black/70 text-white text-xs sm:text-sm font-black px-3 py-1 rounded-xl backdrop-blur-xs font-serif-bangla shadow-md">
               ৪টি পিঠার ১ কেজি সমাহার
             </div>
@@ -572,36 +557,6 @@ export const UtsabComboLandingPage: React.FC = () => {
                   </span>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* PHOTO GALLERY SECTION (2 COLUMNS - 4/6 ASPECT RATIO) */}
-          <div className="max-w-3xl mx-auto space-y-4 pt-6">
-            <div className="flex items-center justify-center gap-2 text-base sm:text-lg md:text-xl font-bold font-serif-bangla text-[#3A2A1E]">
-              <Images className="w-5 h-5 text-[#D85A30]" />
-              <span>আমাদের উৎসব কম্বো প্যাকের অরিজিনাল ছবির গ্যালারি</span>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-4">
-              {galleryItems.map((item, idx) => (
-                <div 
-                  key={idx}
-                  onClick={() => setSelectedGalleryImg(item.src)}
-                  className="group relative overflow-hidden rounded-2xl bg-white border-2 border-[#D85A30]/25 shadow-md aspect-[4/5] cursor-pointer active:scale-95 transition-all duration-300 hover:shadow-xl hover:border-[#D85A30]/50"
-                >
-                  <img 
-                    src={item.src} 
-                    alt={item.title} 
-                    className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2.5 sm:p-3 text-center">
-                    <p className="text-white font-serif-bangla font-bold text-xs sm:text-sm drop-shadow-md">
-                      {item.title}
-                    </p>
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
 
@@ -915,7 +870,7 @@ export const UtsabComboLandingPage: React.FC = () => {
 
                 {!isFreeDeliveryQualified && (
                   <p className="text-[11px] text-[#888780] font-serif-bangla mt-2 flex items-center gap-1">
-                    <span>💡 উৎসব কম্বো প্যাক (১ কেজি বা ২ কেজি) অর্ডার করলেই পাচ্ছেন সম্পূর্ণ ফ্রি হোম ডেলিভারি!</span>
+                    <span>💡 যেকোনো প্যাকেজ অর্ডার করলেই পাচ্ছেন সম্পূর্ণ ফ্রি হোম ডেলিভারি!</span>
                   </p>
                 )}
               </div>
@@ -1130,32 +1085,6 @@ export const UtsabComboLandingPage: React.FC = () => {
           </button>
         </div>
 
-        {/* IMAGE PREVIEW LIGHTBOX MODAL */}
-        {selectedGalleryImg && (
-          <div 
-            className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 backdrop-blur-md animate-fade-in"
-            onClick={() => setSelectedGalleryImg(null)}
-          >
-            <div 
-              className="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl p-2.5"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button 
-                type="button"
-                onClick={() => setSelectedGalleryImg(null)}
-                className="absolute top-4 right-4 bg-black/70 hover:bg-black text-white p-2 rounded-full z-10 transition-colors shadow-md cursor-pointer"
-                aria-label="Close"
-              >
-                <X className="w-5 h-5" />
-              </button>
-              <img 
-                src={selectedGalleryImg} 
-                alt="পিঠার ছবি" 
-                className="w-full h-auto rounded-2xl object-cover max-h-[80vh]" 
-              />
-            </div>
-          </div>
-        )}
 
       </div>
     </div>
