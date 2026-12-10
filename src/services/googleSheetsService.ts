@@ -17,8 +17,8 @@ const CHALER_GURA_GOOGLE_SHEETS_URL =
   'https://script.google.com/macros/s/AKfycbxu9icby0Wywp6gOBp_vpnPdHoRybQ7nzNLO_b5GZjIub6m_JlnVDG-1rxY8G_avRKG/exec';
 
 const UTSAB_COMBO_GOOGLE_SHEETS_URL = 
-  import.meta.env.VITE_UTSAB_COMBO_GOOGLE_SHEETS_URL || 
-  NOKSHI_GOOGLE_SHEETS_URL;
+  import.meta.env.VITE_UTSAB_COMBO_GOOGLE_SHEETS_URL ||
+  'https://script.google.com/macros/s/AKfycbzS1XVGFVfJw48ZaqnKyCWZ7mchUTSEttb0R-Gfmz3juh5lk29EEoMkrtYmEyaKeFBpCQ/exec';
 
 export interface GoogleSheetOrderPayload {
   orderNumber: string;

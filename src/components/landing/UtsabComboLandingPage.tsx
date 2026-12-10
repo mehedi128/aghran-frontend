@@ -400,8 +400,8 @@ export const UtsabComboLandingPage: React.FC = () => {
         };
       });
 
-      // Global sequential Order ID: AGH-U001, AGH-U002...
-      const customOrderId = await getNextOrderNumber('U');
+      // Global sequential Order ID: AGH-UC001, AGH-UC002...
+      const customOrderId = await getNextOrderNumber('UC');
 
       const createdOrder = placeOrder({
         items: orderCartItems,

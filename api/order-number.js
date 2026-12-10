@@ -1,5 +1,5 @@
 // Vercel Serverless Function: global sequential order numbers.
-// Format: AGH-<source letter><serial>, e.g. AGH-N001, AGH-C014, AGH-U102, AGH-W007.
+// Format: AGH-<source code><serial>, e.g. AGH-N001, AGH-C014, AGH-UC102, AGH-W007.
 // The counter lives in Upstash Redis (atomic INCR), so every customer gets the next
 // number and two orders can never get the same one.
 //
@@ -8,8 +8,9 @@
 
 import { isAllowedOrigin } from './_origin.js';
 
-// N = Nokshi Pitha landing, C = Chaler Gura landing, U = Utsab Combo landing, W = main website checkout
-const SOURCES = new Set(['N', 'C', 'U', 'W']);
+// N = Nokshi Pitha landing, C = Chaler Gura landing, UC = Utsab Combo landing, W = main website checkout.
+// U is the old Utsab Combo source (AGH-U001...), kept so pages cached before the switch still work.
+const SOURCES = new Set(['N', 'C', 'U', 'UC', 'W']);
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {

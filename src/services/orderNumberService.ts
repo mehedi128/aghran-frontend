@@ -1,6 +1,7 @@
 // Gets the next global sequential order number from the /api/order-number server function.
-// N = Nokshi Pitha landing, C = Chaler Gura landing, U = Utsab Combo landing, W = main website checkout
-export type OrderSource = 'N' | 'C' | 'U' | 'W';
+// N = Nokshi Pitha landing, C = Chaler Gura landing, UC = Utsab Combo landing, W = main website checkout
+// (U = old Utsab Combo source, before AGH-UC001; still accepted by the API)
+export type OrderSource = 'N' | 'C' | 'UC' | 'W';
 
 /**
  * Returns e.g. "AGH-N001". If the server cannot be reached (offline, local `vite dev`
