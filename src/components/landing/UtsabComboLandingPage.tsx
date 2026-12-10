@@ -18,7 +18,6 @@ import { useStore } from '../../context/StoreContext';
 import { getNextOrderNumber } from '../../services/orderNumberService';
 import { normalizeBdPhone, isValidBdMobile } from '../../utils/phone';
 import { ProductVariant, CartItem, OrderCustomerInfo } from '../../types';
-import { TESTIMONIALS } from '../../data/products';
 import { sendUtsabComboOrderToGoogleSheet } from '../../services/googleSheetsService';
 import { trackLandingEvent } from '../../services/facebookTrackingService';
 
@@ -39,6 +38,14 @@ import utsab2kgPreviewImg from '../../assets/images/utsab_combo_2kg_preview.jpg'
 import nkp001Img from '../../assets/images/nkp/nkp001.jpg';
 import nkp003Img from '../../assets/images/nkp/nkp003.jpg';
 import nkp006Img from '../../assets/images/nkp/nkp006.jpg';
+
+// Brand logo
+import aghranLogoImg from '../../assets/images/aghran_logo_full.png';
+
+// Real customer review screenshots
+import reviewMessengerImg from '../../assets/images/utsab-reviews/review_messenger.jpg';
+import reviewWhatsappImg from '../../assets/images/utsab-reviews/review_whatsapp.jpg';
+import reviewFacebookImg from '../../assets/images/utsab-reviews/review_facebook.jpg';
 
 // Clean SVG WhatsApp Icon
 const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = "w-4 h-4" }) => (
@@ -560,6 +567,42 @@ export const UtsabComboLandingPage: React.FC = () => {
             </div>
           </div>
 
+          {/* REAL CUSTOMER REVIEW SCREENSHOTS SECTION */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#D85A30]/20 space-y-6 shadow-sm mt-6">
+            <div className="text-center space-y-1.5">
+              <div className="inline-flex items-center gap-1.5 bg-[#FAF6EE] text-[#D85A30] text-xs font-black px-3.5 py-1 rounded-full border border-[#D85A30]/20">
+                <Star className="w-3.5 h-3.5 fill-[#D85A30] text-[#D85A30]" />
+                <span>গ্রাহকদের মূল্যবান প্রতিক্রিয়া (Customer Reviews)</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-black font-serif-bangla text-[#3A2A1E]">
+                আমাদের উৎসব কম্বো খেয়ে সম্মানিত গ্রাহকরা যা বলছেন
+              </h2>
+              <p className="text-xs sm:text-sm text-[#888780] font-serif-bangla max-w-lg mx-auto">
+                সারা দেশ থেকে শত শত পরিবার অঘ্রাণের খাঁটি পিঠার স্বাদ গ্রহণ করেছেন।
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 pt-2 items-start">
+              {[
+                { src: reviewMessengerImg, alt: 'মেসেঞ্জারে গ্রাহকের রিভিউ' },
+                { src: reviewWhatsappImg, alt: 'হোয়াটসঅ্যাপে গ্রাহকের রিভিউ' },
+                { src: reviewFacebookImg, alt: 'ফেসবুকে গ্রাহকের রিকমেন্ডেশন' }
+              ].map((r) => (
+                <div
+                  key={r.alt}
+                  className="bg-[#FAF6EE]/60 rounded-2xl p-2 border border-[#D85A30]/15 hover:shadow-md transition-shadow"
+                >
+                  <img
+                    src={r.src}
+                    alt={r.alt}
+                    loading="lazy"
+                    className="w-full h-auto rounded-xl"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Simple Instruction Text */}
           <h1 className="text-lg sm:text-xl md:text-2xl font-bold font-serif-bangla text-[#3A2A1E] leading-relaxed max-w-3xl mx-auto px-2 pt-4">
             অর্ডার করতে নিচের ফর্মে আপনার নাম, পূর্ণ ঠিকানা এবং মোবাইল নং লিখুন। তারপর নিচে <span className="text-[#B84218] font-black">অর্ডার কনফার্ম করুন</span> বাটনে ক্লিক করুন। আপনার অর্ডারটি সঠিকভাবে সম্পন্ন হবে। যদি এখানে অর্ডার করতে না পারেন আমাদের পেজের ইনবক্সে নক করুন অথবা কল করুন
@@ -987,76 +1030,14 @@ export const UtsabComboLandingPage: React.FC = () => {
           </div>
         </form>
 
-        {/* CUSTOMER REVIEWS & TESTIMONIALS SECTION */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#D85A30]/20 space-y-6 shadow-sm">
-          <div className="text-center space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 bg-[#FAF6EE] text-[#D85A30] text-xs font-black px-3.5 py-1 rounded-full border border-[#D85A30]/20">
-              <Star className="w-3.5 h-3.5 fill-[#D85A30] text-[#D85A30]" />
-              <span>গ্রাহকদের মূল্যবান প্রতিক্রিয়া (Customer Reviews)</span>
-            </div>
-            <h3 className="text-xl sm:text-2xl font-bold font-serif-bangla text-[#3A2A1E]">
-              আমাদের উৎসব কম্বো খেয়ে সম্মানিত গ্রাহকরা যা বলছেন
-            </h3>
-            <p className="text-xs sm:text-sm text-[#888780] font-serif-bangla max-w-lg mx-auto">
-              সারা দেশ থেকে শত শত পরিবার অঘ্রাণের খাঁটি পিঠার স্বাদ গ্রহণ করেছেন।
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {TESTIMONIALS.map((t) => (
-              <div
-                key={t.id}
-                className="bg-[#FAF6EE]/60 rounded-2xl p-4 sm:p-5 border border-[#D85A30]/15 flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow"
-              >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center text-amber-500">
-                      {[...Array(t.rating)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                      ))}
-                    </div>
-                    <span className="text-[10px] text-[#639922] bg-[#E8F5E9] px-2 py-0.5 rounded-full font-bold flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3" />
-                      ভেরিফাইড ক্রেতা
-                    </span>
-                  </div>
-
-                  <p className="text-xs sm:text-[13px] font-serif-bangla text-[#3A2A1E] leading-relaxed italic">
-                    "{t.commentBangla || t.comment}"
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-3 pt-3 border-t border-[#D85A30]/10">
-                  {t.avatarUrl ? (
-                    <img
-                      src={t.avatarUrl}
-                      alt={t.authorBangla || t.author}
-                      className="w-10 h-10 rounded-full object-cover border border-[#D85A30]/20 shrink-0"
-                    />
-                  ) : (
-                    <div className="w-10 h-10 rounded-full bg-[#D85A30]/10 text-[#D85A30] font-bold flex items-center justify-center text-xs shrink-0">
-                      {(t.authorBangla || t.author).charAt(0)}
-                    </div>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <h4 className="text-xs sm:text-sm font-bold text-[#3A2A1E] font-serif-bangla truncate">
-                      {t.authorBangla || t.author}
-                    </h4>
-                    <p className="text-[11px] text-[#888780] truncate">
-                      {t.location}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* FOOTER SECTION */}
         <footer className="mt-8 py-5 px-4 text-center bg-[#FFF5EB] border border-[#D85A30]/25 rounded-2xl shadow-sm">
-          <p className="text-base sm:text-lg font-bold font-serif-bangla text-[#D85A30]">
-            Aghran - অঘ্রাণ
-          </p>
+          <img
+            src={aghranLogoImg}
+            alt="Aghran - অঘ্রাণ"
+            loading="lazy"
+            className="h-12 sm:h-14 w-auto mx-auto mb-5"
+          />
           <p className="text-xs sm:text-sm text-[#3A2A1E]/80 font-medium font-serif-bangla mt-1">
             © {new Date().getFullYear()} All rights reserved.
           </p>
