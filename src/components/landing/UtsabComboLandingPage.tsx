@@ -12,7 +12,9 @@ import {
   Lock,
   ShoppingBag,
   Gift,
-  Heart
+  Heart,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { getNextOrderNumber } from '../../services/orderNumberService';
@@ -159,6 +161,42 @@ export const UtsabComboLandingPage: React.FC = () => {
   const [selectedItems, setSelectedItems] = useState<{ [pkgId: string]: number }>({
     'opt-utsab-1kg': 1
   });
+
+  // Customer review screenshot carousel
+  const reviewSlides = [
+    { src: reviewMessengerImg, alt: 'মেসেঞ্জারে গ্রাহকের রিভিউ' },
+    { src: reviewWhatsappImg, alt: 'হোয়াটসঅ্যাপে গ্রাহকের রিভিউ' },
+    { src: reviewFacebookImg, alt: 'ফেসবুকে গ্রাহকের রিকমেন্ডেশন' }
+  ];
+  // Slides visible at once: 2 on phones, 3 from the sm breakpoint (tablet/desktop) up
+  const getReviewsPerView = () =>
+    typeof window !== 'undefined' && window.matchMedia('(min-width: 640px)').matches ? 3 : 2;
+  const [reviewsPerView, setReviewsPerView] = useState(getReviewsPerView);
+  const [reviewIndex, setReviewIndex] = useState(0);
+  const [reviewTouchX, setReviewTouchX] = useState<number | null>(null);
+  const reviewPositions = Math.max(1, reviewSlides.length - reviewsPerView + 1);
+  const goToReview = (i: number) => {
+    setReviewIndex(((i % reviewPositions) + reviewPositions) % reviewPositions);
+  };
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 640px)');
+    const onChange = () => setReviewsPerView(getReviewsPerView());
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  // Keep the index valid when the number of visible slides changes
+  useEffect(() => {
+    if (reviewIndex >= reviewPositions) setReviewIndex(0);
+  }, [reviewPositions, reviewIndex]);
+
+  // Auto-advance every 4s when there is something to slide; restarts after any manual change
+  useEffect(() => {
+    if (reviewPositions <= 1) return;
+    const t = setTimeout(() => goToReview(reviewIndex + 1), 4000);
+    return () => clearTimeout(t);
+  }, [reviewIndex, reviewPositions]);
 
   // Lightbox Modal Image State
 
@@ -582,24 +620,66 @@ export const UtsabComboLandingPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 pt-2 items-start">
-              {[
-                { src: reviewMessengerImg, alt: 'মেসেঞ্জারে গ্রাহকের রিভিউ' },
-                { src: reviewWhatsappImg, alt: 'হোয়াটসঅ্যাপে গ্রাহকের রিভিউ' },
-                { src: reviewFacebookImg, alt: 'ফেসবুকে গ্রাহকের রিকমেন্ডেশন' }
-              ].map((r) => (
+            <div
+              className="relative pt-2"
+              onTouchStart={(e) => setReviewTouchX(e.touches[0].clientX)}
+              onTouchEnd={(e) => {
+                if (reviewTouchX === null) return;
+                const dx = e.changedTouches[0].clientX - reviewTouchX;
+                if (Math.abs(dx) > 40) goToReview(reviewIndex + (dx < 0 ? 1 : -1));
+                setReviewTouchX(null);
+              }}
+            >
+              <div className="overflow-hidden rounded-2xl">
                 <div
-                  key={r.alt}
-                  className="bg-[#FAF6EE]/60 rounded-2xl p-2 border border-[#D85A30]/15 hover:shadow-md transition-shadow"
+                  className="flex transition-transform duration-500 ease-out"
+                  style={{ transform: `translateX(-${(reviewIndex * 100) / reviewsPerView}%)` }}
                 >
-                  <img
-                    src={r.src}
-                    alt={r.alt}
-                    loading="lazy"
-                    className="w-full h-auto rounded-xl"
-                  />
+                  {reviewSlides.map((r) => (
+                    <div key={r.alt} className="w-1/2 sm:w-1/3 shrink-0 px-1 sm:px-2">
+                      <div className="bg-[#FAF6EE]/60 rounded-2xl p-1.5 sm:p-2 border border-[#D85A30]/15 h-[300px] sm:h-[420px] md:h-[480px] flex items-center justify-center">
+                        <img
+                          src={r.src}
+                          alt={r.alt}
+                          loading="lazy"
+                          className="max-w-full max-h-full object-contain rounded-xl"
+                        />
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
+
+              {reviewPositions > 1 && (<>
+              <button
+                type="button"
+                aria-label="আগের রিভিউ"
+                onClick={() => goToReview(reviewIndex - 1)}
+                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white border border-[#D85A30]/30 shadow-md text-[#D85A30] flex items-center justify-center hover:bg-[#FAF6EE] active:scale-95"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                aria-label="পরের রিভিউ"
+                onClick={() => goToReview(reviewIndex + 1)}
+                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-9 h-9 rounded-full bg-white border border-[#D85A30]/30 shadow-md text-[#D85A30] flex items-center justify-center hover:bg-[#FAF6EE] active:scale-95"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+
+              <div className="flex items-center justify-center gap-2 pt-4">
+                {Array.from({ length: reviewPositions }, (_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    aria-label={`রিভিউ ${i + 1}`}
+                    onClick={() => goToReview(i)}
+                    className={`h-2 rounded-full transition-all ${i === reviewIndex ? 'w-6 bg-[#D85A30]' : 'w-2 bg-[#D85A30]/30'}`}
+                  />
+                ))}
+              </div>
+              </>)}
             </div>
           </div>
 
