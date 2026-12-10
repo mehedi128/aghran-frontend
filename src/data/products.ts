@@ -1,5 +1,5 @@
 import { Product, Testimonial, Coupon } from '../types';
-import utsabComboImage from '../assets/images/utsab_combo_pack.jpg';
+import utsabComboImage from '../assets/images/utsab_combo_pack_classic.jpg';
 import pataNokshiImage1 from '../assets/images/pata_n0.png';
 import pataNokshiImage2 from '../assets/images/pata_n1.png';
 import nokshiPithaImage1 from '../assets/images/nokshi_pitha_village_1787466507600.jpg';
