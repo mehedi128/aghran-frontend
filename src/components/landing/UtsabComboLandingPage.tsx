@@ -122,7 +122,7 @@ export const UtsabComboLandingPage: React.FC = () => {
       originalPrice: 1550,
       savings: 251,
       image: nokshiJhinukComboImg,
-      badge: '🚚 ফ্রি ডেলিভারি',
+      badge: '🚚 ফ্রি হোম ডেলিভারি',
       freeDelivery: true
     },
     {
@@ -137,7 +137,7 @@ export const UtsabComboLandingPage: React.FC = () => {
       originalPrice: 1499,
       savings: 200,
       image: puliNaru1kgPreviewImg,
-      badge: '🚚 ফ্রি ডেলিভারি',
+      badge: '🚚 ফ্রি হোম ডেলিভারি',
       freeDelivery: true
     },
     {
@@ -148,12 +148,12 @@ export const UtsabComboLandingPage: React.FC = () => {
       description: 'নারিকেল পুলি ২৫০ গ্রাম + নারিকেল নাড়ু ২৫০ গ্রাম (মোট ৫০০ গ্রাম)',
       weight: '500g',
       weightKg: 0.5,
-      price: 690,
+      price: 599,
       originalPrice: 799,
-      savings: 109,
+      savings: 200,
       image: puliNaru500gPreviewImg,
-      badge: '🚚 ফ্রি ডেলিভারি',
-      freeDelivery: true
+      // Delivery charge applies to this pack (80 TK Dhaka / 120 TK outside)
+      freeDelivery: false
     }
   ], []);
 
@@ -318,13 +318,14 @@ export const UtsabComboLandingPage: React.FC = () => {
     return activeSelectedList.reduce((sum, item) => sum + (item.price * item.quantity), 0);
   }, [activeSelectedList]);
 
-  // Free delivery logic: every package on this page has free home delivery
-  const isFreeDeliveryQualified = activeSelectedList.length > 0;
+  // Free delivery when at least one selected package carries free delivery
+  // (the 500g Puli & Naru combo alone pays the delivery charge)
+  const isFreeDeliveryQualified = activeSelectedList.some(item => item.freeDelivery);
 
   const shippingFee = useMemo(() => {
     if (activeSelectedList.length === 0) return 0;
     if (isFreeDeliveryQualified) return 0;
-    return formData.deliveryZone === 'dhaka' ? 80 : 130;
+    return formData.deliveryZone === 'dhaka' ? 80 : 120;
   }, [activeSelectedList.length, isFreeDeliveryQualified, formData.deliveryZone]);
 
   const totalAmount = subtotal + shippingFee;
@@ -455,7 +456,7 @@ export const UtsabComboLandingPage: React.FC = () => {
               <p className="font-serif-bangla font-black leading-snug text-2xl sm:text-4xl md:text-5xl text-white drop-shadow-md">
                 🎉 এক প্যাকে <span className="text-[#FFE066]">৪ রকমের</span> পিঠার আনন্দ
               </p>
-              <p className="inline-flex items-center gap-2 bg-[#D32F2F] text-white font-serif-bangla font-black text-lg sm:text-2xl md:text-3xl px-5 py-2 sm:px-7 sm:py-2.5 rounded-full shadow-lg ring-2 ring-white/70 animate-pulse">
+              <p className="inline-block max-w-full bg-[#D32F2F] text-white font-serif-bangla font-black text-base leading-snug min-[380px]:text-lg sm:text-2xl md:text-3xl px-4 py-2 sm:px-7 sm:py-2.5 rounded-full shadow-lg ring-2 ring-white/70 animate-pulse">
                 🚚 সারা বাংলাদেশে <span className="text-[#FFE066]">ফ্রি</span> হোম ডেলিভারি
               </p>
             </div>
@@ -954,7 +955,7 @@ export const UtsabComboLandingPage: React.FC = () => {
                     </div>
                     <span className="text-xs sm:text-sm font-black font-sans">
                       {isFreeDeliveryQualified ? (
-                        <span className="text-[#1B5E20] font-black font-serif-bangla">🚚 ফ্রি ডেলিভারি (0 TK)</span>
+                        <span className="text-[#1B5E20] font-black font-serif-bangla">🚚 ফ্রি হোম ডেলিভারি (0 TK)</span>
                       ) : (
                         <span className="text-[#D85A30]">80 TK</span>
                       )}
@@ -983,9 +984,9 @@ export const UtsabComboLandingPage: React.FC = () => {
                     </div>
                     <span className="text-xs sm:text-sm font-black font-sans">
                       {isFreeDeliveryQualified ? (
-                        <span className="text-[#1B5E20] font-black font-serif-bangla">🚚 ফ্রি ডেলিভারি (0 TK)</span>
+                        <span className="text-[#1B5E20] font-black font-serif-bangla">🚚 ফ্রি হোম ডেলিভারি (0 TK)</span>
                       ) : (
-                        <span className="text-[#D85A30]">130 TK</span>
+                        <span className="text-[#D85A30]">120 TK</span>
                       )}
                     </span>
                   </label>
@@ -993,7 +994,7 @@ export const UtsabComboLandingPage: React.FC = () => {
 
                 {!isFreeDeliveryQualified && (
                   <p className="text-[11px] text-[#888780] font-serif-bangla mt-2 flex items-center gap-1">
-                    <span>💡 যেকোনো প্যাকেজ অর্ডার করলেই পাচ্ছেন সম্পূর্ণ ফ্রি হোম ডেলিভারি!</span>
+                    <span>💡 ৫০০ গ্রাম কম্বো ছাড়া অন্য যেকোনো প্যাকেজ নিলেই পাচ্ছেন সম্পূর্ণ ফ্রি হোম ডেলিভারি!</span>
                   </p>
                 )}
               </div>
