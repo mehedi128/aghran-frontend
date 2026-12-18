@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight, Wheat, UtensilsCrossed, Sparkles, Gift } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
-import nokshiPithaCategoryImg from '../../assets/images/nokshi_pitha_clay_1787466525945.jpg';
+import nokshiPithaCategoryImg from '../../assets/images/nokshi_pitha_clay_1787466525945.webp';
 
 export const FeaturedCategories: React.FC = () => {
   const { navigateTo } = useStore();

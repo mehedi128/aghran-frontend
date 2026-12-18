@@ -23,20 +23,20 @@ import { sendNokshiOrderToGoogleSheet } from '../../services/googleSheetsService
 import { trackLandingEvent } from '../../services/facebookTrackingService';
 
 // Product Images
-import nokshiJhinukComboImg from '../../assets/images/nokshi_jhinuk_combo.jpg';
-import utsabComboImg from '../../assets/images/utsab_combo_pack.jpg';
-import pataNokshiImg1 from '../../assets/images/pata_n0.png';
-import pataNokshiImg2 from '../../assets/images/pata_n1.png';
-import phulNokshiImg from '../../assets/images/pn0.png';
-import jhinukNokshiImg from '../../assets/images/jn0.png';
-import jhinukNokshiImg2 from '../../assets/images/jn1.jpg';
-import nokshi2kgOfferImg from '../../assets/images/nokshi_2kg_free_delivery.jpg';
+import nokshiJhinukComboImg from '../../assets/images/nokshi_jhinuk_combo.webp';
+import utsabComboImg from '../../assets/images/utsab_combo_pack.webp';
+import pataNokshiImg1 from '../../assets/images/pata_n0.webp';
+import pataNokshiImg2 from '../../assets/images/pata_n1.webp';
+import phulNokshiImg from '../../assets/images/pn0.webp';
+import jhinukNokshiImg from '../../assets/images/jn0.webp';
+import jhinukNokshiImg2 from '../../assets/images/jn1.webp';
+import nokshi2kgOfferImg from '../../assets/images/nokshi_2kg_free_delivery.webp';
 
 // Gallery Real Photos (npk/nkp folder)
-import nkp001Img from '../../assets/images/nkp/nkp001.jpg';
-import nkp003Img from '../../assets/images/nkp/nkp003.jpg';
-import nkp005Img from '../../assets/images/nkp/nkp005.jpg';
-import nkp006Img from '../../assets/images/nkp/nkp006.jpg';
+import nkp001Img from '../../assets/images/nkp/nkp001.webp';
+import nkp003Img from '../../assets/images/nkp/nkp003.webp';
+import nkp005Img from '../../assets/images/nkp/nkp005.webp';
+import nkp006Img from '../../assets/images/nkp/nkp006.webp';
 
 interface PithaOption {
   id: string;

@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight, Sparkles, ShieldCheck } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
-import nokshiPithaHero from '../../assets/images/nokshi_pitha_village_1787466507600.jpg';
+import nokshiPithaHero from '../../assets/images/nokshi_pitha_village_1787466507600.webp';
 
 interface BannerSlide {
     id: number;

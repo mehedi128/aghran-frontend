@@ -21,14 +21,14 @@ import { Product, ProductVariant, CartItem, OrderCustomerInfo } from '../../type
 import { TESTIMONIALS } from '../../data/products';
 
 // Images
-import utsabComboImg from '../../assets/images/utsab_combo_pack.jpg';
-import pataNokshiImg1 from '../../assets/images/pata_n0.png';
-import pataNokshiImg2 from '../../assets/images/pata_n1.png';
-import phulNokshiImg from '../../assets/images/pn0.png';
-import jhinukNokshiImg from '../../assets/images/jn0.png';
-import narikelPuliImg1 from '../../assets/images/narikel_puli_pitha_1.jpg';
-import narikelPuliImg2 from '../../assets/images/narikel_puli_pitha_2.jpg';
-import nokshiClayImg from '../../assets/images/nokshi_pitha_clay_1787466525945.jpg';
+import utsabComboImg from '../../assets/images/utsab_combo_pack.webp';
+import pataNokshiImg1 from '../../assets/images/pata_n0.webp';
+import pataNokshiImg2 from '../../assets/images/pata_n1.webp';
+import phulNokshiImg from '../../assets/images/pn0.webp';
+import jhinukNokshiImg from '../../assets/images/jn0.webp';
+import narikelPuliImg1 from '../../assets/images/narikel_puli_pitha_1.webp';
+import narikelPuliImg2 from '../../assets/images/narikel_puli_pitha_2.webp';
+import nokshiClayImg from '../../assets/images/nokshi_pitha_clay_1787466525945.webp';
 
 interface PithaOption {
   id: string;

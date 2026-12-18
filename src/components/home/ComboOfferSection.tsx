@@ -1,8 +1,8 @@
 import React from 'react';
 import { ShoppingCart, Tag, Check, Zap, Truck } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
-import nokshiPithaComboImg from '../../assets/images/nokshi_pitha_village_1787466507600.jpg';
-import utsabComboImage from '../../assets/images/utsab_combo_pack_classic.jpg';
+import nokshiPithaComboImg from '../../assets/images/nokshi_pitha_village_1787466507600.webp';
+import utsabComboImage from '../../assets/images/utsab_combo_pack_classic.webp';
 
 interface ComboOffer {
   id: string;

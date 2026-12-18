@@ -1,23 +1,23 @@
 import { Product, Testimonial, Coupon } from '../types';
-import utsabComboImage from '../assets/images/utsab_combo_pack_classic.jpg';
-import pataNokshiImage1 from '../assets/images/pata_n0.png';
-import pataNokshiImage2 from '../assets/images/pata_n1.png';
-import nokshiPithaImage1 from '../assets/images/nokshi_pitha_village_1787466507600.jpg';
-import nokshiPithaImage2 from '../assets/images/nokshi_pitha_clay_1787466525945.jpg';
-import narikelPuliImage1 from '../assets/images/narikel_puli_pitha_1.jpg';
-import narikelPuliImage2 from '../assets/images/narikel_puli_pitha_2.jpg';
-import jhinukPithaImage1 from '../assets/images/jn0.png';
-import jhinukPithaImage2 from '../assets/images/jn1.jpg';
-import phulNokshiImage1 from '../assets/images/pn0.png';
-import phulNokshiImage2 from '../assets/images/pn1.png';
-import phulNokshiImage3 from '../assets/images/pn2.png';
-import reviewUserImage1 from '../assets/images/review_user_1.jpg';
-import reviewUserImage2 from '../assets/images/review_user_2.jpg';
-import reviewUserImage3 from '../assets/images/review_user_3.jpg';
-import narikelNaruImage from '../assets/images/narikel-naru.png';
-import dhekiChalerGuraImg1 from '../assets/images/dheki_chaler_gura_1.jpg';
-import dhekiChalerGuraBannerImg from '../assets/images/dheki_chaler_gura_banner.jpg';
-import dhekiChalerGuraTextureImg from '../assets/images/dheki_chaler_gura_texture.jpg';
+import utsabComboImage from '../assets/images/utsab_combo_pack_classic.webp';
+import pataNokshiImage1 from '../assets/images/pata_n0.webp';
+import pataNokshiImage2 from '../assets/images/pata_n1.webp';
+import nokshiPithaImage1 from '../assets/images/nokshi_pitha_village_1787466507600.webp';
+import nokshiPithaImage2 from '../assets/images/nokshi_pitha_clay_1787466525945.webp';
+import narikelPuliImage1 from '../assets/images/narikel_puli_pitha_1.webp';
+import narikelPuliImage2 from '../assets/images/narikel_puli_pitha_2.webp';
+import jhinukPithaImage1 from '../assets/images/jn0.webp';
+import jhinukPithaImage2 from '../assets/images/jn1.webp';
+import phulNokshiImage1 from '../assets/images/pn0.webp';
+import phulNokshiImage2 from '../assets/images/pn1.webp';
+import phulNokshiImage3 from '../assets/images/pn2.webp';
+import reviewUserImage1 from '../assets/images/review_user_1.webp';
+import reviewUserImage2 from '../assets/images/review_user_2.webp';
+import reviewUserImage3 from '../assets/images/review_user_3.webp';
+import narikelNaruImage from '../assets/images/narikel-naru.webp';
+import dhekiChalerGuraImg1 from '../assets/images/dheki_chaler_gura_1.webp';
+import dhekiChalerGuraBannerImg from '../assets/images/dheki_chaler_gura_banner.webp';
+import dhekiChalerGuraTextureImg from '../assets/images/dheki_chaler_gura_texture.webp';
 
 export const INITIAL_PRODUCTS: Product[] = [
   // ==================== TOP SELLING NOKSHI PITHA PRODUCTS ====================
