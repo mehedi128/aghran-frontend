@@ -514,6 +514,26 @@ export const NokshiPithaLandingPage: React.FC = () => {
             </div>
           </div>
 
+          {/* GOOD-TO-KNOW INFO: one clean card, one row per fact (reads well on mobile) */}
+          <div className="max-w-2xl mx-auto bg-white rounded-2xl border border-[#2E7D32]/25 shadow-xs divide-y divide-[#2E7D32]/10 text-left">
+            {[
+              { title: 'ডেলিভারি', text: 'ঢাকা ১–২ দিন, বাইরে ২–৪ দিন' },
+              { title: 'সংরক্ষণ', text: 'এয়ারটাইট বক্সে ২০–২৫ দিন', note: 'নারিকেল পুলি ৭ দিন' },
+              { title: 'রিপ্লেস', text: 'নষ্ট অবস্থায় পেলে রিপ্লেস' },
+              { title: 'হোমমেড', text: 'প্রিজারভেটিভ মুক্ত' }
+            ].map(row => (
+              <div key={row.title} className="flex items-baseline justify-between gap-3 px-4 py-3">
+                <span className="font-serif-bangla font-black text-sm sm:text-base text-[#1B5E20] shrink-0">{row.title}</span>
+                <span className="text-right">
+                  <span className="block font-serif-bangla font-bold text-sm sm:text-base text-[#3A2A1E] leading-snug">{row.text}</span>
+                  {row.note && (
+                    <span className="block font-serif-bangla text-[11px] sm:text-xs text-[#706050] leading-snug mt-0.5">{row.note}</span>
+                  )}
+                </span>
+              </div>
+            ))}
+          </div>
+
           {/* CUSTOMER REVIEWS & TESTIMONIALS SECTION (MATCHING SCREENSHOT) */}
           <div className="text-left p-6 sm:p-8 rounded-3xl bg-white border border-[#D85A30]/20 space-y-6 shadow-sm">
             <div className="text-center space-y-1.5">
@@ -755,6 +775,8 @@ export const NokshiPithaLandingPage: React.FC = () => {
                 </label>
                 <input
                   type="text"
+                  name="name"
+                  autoComplete="name"
                   value={formData.fullName}
                   onChange={(e) => { triggerFormStart(); setFormData({ ...formData, fullName: e.target.value }); }}
                   placeholder="সম্পূর্ণ নাম লিখুন"
@@ -776,6 +798,9 @@ export const NokshiPithaLandingPage: React.FC = () => {
                 </label>
                 <input
                   type="tel"
+                  name="tel"
+                  autoComplete="tel"
+                  inputMode="tel"
                   value={formData.phone}
                   onChange={(e) => { triggerFormStart(); setFormData({ ...formData, phone: e.target.value }); }}
                   placeholder="১১ ডিজিটের সচল মোবাইল নাম্বার (যেমন: 01712345678)"
@@ -797,6 +822,8 @@ export const NokshiPithaLandingPage: React.FC = () => {
                 </label>
                 <textarea
                   rows={3}
+                  name="street-address"
+                  autoComplete="street-address"
                   value={formData.streetAddress}
                   onChange={(e) => { triggerFormStart(); setFormData({ ...formData, streetAddress: e.target.value }); }}
                   placeholder="রোড নং, বাড়ি/ফ্ল্যাট নং, এলাকা, থানা ও জেলার নাম বিস্তারিত লিখুন..."
@@ -989,11 +1016,11 @@ export const NokshiPithaLandingPage: React.FC = () => {
             <div className="grid grid-cols-3 gap-2 pt-2 text-center text-[10px] sm:text-xs text-[#888780]">
               <div className="flex flex-col items-center gap-1 p-2 rounded-xl bg-[#FAF6EE]/50">
                 <ShieldCheck className="w-4 h-4 text-[#639922]" />
-                <span>১০০% খাঁটি ও নিরাপদ</span>
+                <span>নষ্ট পেলে রিপ্লেস</span>
               </div>
               <div className="flex flex-col items-center gap-1 p-2 rounded-xl bg-[#FAF6EE]/50">
                 <Truck className="w-4 h-4 text-[#D85A30]" />
-                <span>সারা দেশে হোম ডেলিভারি</span>
+                <span>ঢাকায় ১–২ দিন, বাইরে ২–৪ দিন</span>
               </div>
               <div className="flex flex-col items-center gap-1 p-2 rounded-xl bg-[#FAF6EE]/50">
                 <Lock className="w-4 h-4 text-[#3A2A1E]" />
