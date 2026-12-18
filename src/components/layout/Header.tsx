@@ -190,6 +190,7 @@ export const Header: React.FC = () => {
               onClick={() => setIsCartOpen(true)}
               className="flex items-center gap-2 sm:gap-3 bg-[#D85A30] text-[#FAF6EE] px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl hover:bg-[#c24e27] active:scale-95 transition-all shadow-md group"
               id="header-cart-drawer-btn"
+              aria-label="কার্ট দেখুন (Open cart)"
             >
               <div className="relative">
                 <ShoppingBag className="w-5 h-5 transition-transform group-hover:rotate-6" />
