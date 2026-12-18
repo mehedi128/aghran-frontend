@@ -8,7 +8,11 @@ export const OrderSuccessView: React.FC = () => {
   if (!activeOrder) {
     return (
       <div className="max-w-md mx-auto px-4 py-20 text-center space-y-4">
-        <h2 className="text-xl font-bold text-[#3A2A1E]">কোনো সক্রিয় অর্ডার পাওয়া যায়নি</h2>
+        <CheckCircle2 className="w-14 h-14 text-[#639922] mx-auto" />
+        <h2 className="text-xl font-bold text-[#3A2A1E] font-serif-bangla">আপনার অর্ডার সম্পন্ন হয়েছে, ধন্যবাদ!</h2>
+        <p className="text-sm text-[#5F5E5A]">
+          অর্ডার নিয়ে কিছু জানতে কল বা হোয়াটসঅ্যাপ করুন: <a href="tel:01752421224" className="font-bold text-[#D85A30]">01752-421224</a>
+        </p>
         <button
           onClick={() => navigateTo('home')}
           className="bg-[#D85A30] text-[#FAF6EE] text-xs font-bold px-6 py-3 rounded-xl hover:bg-[#c24e27] transition-all"
