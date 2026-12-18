@@ -1,7 +1,8 @@
 import React from 'react';
 import { ArrowRight, Sparkles, ShieldCheck } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
-import nokshiPithaHero from '../../assets/images/nokshi_pitha_village_1787466507600.webp';
+// Served from /public with a fixed name so index.html can preload it (it is the LCP image).
+const nokshiPithaHero = '/hero-home.webp';
 
 interface BannerSlide {
     id: number;
@@ -44,7 +45,7 @@ export const HeroBanner: React.FC = () => {
             <div className='relative rounded-3xl overflow-hidden shadow-2xl border-2 border-[#FAC775]/30 min-h-[440px] md:min-h-[480px] lg:min-h-[500px] flex items-center'>
                 {/* Background Image with Dark Gradient Overlay */}
                 <div className='absolute inset-0 z-0'>
-                    <img src={active.image} alt={active.titleEnglish} referrerPolicy='no-referrer' className='w-full h-full object-cover object-center scale-105' />
+                    <img src={active.image} alt={active.titleEnglish} referrerPolicy='no-referrer' fetchPriority='high' decoding='async' width={800} height={1000} className='w-full h-full object-cover object-center scale-105' />
                     <div className={`absolute inset-0 bg-gradient-to-r ${active.bgGradient} opacity-90 mix-blend-multiply`} />
                     <div className='absolute inset-0 bg-black/30' />
                 </div>
