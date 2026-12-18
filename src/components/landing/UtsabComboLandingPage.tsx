@@ -23,31 +23,25 @@ import { ProductVariant, CartItem, OrderCustomerInfo } from '../../types';
 import { sendUtsabComboOrderToGoogleSheet } from '../../services/googleSheetsService';
 import { trackLandingEvent } from '../../services/facebookTrackingService';
 
-// Product & Showcase Images
-import utsabComboImg from '../../assets/images/utsab_combo_pack.jpg';
-import nokshiJhinukComboImg from '../../assets/images/nokshi_jhinuk_combo.jpg';
-import pataNokshiImg1 from '../../assets/images/pata_n0.png';
-import jhinukNokshiImg from '../../assets/images/jn0.png';
-import puliPithaImg from '../../assets/images/narikel_puli_pitha_1.jpg';
-import puliPithaImg2 from '../../assets/images/narikel_puli_pitha_2.jpg';
-import narikelNaruImg from '../../assets/images/narikel-naru.png';
-import puliNaru1kgPreviewImg from '../../assets/images/puli_naru_1kg_preview.jpg';
-import puliNaru500gPreviewImg from '../../assets/images/puli_naru_500g_preview.jpg';
-import utsab1kgPreviewImg from '../../assets/images/utsab_combo_1kg_preview.jpg';
-import utsab2kgPreviewImg from '../../assets/images/utsab_combo_2kg_preview.jpg';
-
-// Gallery Real Photos (nkp folder)
-import nkp001Img from '../../assets/images/nkp/nkp001.jpg';
-import nkp003Img from '../../assets/images/nkp/nkp003.jpg';
-import nkp006Img from '../../assets/images/nkp/nkp006.jpg';
+// Product & Showcase Images (small WebP copies made for this page; originals stay for other pages)
+import utsabComboImg from '../../assets/images/utsab-opt/hero.webp';
+import pataNokshiImg1 from '../../assets/images/utsab-opt/item_nokshi.webp';
+import jhinukNokshiImg from '../../assets/images/utsab-opt/item_jhinuk.webp';
+import puliPithaImg from '../../assets/images/utsab-opt/item_puli.webp';
+import narikelNaruImg from '../../assets/images/utsab-opt/item_naru.webp';
+import utsab1kgPreviewImg from '../../assets/images/utsab-opt/pkg_utsab1kg.webp';
+import utsab2kgPreviewImg from '../../assets/images/utsab-opt/pkg_utsab2kg.webp';
+import nokshiJhinukComboImg from '../../assets/images/utsab-opt/pkg_nokshijhinuk.webp';
+import puliNaru1kgPreviewImg from '../../assets/images/utsab-opt/pkg_pulinaru1kg.webp';
+import puliNaru500gPreviewImg from '../../assets/images/utsab-opt/pkg_pulinaru500g.webp';
 
 // Brand logo
 import aghranLogoImg from '../../assets/images/aghran_logo_full.png';
 
 // Real customer review screenshots
-import reviewMessengerImg from '../../assets/images/utsab-reviews/review_messenger.jpg';
-import reviewWhatsappImg from '../../assets/images/utsab-reviews/review_whatsapp.jpg';
-import reviewFacebookImg from '../../assets/images/utsab-reviews/review_facebook.jpg';
+import reviewMessengerImg from '../../assets/images/utsab-opt/review_messenger.webp';
+import reviewWhatsappImg from '../../assets/images/utsab-opt/review_whatsapp.webp';
+import reviewFacebookImg from '../../assets/images/utsab-opt/review_facebook.webp';
 
 // Clean SVG WhatsApp Icon
 const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = "w-4 h-4" }) => (
@@ -71,6 +65,7 @@ interface ComboPackageOption {
   description?: string;
   freeDelivery?: boolean;
   highlight?: boolean;
+  bestValue?: boolean;
 }
 
 export const UtsabComboLandingPage: React.FC = () => {
@@ -108,19 +103,21 @@ export const UtsabComboLandingPage: React.FC = () => {
       image: utsab2kgPreviewImg,
       badge: '🚚 ফ্রি হোম ডেলিভারি',
       freeDelivery: true,
-      highlight: true
+      highlight: true,
+      bestValue: true
     },
     {
       id: 'opt-combo-2kg',
       productId: 'pitha-combo-pack',
-      name: 'নকশি ও ঝিনুক স্পেশাল কম্বো (২ কেজি)',
-      nameEnglish: 'Nokshi & Jhinuk Special Combo (2 kg)',
-      description: 'নকশি ১ কেজি + ঝিনুক ১ কেজি (মোট ২ কেজি)',
+      name: 'নকশি ও ঝিনুক খেজুর গুড় স্পেশাল (২ কেজি)',
+      nameEnglish: 'Nokshi & Jhinuk Khejur Gur Special (2 kg)',
+      description: 'খাঁটি খেজুর গুড়ে তৈরি — নকশি ১ কেজি + ঝিনুক ১ কেজি (মোট ২ কেজি)',
       weight: '2 kg',
       weightKg: 2,
-      price: 1299,
-      originalPrice: 1550,
-      savings: 251,
+      price: 1699,
+      // No struck-through "old" price: this khejur gur pack is new at 1699
+      originalPrice: 0,
+      savings: 0,
       image: nokshiJhinukComboImg,
       badge: '🚚 ফ্রি হোম ডেলিভারি',
       freeDelivery: true
@@ -198,7 +195,23 @@ export const UtsabComboLandingPage: React.FC = () => {
     return () => clearTimeout(t);
   }, [reviewIndex, reviewPositions]);
 
-  // Lightbox Modal Image State
+  // Hide the sticky mobile order bar while the package list or the order form is on screen,
+  // so it never competes with the real "অর্ডার কনফার্ম করুন" button.
+  const [orderAreaVisible, setOrderAreaVisible] = useState(false);
+  useEffect(() => {
+    const targets = ['package-selection', 'checkout-form-section']
+      .map(id => document.getElementById(id))
+      .filter(Boolean) as HTMLElement[];
+    if (targets.length === 0 || typeof IntersectionObserver === 'undefined') return;
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      setOrderAreaVisible(visible.size > 0);
+    });
+    targets.forEach(t => io.observe(t));
+    return () => io.disconnect();
+  }, []);
+
 
   // 24-Hour Rolling Countdown Timer (Nokshi Pitha style)
   const calculateTimeLeft = () => {
@@ -456,6 +469,9 @@ export const UtsabComboLandingPage: React.FC = () => {
               <p className="font-serif-bangla font-black leading-snug text-2xl sm:text-4xl md:text-5xl text-white drop-shadow-md">
                 🎉 এক প্যাকে <span className="text-[#FFE066]">৪ রকমের</span> পিঠার আনন্দ
               </p>
+              <p className="font-serif-bangla font-bold text-sm min-[380px]:text-base sm:text-xl text-[#FFF3CC] leading-snug -mt-1">
+                ♨️ অর্ডারের পর তাজা বানিয়ে পাঠানো হয়
+              </p>
               <p className="inline-block max-w-full bg-[#D32F2F] text-white font-serif-bangla font-black text-base leading-snug min-[380px]:text-lg sm:text-2xl md:text-3xl px-4 py-2 sm:px-7 sm:py-2.5 rounded-full shadow-lg ring-2 ring-white/70 animate-pulse">
                 🚚 সারা বাংলাদেশে <span className="text-[#FFE066]">ফ্রি</span> হোম ডেলিভারি
               </p>
@@ -467,6 +483,9 @@ export const UtsabComboLandingPage: React.FC = () => {
             <img 
               src={utsabComboImg} 
               alt="উৎসব কম্বো প্যাক ১ কেজি - ফ্রি হোম ডেলিভারি" 
+              width={900}
+              height={1125}
+              fetchPriority="high"
               className="w-full h-auto object-cover rounded-3xl group-hover:scale-102 transition-transform duration-500"
             />
             <div className="absolute bottom-3 right-3 bg-black/70 text-white text-xs sm:text-sm font-black px-3 py-1 rounded-xl backdrop-blur-xs font-serif-bangla shadow-md">
@@ -547,7 +566,7 @@ export const UtsabComboLandingPage: React.FC = () => {
               {/* Item 1: Nokshi Pitha */}
               <div className="bg-white rounded-2xl p-3 sm:p-4 border-2 border-[#D85A30]/20 text-center space-y-2 shadow-xs hover:shadow-md transition-all">
                 <div className="aspect-square rounded-xl overflow-hidden bg-amber-50">
-                  <img src={pataNokshiImg1} alt="নকশি পিঠা" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                  <img src={pataNokshiImg1} loading="lazy" decoding="async" alt="নকশি পিঠা" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div>
                   <h4 className="font-serif-bangla font-black text-sm sm:text-base text-[#3A2A1E] leading-snug">
@@ -562,7 +581,7 @@ export const UtsabComboLandingPage: React.FC = () => {
               {/* Item 2: Jhinuk Pitha */}
               <div className="bg-white rounded-2xl p-3 sm:p-4 border-2 border-[#D85A30]/20 text-center space-y-2 shadow-xs hover:shadow-md transition-all">
                 <div className="aspect-square rounded-xl overflow-hidden bg-amber-50">
-                  <img src={jhinukNokshiImg} alt="ঝিনুক পিঠা" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                  <img src={jhinukNokshiImg} loading="lazy" decoding="async" alt="ঝিনুক পিঠা" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div>
                   <h4 className="font-serif-bangla font-black text-sm sm:text-base text-[#3A2A1E] leading-snug">
@@ -577,7 +596,7 @@ export const UtsabComboLandingPage: React.FC = () => {
               {/* Item 3: Narikel Puli Pitha */}
               <div className="bg-white rounded-2xl p-3 sm:p-4 border-2 border-[#D85A30]/20 text-center space-y-2 shadow-xs hover:shadow-md transition-all">
                 <div className="aspect-square rounded-xl overflow-hidden bg-amber-50">
-                  <img src={puliPithaImg} alt="নারিকেল পুলি পিঠা" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                  <img src={puliPithaImg} loading="lazy" decoding="async" alt="নারিকেল পুলি পিঠা" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div>
                   <h4 className="font-serif-bangla font-black text-sm sm:text-base text-[#3A2A1E] leading-snug">
@@ -592,7 +611,7 @@ export const UtsabComboLandingPage: React.FC = () => {
               {/* Item 4: Narikel Naru */}
               <div className="bg-white rounded-2xl p-3 sm:p-4 border-2 border-[#D85A30]/20 text-center space-y-2 shadow-xs hover:shadow-md transition-all">
                 <div className="aspect-square rounded-xl overflow-hidden bg-amber-50">
-                  <img src={narikelNaruImg} alt="নারিকেল নাড়ু" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                  <img src={narikelNaruImg} loading="lazy" decoding="async" alt="নারিকেল নাড়ু" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div>
                   <h4 className="font-serif-bangla font-black text-sm sm:text-base text-[#3A2A1E] leading-snug">
@@ -604,6 +623,26 @@ export const UtsabComboLandingPage: React.FC = () => {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* GOOD-TO-KNOW INFO: one clean card, one row per fact (reads well on mobile) */}
+          <div className="max-w-2xl mx-auto bg-white rounded-2xl border border-[#2E7D32]/25 shadow-xs divide-y divide-[#2E7D32]/10 text-left">
+            {[
+              { title: 'ডেলিভারি', text: 'ঢাকা ১–২ দিন, বাইরে ২–৪ দিন' },
+              { title: 'সংরক্ষণ', text: 'এয়ারটাইট বক্সে ২০–২৫ দিন', note: 'নারিকেল পুলি ৭ দিন' },
+              { title: 'রিপ্লেস', text: 'নষ্ট অবস্থায় পেলে রিপ্লেস' },
+              { title: 'হোমমেড', text: 'প্রিজারভেটিভ মুক্ত' }
+            ].map(row => (
+              <div key={row.title} className="flex items-baseline justify-between gap-3 px-4 py-3">
+                <span className="font-serif-bangla font-black text-sm sm:text-base text-[#1B5E20] shrink-0">{row.title}</span>
+                <span className="text-right">
+                  <span className="block font-serif-bangla font-bold text-sm sm:text-base text-[#3A2A1E] leading-snug">{row.text}</span>
+                  {row.note && (
+                    <span className="block font-serif-bangla text-[11px] sm:text-xs text-[#706050] leading-snug mt-0.5">{row.note}</span>
+                  )}
+                </span>
+              </div>
+            ))}
           </div>
 
           {/* REAL CUSTOMER REVIEW SCREENSHOTS SECTION */}
@@ -686,7 +725,8 @@ export const UtsabComboLandingPage: React.FC = () => {
 
           {/* Simple Instruction Text */}
           <h1 className="text-lg sm:text-xl md:text-2xl font-bold font-serif-bangla text-[#3A2A1E] leading-relaxed max-w-3xl mx-auto px-2 pt-4">
-            অর্ডার করতে নিচের ফর্মে আপনার নাম, পূর্ণ ঠিকানা এবং মোবাইল নং লিখুন। তারপর নিচে <span className="text-[#B84218] font-black">অর্ডার কনফার্ম করুন</span> বাটনে ক্লিক করুন। আপনার অর্ডারটি সঠিকভাবে সম্পন্ন হবে। যদি এখানে অর্ডার করতে না পারেন আমাদের পেজের ইনবক্সে নক করুন অথবা কল করুন
+            নিচে নাম, মোবাইল ও ঠিকানা দিয়ে <span className="text-[#B84218] font-black">অর্ডার কনফার্ম করুন</span>।
+            <span className="block text-sm sm:text-base font-semibold text-[#706050] mt-1">সমস্যা হলে কল বা হোয়াটসঅ্যাপ করুন</span>
           </h1>
 
           {/* Action Buttons: Call & WhatsApp */}
@@ -739,7 +779,7 @@ export const UtsabComboLandingPage: React.FC = () => {
                 <div
                   key={option.id}
                   onClick={() => handleToggleItem(option.id)}
-                  className={`relative p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 ${
+                  className={`relative p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-3 ${
                     isSelected
                       ? option.freeDelivery
                         ? 'border-[#2E7D32] bg-[#E8F5E9]/70 shadow-md ring-2 ring-[#2E7D32]/50'
@@ -766,6 +806,15 @@ export const UtsabComboLandingPage: React.FC = () => {
                     </div>
                   )}
 
+                  {/* "Best value" pill (2 kg mega pack) */}
+                  {option.bestValue && (
+                    <div className="absolute -top-2.5 right-4 z-10">
+                      <span className="text-[10px] sm:text-[11px] font-black px-2.5 py-0.5 rounded-full shadow-sm bg-[#E59E27] text-white border border-white/70 font-serif-bangla">
+                        ⭐ সবচেয়ে লাভজনক
+                      </span>
+                    </div>
+                  )}
+
                   {/* Left: Checkbox + Thumbnail + Title */}
                   <div className="flex items-center gap-3 min-w-0 flex-1">
                     <input
@@ -779,6 +828,8 @@ export const UtsabComboLandingPage: React.FC = () => {
                     <img
                       src={option.image}
                       alt={option.name}
+                      loading="lazy"
+                      decoding="async"
                       className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover border border-[#D85A30]/20 shrink-0"
                     />
 
@@ -827,13 +878,47 @@ export const UtsabComboLandingPage: React.FC = () => {
                       <span className="text-base sm:text-lg font-black text-[#D85A30] block font-mono">
                         ৳{(option.price * (quantity || 1)).toLocaleString()}
                       </span>
-                      {option.originalPrice && (
+                      {option.originalPrice > 0 && (
                         <span className="text-[11px] text-[#888780] line-through font-mono">
                           ৳{(option.originalPrice * (quantity || 1)).toLocaleString()}
                         </span>
                       )}
                     </div>
                   </div>
+
+                  {/* Upsell: 1 kg selected, 2 kg mega pack not yet -> offer the switch */}
+                  {option.id === 'opt-utsab-1kg' && isSelected && !selectedItems['opt-utsab-2kg'] && (
+                    <div
+                      className="w-full sm:basis-full p-2.5 rounded-xl bg-[#FFF8E1] border-2 border-dashed border-[#E59E27] flex items-center justify-between gap-2"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <span className="text-[11px] sm:text-xs font-bold font-serif-bangla text-[#7A270D] leading-snug">
+                        মাত্র <span className="text-[#D85A30] font-black">৳৯০০ বেশি</span> দিয়ে ডাবল নিন — ২ কেজি মেগা প্যাক ৳১,৯৯৯
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          triggerInitiateCheckout();
+                          setSelectedItems(prev => {
+                            const updated = { ...prev };
+                            delete updated['opt-utsab-1kg'];
+                            return { ...updated, 'opt-utsab-2kg': 1 };
+                          });
+                        }}
+                        className="shrink-0 bg-[#D85A30] hover:bg-[#b84218] text-white text-[11px] sm:text-xs font-black font-serif-bangla px-3 py-1.5 rounded-lg shadow-sm active:scale-95 cursor-pointer"
+                      >
+                        ২ কেজি নিন
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Delivery charge note: shown once a paid-delivery pack (500g) is selected */}
+                  {isSelected && !option.freeDelivery && !isFreeDeliveryQualified && (
+                    <div className="w-full sm:basis-full p-2.5 rounded-xl bg-[#FFF3E0] border border-[#E59E27]/60 text-[11px] sm:text-xs font-bold font-serif-bangla text-[#7A270D] leading-snug">
+                      🚚 এই প্যাকে ডেলিভারি চার্জ যোগ হবে (ঢাকা ৳৮০ / বাইরে ৳১২০)।{' '}
+                      <span className="text-[#1B5E20]">যেকোনো ১ কেজি প্যাক নিলে ডেলিভারি সম্পূর্ণ ফ্রি!</span>
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -863,6 +948,8 @@ export const UtsabComboLandingPage: React.FC = () => {
                 </label>
                 <input
                   type="text"
+                  name="name"
+                  autoComplete="name"
                   value={formData.fullName}
                   onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                   placeholder="সম্পূর্ণ নাম লিখুন"
@@ -884,6 +971,9 @@ export const UtsabComboLandingPage: React.FC = () => {
                 </label>
                 <input
                   type="tel"
+                  name="tel"
+                  autoComplete="tel"
+                  inputMode="tel"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   placeholder="১১ ডিজিটের সচল মোবাইল নাম্বার (যেমন: 01712345678)"
@@ -905,6 +995,8 @@ export const UtsabComboLandingPage: React.FC = () => {
                 </label>
                 <textarea
                   rows={3}
+                  name="street-address"
+                  autoComplete="street-address"
                   value={formData.streetAddress}
                   onChange={(e) => setFormData({ ...formData, streetAddress: e.target.value })}
                   placeholder="রোড নং, বাড়ি/ফ্ল্যাট নং, এলাকা, থানা ও জেলার নাম বিস্তারিত লিখুন..."
@@ -919,7 +1011,12 @@ export const UtsabComboLandingPage: React.FC = () => {
                 )}
               </div>
 
-              {/* Delivery Zone Selection */}
+              {/* Delivery Zone Selection: only needed when a delivery charge applies (500g pack alone) */}
+              {isFreeDeliveryQualified ? (
+                <div className="p-3 rounded-xl bg-[#E8F5E9] border border-[#81C784]/60 text-xs sm:text-sm font-bold text-[#1B5E20] font-serif-bangla text-center">
+                  🎉 আপনি সারা বাংলাদেশে সম্পূর্ণ ফ্রি হোম ডেলিভারি পাচ্ছেন!
+                </div>
+              ) : (
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
                   <label className="block text-xs sm:text-sm font-bold text-[#3A2A1E] font-serif-bangla">
@@ -993,11 +1090,13 @@ export const UtsabComboLandingPage: React.FC = () => {
                 </div>
 
                 {!isFreeDeliveryQualified && (
-                  <p className="text-[11px] text-[#888780] font-serif-bangla mt-2 flex items-center gap-1">
-                    <span>💡 ৫০০ গ্রাম কম্বো ছাড়া অন্য যেকোনো প্যাকেজ নিলেই পাচ্ছেন সম্পূর্ণ ফ্রি হোম ডেলিভারি!</span>
+                  <p className="mt-3 p-3 rounded-xl bg-[#E8F5E9] border-2 border-dashed border-[#2E7D32]/60 text-xs sm:text-sm font-black text-[#1B5E20] font-serif-bangla leading-snug text-center">
+                    💡 ৫০০ গ্রাম কম্বো ছাড়া অন্য যেকোনো প্যাকেজ নিলেই পাচ্ছেন{' '}
+                    <span className="inline-block bg-[#1B5E20] text-white px-2 py-0.5 rounded-md">সম্পূর্ণ ফ্রি হোম ডেলিভারি!</span>
                   </p>
                 )}
               </div>
+              )}
             </div>
           </div>
 
@@ -1097,11 +1196,11 @@ export const UtsabComboLandingPage: React.FC = () => {
             <div className="grid grid-cols-3 gap-2 pt-2 text-center text-[10px] sm:text-xs text-[#888780]">
               <div className="flex flex-col items-center gap-1 p-2 rounded-xl bg-[#FAF6EE]/50">
                 <ShieldCheck className="w-4 h-4 text-[#639922]" />
-                <span>১০০% খাঁটি ও নিরাপদ</span>
+                <span>নষ্ট পেলে রিপ্লেস</span>
               </div>
               <div className="flex flex-col items-center gap-1 p-2 rounded-xl bg-[#FAF6EE]/50">
                 <Truck className="w-4 h-4 text-[#D85A30]" />
-                <span>সারা দেশে হোম ডেলিভারি</span>
+                <span>ঢাকায় ১–২ দিন, বাইরে ২–৪ দিন</span>
               </div>
               <div className="flex flex-col items-center gap-1 p-2 rounded-xl bg-[#FAF6EE]/50">
                 <Lock className="w-4 h-4 text-[#3A2A1E]" />
@@ -1128,7 +1227,7 @@ export const UtsabComboLandingPage: React.FC = () => {
         </footer>
 
         {/* STICKY MOBILE BOTTOM BAR FOR QUICK ORDER JUMP */}
-        <div className="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-[#D85A30]/20 p-3 sm:hidden z-30 shadow-2xl flex items-center justify-between gap-3">
+        <div className={`fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-[#D85A30]/20 p-3 sm:hidden z-30 shadow-2xl flex items-center justify-between gap-3 transition-transform duration-300 ${orderAreaVisible ? 'translate-y-full pointer-events-none' : 'translate-y-0'}`}>
           <div className="min-w-0">
             <span className="text-[10px] text-[#888780] block font-serif-bangla leading-none truncate max-w-[140px]">
               উৎসব কম্বো প্যাক (১ কেজি)
