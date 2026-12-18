@@ -7,7 +7,7 @@ import { isAllowedOrigin } from './_origin.js';
 const PIXEL_ID = process.env.FB_PIXEL_ID || '1733094124585916';
 const GRAPH_VERSION = 'v19.0';
 
-const ALLOWED_EVENTS = new Set(['ViewContent', 'AddToCart', 'InitiateCheckout', 'Purchase']);
+const ALLOWED_EVENTS = new Set(['ViewContent', 'AddToCart', 'InitiateCheckout', 'AddPaymentInfo', 'Purchase']);
 function readCookie(req, name) {
   const cookies = req.headers.cookie || '';
   const match = cookies.split(';').map(c => c.trim()).find(c => c.startsWith(name + '='));

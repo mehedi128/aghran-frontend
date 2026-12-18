@@ -144,15 +144,16 @@ async function sendCapiEvent(
 }
 
 /**
- * Tracks a landing-page ViewContent or InitiateCheckout event.
+ * Tracks a landing-page ViewContent, InitiateCheckout or AddPaymentInfo event.
+ * AddPaymentInfo = customer started typing name/phone/address in the order form (COD: these are the payment details).
  * Sends the browser pixel and CAPI with the same eventID, so Meta deduplicates them
  * and still receives the event when an ad blocker stops the browser pixel.
  */
 export const trackLandingEvent = (
-  eventName: 'ViewContent' | 'InitiateCheckout',
+  eventName: 'ViewContent' | 'InitiateCheckout' | 'AddPaymentInfo',
   customData: Record<string, any>
 ) => {
-  const prefix = eventName === 'ViewContent' ? 'vc' : 'ic';
+  const prefix = eventName === 'ViewContent' ? 'vc' : eventName === 'InitiateCheckout' ? 'ic' : 'api';
   const eventId = `${prefix}_${Date.now()}_${Math.floor(Math.random() * 1e6)}`;
 
   if (typeof window !== 'undefined' && window.fbq) {

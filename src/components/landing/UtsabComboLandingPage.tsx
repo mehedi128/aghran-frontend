@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { 
   Phone, 
   MessageCircle, 
@@ -267,6 +267,20 @@ export const UtsabComboLandingPage: React.FC = () => {
   const [hasTrackedCheckout, setHasTrackedCheckout] = useState(false);
 
   // Track InitiateCheckout once when customer interacts
+  // AddPaymentInfo once, when the customer types the first character in name/phone/address
+  const hasTrackedFormStart = useRef(false);
+  const triggerFormStart = () => {
+    if (hasTrackedFormStart.current) return;
+    hasTrackedFormStart.current = true;
+    trackLandingEvent('AddPaymentInfo', {
+      content_name: 'উৎসব কম্বো ফর্ম পূরণ শুরু',
+      content_ids: ['pitha-combo-pack'],
+      content_type: 'product',
+      value: totalAmount,
+      currency: 'BDT'
+    });
+  };
+
   const triggerInitiateCheckout = () => {
     if (!hasTrackedCheckout) {
       setHasTrackedCheckout(true);
@@ -951,7 +965,7 @@ export const UtsabComboLandingPage: React.FC = () => {
                   name="name"
                   autoComplete="name"
                   value={formData.fullName}
-                  onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                  onChange={(e) => { triggerFormStart(); setFormData({ ...formData, fullName: e.target.value }); }}
                   placeholder="সম্পূর্ণ নাম লিখুন"
                   className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-all ${
                     errors.fullName
@@ -975,7 +989,7 @@ export const UtsabComboLandingPage: React.FC = () => {
                   autoComplete="tel"
                   inputMode="tel"
                   value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  onChange={(e) => { triggerFormStart(); setFormData({ ...formData, phone: e.target.value }); }}
                   placeholder="১১ ডিজিটের সচল মোবাইল নাম্বার (যেমন: 01712345678)"
                   className={`w-full px-4 py-3 rounded-xl border text-sm font-mono outline-none transition-all ${
                     errors.phone
@@ -998,7 +1012,7 @@ export const UtsabComboLandingPage: React.FC = () => {
                   name="street-address"
                   autoComplete="street-address"
                   value={formData.streetAddress}
-                  onChange={(e) => setFormData({ ...formData, streetAddress: e.target.value })}
+                  onChange={(e) => { triggerFormStart(); setFormData({ ...formData, streetAddress: e.target.value }); }}
                   placeholder="রোড নং, বাড়ি/ফ্ল্যাট নং, এলাকা, থানা ও জেলার নাম বিস্তারিত লিখুন..."
                   className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-all ${
                     errors.streetAddress
