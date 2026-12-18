@@ -514,10 +514,78 @@ export const NokshiPithaLandingPage: React.FC = () => {
             </div>
           </div>
 
+          {/* CUSTOMER REVIEWS & TESTIMONIALS SECTION (MATCHING SCREENSHOT) */}
+          <div className="text-left p-6 sm:p-8 rounded-3xl bg-white border border-[#D85A30]/20 space-y-6 shadow-sm">
+            <div className="text-center space-y-1.5">
+              <div className="inline-flex items-center gap-1.5 bg-[#FAF6EE] text-[#D85A30] text-xs font-black px-3.5 py-1 rounded-full border border-[#D85A30]/20">
+                <Star className="w-3.5 h-3.5 fill-[#D85A30] text-[#D85A30]" />
+                <span>গ্রাহকদের মূল্যবান প্রতিক্রিয়া (Customer Reviews)</span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-bold font-serif-bangla text-[#3A2A1E]">
+                আমাদের পিঠা খেয়ে সম্মানিত গ্রাহকরা যা বলছেন
+              </h3>
+              <p className="text-xs sm:text-sm text-[#888780] font-serif-bangla max-w-lg mx-auto">
+                সারা দেশ থেকে শত শত পরিবার অঘ্রাণের খাঁটি পিঠার স্বাদ গ্রহণ করেছেন।
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {TESTIMONIALS.map((t) => (
+                <div
+                  key={t.id}
+                  className="bg-[#FAF6EE]/60 rounded-2xl p-4 sm:p-5 border border-[#D85A30]/15 flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center text-amber-500">
+                        {[...Array(t.rating)].map((_, i) => (
+                          <Star key={i} className="w-3.5 h-3.5 fill-current" />
+                        ))}
+                      </div>
+                      <span className="text-[10px] text-[#639922] bg-[#E8F5E9] px-2 py-0.5 rounded-full font-bold flex items-center gap-1">
+                        <CheckCircle2 className="w-3 h-3" />
+                        ভেরিফাইড ক্রেতা
+                      </span>
+                    </div>
+
+                    <p className="text-xs sm:text-[13px] font-serif-bangla text-[#3A2A1E] leading-relaxed italic">
+                      "{t.commentBangla || t.comment}"
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-3 pt-3 border-t border-[#D85A30]/10">
+                    {t.avatarUrl ? (
+                      <img
+                        src={t.avatarUrl}
+                        alt={t.authorBangla || t.author}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-10 h-10 rounded-full object-cover border border-[#D85A30]/20 shrink-0"
+                      />
+                    ) : (
+                      <div className="w-10 h-10 rounded-full bg-[#D85A30]/10 text-[#D85A30] font-bold flex items-center justify-center text-xs shrink-0">
+                        {(t.authorBangla || t.author).charAt(0)}
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <h4 className="text-xs sm:text-sm font-bold text-[#3A2A1E] font-serif-bangla truncate">
+                        {t.authorBangla || t.author}
+                      </h4>
+                      <p className="text-[11px] text-[#888780] truncate">
+                        {t.location}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Simple Instruction Text */}
           <h1 className="text-lg sm:text-xl md:text-2xl font-bold font-serif-bangla text-[#3A2A1E] leading-relaxed max-w-3xl mx-auto px-2">
-            অর্ডার করতে নিচের ফর্মে আপনার নাম, পূর্ণ ঠিকানা এবং মোবাইল নং লিখুন। তারপর নিচে <span className="text-[#B84218] font-black">অর্ডার কনফার্ম করুন</span> বাটনে ক্লিক করুন। আপনার অর্ডারটি সঠিকভাবে সম্পন্ন হবে। যদি এখানে অর্ডার করতে না পারেন আমাদের পেজের ইনবক্সে নক করুন অথবা কল করুন
+            নিচে নাম, মোবাইল ও ঠিকানা দিয়ে <span className="text-[#B84218] font-black">অর্ডার কনফার্ম করুন</span>।
           </h1>
+          <p className="text-sm sm:text-base text-[#5F5E5A] font-serif-bangla -mt-2">সমস্যা হলে কল বা হোয়াটসঅ্যাপ করুন</p>
 
           {/* Action Buttons: Call & WhatsApp */}
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 pt-4 pb-2 sm:pt-6 sm:pb-4">
@@ -934,71 +1002,6 @@ export const NokshiPithaLandingPage: React.FC = () => {
             </div>
           </div>
         </form>
-
-        {/* CUSTOMER REVIEWS & TESTIMONIALS SECTION (MATCHING SCREENSHOT) */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#D85A30]/20 space-y-6 shadow-sm">
-          <div className="text-center space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 bg-[#FAF6EE] text-[#D85A30] text-xs font-black px-3.5 py-1 rounded-full border border-[#D85A30]/20">
-              <Star className="w-3.5 h-3.5 fill-[#D85A30] text-[#D85A30]" />
-              <span>গ্রাহকদের মূল্যবান প্রতিক্রিয়া (Customer Reviews)</span>
-            </div>
-            <h3 className="text-xl sm:text-2xl font-bold font-serif-bangla text-[#3A2A1E]">
-              আমাদের পিঠা খেয়ে সম্মানিত গ্রাহকরা যা বলছেন
-            </h3>
-            <p className="text-xs sm:text-sm text-[#888780] font-serif-bangla max-w-lg mx-auto">
-              সারা দেশ থেকে শত শত পরিবার অঘ্রাণের খাঁটি পিঠার স্বাদ গ্রহণ করেছেন।
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {TESTIMONIALS.map((t) => (
-              <div
-                key={t.id}
-                className="bg-[#FAF6EE]/60 rounded-2xl p-4 sm:p-5 border border-[#D85A30]/15 flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow"
-              >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center text-amber-500">
-                      {[...Array(t.rating)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                      ))}
-                    </div>
-                    <span className="text-[10px] text-[#639922] bg-[#E8F5E9] px-2 py-0.5 rounded-full font-bold flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3" />
-                      ভেরিফাইড ক্রেতা
-                    </span>
-                  </div>
-
-                  <p className="text-xs sm:text-[13px] font-serif-bangla text-[#3A2A1E] leading-relaxed italic">
-                    "{t.commentBangla || t.comment}"
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-3 pt-3 border-t border-[#D85A30]/10">
-                  {t.avatarUrl ? (
-                    <img
-                      src={t.avatarUrl}
-                      alt={t.authorBangla || t.author}
-                      className="w-10 h-10 rounded-full object-cover border border-[#D85A30]/20 shrink-0"
-                    />
-                  ) : (
-                    <div className="w-10 h-10 rounded-full bg-[#D85A30]/10 text-[#D85A30] font-bold flex items-center justify-center text-xs shrink-0">
-                      {(t.authorBangla || t.author).charAt(0)}
-                    </div>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <h4 className="text-xs sm:text-sm font-bold text-[#3A2A1E] font-serif-bangla truncate">
-                      {t.authorBangla || t.author}
-                    </h4>
-                    <p className="text-[11px] text-[#888780] truncate">
-                      {t.location}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
 
         {/* FOOTER SECTION */}
         <footer className="mt-8 py-5 px-4 text-center bg-[#FFF5EB] border border-[#D85A30]/25 rounded-2xl shadow-sm">
