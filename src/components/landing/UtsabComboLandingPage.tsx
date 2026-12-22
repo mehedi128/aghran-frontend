@@ -31,7 +31,7 @@ import puliPithaImg from '../../assets/images/utsab-opt/item_puli.webp';
 import narikelNaruImg from '../../assets/images/utsab-opt/item_naru.webp';
 import utsab1kgPreviewImg from '../../assets/images/utsab-opt/pkg_utsab1kg.webp';
 import utsab2kgPreviewImg from '../../assets/images/utsab-opt/pkg_utsab2kg.webp';
-import nokshiJhinukComboImg from '../../assets/images/utsab-opt/pkg_nokshijhinuk.webp';
+import charPithaComboImg from '../../assets/images/utsab-opt/pkg_charpitha.webp';
 import puliNaru1kgPreviewImg from '../../assets/images/utsab-opt/pkg_pulinaru1kg.webp';
 import puliNaru500gPreviewImg from '../../assets/images/utsab-opt/pkg_pulinaru500g.webp';
 
@@ -109,8 +109,8 @@ export const UtsabComboLandingPage: React.FC = () => {
     {
       id: 'opt-char-pitha',
       productId: 'char-pitha-combo',
-      name: 'চার পিঠা কম্বো (১.২৫ কেজি)',
-      nameEnglish: 'Four Pitha Combo (1.25 kg)',
+      name: 'গ্রামীণ ৪ পিঠা কম্বো – (১.২৫ কেজি)',
+      nameEnglish: 'Gramin 4 Pitha Combo (1.25 kg)',
       description: 'নকশি ৫০০ গ্রাম + শিরিষ ২৫০ গ্রাম + পয়সা ২৫০ গ্রাম + ঝিনুক ২৫০ গ্রাম',
       weight: '1.25 kg',
       weightKg: 1.25,
@@ -118,7 +118,7 @@ export const UtsabComboLandingPage: React.FC = () => {
       // No struck-through "old" price: this pack is new at 1290
       originalPrice: 0,
       savings: 0,
-      image: nokshiJhinukComboImg,
+      image: charPithaComboImg,
       badge: '🚚 ফ্রি হোম ডেলিভারি',
       freeDelivery: true
     },

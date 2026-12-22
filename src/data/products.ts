@@ -6,7 +6,7 @@ import nokshiPithaImage1 from '../assets/images/nokshi_pitha_village_17874665076
 import nokshiPithaImage2 from '../assets/images/nokshi_pitha_clay_1787466525945.webp';
 import narikelPuliImage1 from '../assets/images/narikel_puli_pitha_1.webp';
 import narikelPuliImage2 from '../assets/images/narikel_puli_pitha_2.webp';
-import nokshiJhinukComboImage from '../assets/images/nokshi_jhinuk_combo.webp';
+import charPithaComboImage from '../assets/images/char_pitha_combo.webp';
 import jhinukPithaImage1 from '../assets/images/jn0.webp';
 import jhinukPithaImage2 from '../assets/images/jn1.webp';
 import phulNokshiImage1 from '../assets/images/pn0.webp';
@@ -212,16 +212,16 @@ export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'char-pitha-combo',
     slug: 'char-pitha-combo',
-    nameBangla: 'চার পিঠা কম্বো (1.25 KG)',
-    nameEnglish: 'Four Pitha Combo (1.25 kg)',
+    nameBangla: 'গ্রামীণ ৪ পিঠা কম্বো – (১.২৫ কেজি)',
+    nameEnglish: 'Gramin 4 Pitha Combo (1.25 kg)',
     category: 'pitha',
     categoryBangla: 'ঐতিহ্যবাহী পিঠা',
     categoryEnglish: 'Traditional Pitha',
     price: 1290,
     weight: '1.25 kg',
     variants: [],
-    descriptionBangla: 'নকশি ৫০০ গ্রাম + শিরিষ ২৫০ গ্রাম + পয়সা ২৫০ গ্রাম + ঝিনুক ২৫০ গ্রাম নিয়ে মোট ১ কেজি ২৫০ গ্রামের চার পিঠা কম্বো। এক প্যাকেই চার রকমের পিঠা। সাথে থাকছে ফ্রি ডেলিভারি!',
-    descriptionEnglish: 'Four Pitha Combo (1.25 kg) with Nokshi Pitha 500g, Shirish Pitha 250g, Poysha Pitha 250g and Jhinuk Pitha 250g. Free Delivery across Bangladesh.',
+    descriptionBangla: 'নকশি ৫০০ গ্রাম + শিরিষ ২৫০ গ্রাম + পয়সা ২৫০ গ্রাম + ঝিনুক ২৫০ গ্রাম নিয়ে মোট ১ কেজি ২৫০ গ্রামের গ্রামীণ ৪ পিঠা কম্বো। এক প্যাকেই চার রকমের পিঠা। সাথে থাকছে ফ্রি ডেলিভারি!',
+    descriptionEnglish: 'Gramin 4 Pitha Combo (1.25 kg) with Nokshi Pitha 500g, Shirish Pitha 250g, Poysha Pitha 250g and Jhinuk Pitha 250g. Free Delivery across Bangladesh.',
     shortDescription: 'নকশি ৫০০ গ্রাম + শিরিষ ২৫০ গ্রাম + পয়সা ২৫০ গ্রাম + ঝিনুক ২৫০ গ্রাম (মোট ১.২৫ কেজি)।',
     ingredients: [
       'নকশি পিঠা (৫০০ গ্রাম)',
@@ -240,7 +240,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     rating: 0,
     reviewCount: 0,
     images: [
-      nokshiJhinukComboImage
+      charPithaComboImage
     ],
     isFeatured: true,
     freeDelivery: true,

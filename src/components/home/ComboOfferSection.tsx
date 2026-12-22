@@ -2,7 +2,7 @@ import React from 'react';
 import { ShoppingCart, Tag, Check, Zap, Truck } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import nokshiPithaComboImg from '../../assets/images/nokshi_pitha_village_1787466507600.webp';
-import nokshiJhinukComboImage from '../../assets/images/nokshi_jhinuk_combo.webp';
+import charPithaComboImage from '../../assets/images/char_pitha_combo.webp';
 import utsabComboImage from '../../assets/images/utsab_combo_pack_classic.webp';
 
 interface ComboOffer {
@@ -47,13 +47,13 @@ export const ComboOfferSection: React.FC = () => {
 
     {
       id: 'char-pitha-combo',
-      titleBangla: 'চার পিঠা কম্বো (1.25 KG)',
-      titleEnglish: 'Four Pitha Combo (1.25 kg)',
+      titleBangla: 'গ্রামীণ ৪ পিঠা কম্বো – (১.২৫ কেজি)',
+      titleEnglish: 'Gramin 4 Pitha Combo (1.25 kg)',
       subtitle: 'নকশি ৫০০ গ্রাম + শিরিষ ২৫০ গ্রাম + পয়সা ২৫০ গ্রাম + ঝিনুক ২৫০ গ্রাম',
       price: 1290,
       badge: 'ফ্রি ডেলিভারি',
       freeDelivery: true,
-      image: nokshiJhinukComboImage,
+      image: charPithaComboImage,
       items: [
         'নকশি পিঠা (৫০০ গ্রাম)',
         'শিরিষ পিঠা (২৫০ গ্রাম)',
