@@ -30,7 +30,6 @@ import jhinukNokshiImg from '../../assets/images/utsab-opt/item_jhinuk.webp';
 import puliPithaImg from '../../assets/images/utsab-opt/item_puli.webp';
 import narikelNaruImg from '../../assets/images/utsab-opt/item_naru.webp';
 import utsab1kgPreviewImg from '../../assets/images/utsab-opt/pkg_utsab1kg.webp';
-import utsab2kgPreviewImg from '../../assets/images/utsab-opt/pkg_utsab2kg.webp';
 import charPithaComboImg from '../../assets/images/utsab-opt/pkg_charpitha.webp';
 import puliNaru1kgPreviewImg from '../../assets/images/utsab-opt/pkg_pulinaru1kg.webp';
 import puliNaru500gPreviewImg from '../../assets/images/utsab-opt/pkg_pulinaru500g.webp';
@@ -65,7 +64,6 @@ interface ComboPackageOption {
   description?: string;
   freeDelivery?: boolean;
   highlight?: boolean;
-  bestValue?: boolean;
 }
 
 export const UtsabComboLandingPage: React.FC = () => {
@@ -88,23 +86,6 @@ export const UtsabComboLandingPage: React.FC = () => {
       badge: '🚚 ফ্রি হোম ডেলিভারি',
       freeDelivery: true,
       highlight: true
-    },
-    {
-      id: 'opt-utsab-2kg',
-      productId: 'combo-pitha-utsab',
-      name: 'উৎসব কম্বো মেগা প্যাক (২ কেজি)',
-      nameEnglish: 'Utsab Combo Mega Pack (2 kg)',
-      description: 'নকশি ৫০০ গ্রাম + ঝিনুক ৫০০ গ্রাম + নারিকেল পুলি ৫০০ গ্রাম + নারিকেল নাড়ু ৫০০ গ্রাম',
-      weight: '2 kg',
-      weightKg: 2,
-      price: 1999,
-      originalPrice: 2500,
-      savings: 501,
-      image: utsab2kgPreviewImg,
-      badge: '🚚 ফ্রি হোম ডেলিভারি',
-      freeDelivery: true,
-      highlight: true,
-      bestValue: true
     },
     {
       id: 'opt-char-pitha',
@@ -737,15 +718,6 @@ export const UtsabComboLandingPage: React.FC = () => {
                     </div>
                   )}
 
-                  {/* "Best value" pill (2 kg mega pack) */}
-                  {option.bestValue && (
-                    <div className="absolute -top-2.5 right-4 z-10">
-                      <span className="text-[10px] sm:text-[11px] font-black px-2.5 py-0.5 rounded-full shadow-sm bg-[#E59E27] text-white border border-white/70 font-serif-bangla">
-                        ⭐ সবচেয়ে লাভজনক
-                      </span>
-                    </div>
-                  )}
-
                   {/* Left: Checkbox + Thumbnail + Title */}
                   <div className="flex items-center gap-3 min-w-0 flex-1">
                     <input
@@ -816,32 +788,6 @@ export const UtsabComboLandingPage: React.FC = () => {
                       )}
                     </div>
                   </div>
-
-                  {/* Upsell: 1 kg selected, 2 kg mega pack not yet -> offer the switch */}
-                  {option.id === 'opt-utsab-1kg' && isSelected && !selectedItems['opt-utsab-2kg'] && (
-                    <div
-                      className="w-full sm:basis-full p-2.5 rounded-xl bg-[#FFF8E1] border-2 border-dashed border-[#E59E27] flex items-center justify-between gap-2"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <span className="text-[11px] sm:text-xs font-bold font-serif-bangla text-[#7A270D] leading-snug">
-                        মাত্র <span className="text-[#D85A30] font-black">৳৯০০ বেশি</span> দিয়ে ডাবল নিন — ২ কেজি মেগা প্যাক ৳১,৯৯৯
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          triggerInitiateCheckout();
-                          setSelectedItems(prev => {
-                            const updated = { ...prev };
-                            delete updated['opt-utsab-1kg'];
-                            return { ...updated, 'opt-utsab-2kg': 1 };
-                          });
-                        }}
-                        className="shrink-0 bg-[#D85A30] hover:bg-[#b84218] text-white text-[11px] sm:text-xs font-black font-serif-bangla px-3 py-1.5 rounded-lg shadow-sm active:scale-95 cursor-pointer"
-                      >
-                        ২ কেজি নিন
-                      </button>
-                    </div>
-                  )}
 
                   {/* Delivery charge note: shown once a paid-delivery pack (500g) is selected */}
                   {isSelected && !option.freeDelivery && !isFreeDeliveryQualified && (
