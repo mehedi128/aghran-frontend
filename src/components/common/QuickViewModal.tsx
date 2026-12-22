@@ -146,7 +146,7 @@ export const QuickViewModal: React.FC = () => {
             {variants.length > 1 && (
               <div className="space-y-2">
                 <label className="text-xs font-bold text-[#3A2A1E] block">
-                  Select Pack Size / Weight:
+                  {product.id === 'tin-pitha-combo' ? 'পুলি না নাড়ু, কোনটা নিবেন?' : 'Select Pack Size / Weight:'}
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {variants.map((v, index) => (

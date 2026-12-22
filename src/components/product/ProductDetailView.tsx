@@ -217,7 +217,7 @@ export const ProductDetailView: React.FC = () => {
           {variants.length > 1 && (
             <div className="space-y-2">
               <label className="text-xs font-bold uppercase tracking-wider text-[#3A2A1E] block">
-                কতটুকু নিবেন তা সিলেক্ট করুন
+                {product.id === 'tin-pitha-combo' ? 'পুলি না নাড়ু, কোনটা নিবেন?' : 'কতটুকু নিবেন তা সিলেক্ট করুন'}
               </label>
               <div className="flex flex-wrap gap-2.5">
                 {variants.map((v, index) => {

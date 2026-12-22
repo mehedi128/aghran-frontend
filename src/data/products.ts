@@ -7,6 +7,7 @@ import nokshiPithaImage2 from '../assets/images/nokshi_pitha_clay_1787466525945.
 import narikelPuliImage1 from '../assets/images/narikel_puli_pitha_1.webp';
 import narikelPuliImage2 from '../assets/images/narikel_puli_pitha_2.webp';
 import charPithaComboImage from '../assets/images/char_pitha_combo.webp';
+import tinPithaComboImage from '../assets/images/tin_pitha_combo.webp';
 import jhinukPithaImage1 from '../assets/images/jn0.webp';
 import jhinukPithaImage2 from '../assets/images/jn1.webp';
 import phulNokshiImage1 from '../assets/images/pn0.webp';
@@ -293,6 +294,50 @@ export const INITIAL_PRODUCTS: Product[] = [
     origin: 'অঘ্রাণ হেরিটেজ কিচেন',
     shelfLife: '২০-২৫ দিন (এয়ারটাইট বক্সে সংরক্ষণ করুন)',
     storageAdvice: 'শুকনো স্থানে এয়ারটাইট বক্সে রাখুন।'
+  },
+
+  {
+    id: 'tin-pitha-combo',
+    slug: 'tin-pitha-combo',
+    nameBangla: 'গ্রামীণ ৩ পিঠা কম্বো – ১ কেজি',
+    nameEnglish: 'Gramin 3 Pitha Combo (1 kg)',
+    category: 'pitha',
+    categoryBangla: 'ঐতিহ্যবাহী পিঠা',
+    categoryEnglish: 'Traditional Pitha',
+    price: 990,
+    weight: '1 kg',
+    // Same weight and price: the variant is the customer's choice of puli or naru
+    variants: [
+      { id: 'tin-pitha-puli', name: 'পুলি পিঠা', weight: '1 kg', price: 990, inStock: true },
+      { id: 'tin-pitha-naru', name: 'নারিকেল নাড়ু', weight: '1 kg', price: 990, inStock: true }
+    ],
+    descriptionBangla: 'নকশি ৫০০ গ্রাম + ঝিনুক ২৫০ গ্রাম + আপনার পছন্দের পুলি পিঠা অথবা নারিকেল নাড়ু ২৫০ গ্রাম নিয়ে মোট ১ কেজির গ্রামীণ ৩ পিঠা কম্বো। সাথে থাকছে ফ্রি ডেলিভারি!',
+    descriptionEnglish: 'Gramin 3 Pitha Combo (1 kg) with Nokshi Pitha 500g, Jhinuk Pitha 250g and your choice of Puli Pitha or Narikel Naru 250g. Free Delivery across Bangladesh.',
+    shortDescription: 'নকশি ৫০০ গ্রাম + ঝিনুক ২৫০ গ্রাম + পুলি পিঠা অথবা নারিকেল নাড়ু ২৫০ গ্রাম (মোট ১ কেজি)।',
+    ingredients: [
+      'নকশি পিঠা (৫০০ গ্রাম)',
+      'ঝিনুক পিঠা (২৫০ গ্রাম)',
+      'পুলি পিঠা অথবা নারিকেল নাড়ু (২৫০ গ্রাম)'
+    ],
+    features: [
+      'পুলি বা নাড়ু, নিজের পছন্দে বেছে নিন',
+      'কোনো প্রকার কেমিক্যাল বা কৃত্রিম রঙ নেই',
+      'সম্পূর্ণ ফ্রি হোম ডেলিভারি'
+    ],
+    stockStatus: 'In Stock',
+    stockCount: 50,
+    // New product: no reviews yet, so the rating is hidden until there are real ones
+    rating: 0,
+    reviewCount: 0,
+    images: [
+      tinPithaComboImage
+    ],
+    isFeatured: true,
+    freeDelivery: true,
+    badge: 'নতুন',
+    origin: 'অঘ্রাণ হেরিটেজ কিচেন',
+    shelfLife: 'এয়ারটাইট বক্সে সংরক্ষণ করুন',
+    storageAdvice: 'শুকনো স্থানে বাতাস ঢুকবে না এমন এয়ারটাইট বক্সে রাখুন।'
   },
 
   {

@@ -31,6 +31,7 @@ import puliPithaImg from '../../assets/images/utsab-opt/item_puli.webp';
 import narikelNaruImg from '../../assets/images/utsab-opt/item_naru.webp';
 import utsab1kgPreviewImg from '../../assets/images/utsab-opt/pkg_utsab1kg.webp';
 import charPithaComboImg from '../../assets/images/utsab-opt/pkg_charpitha.webp';
+import tinPithaComboImg from '../../assets/images/utsab-opt/pkg_tinpitha.webp';
 import puliNaru1kgPreviewImg from '../../assets/images/utsab-opt/pkg_pulinaru1kg.webp';
 import puliNaru500gPreviewImg from '../../assets/images/utsab-opt/pkg_pulinaru500g.webp';
 
@@ -64,6 +65,8 @@ interface ComboPackageOption {
   description?: string;
   freeDelivery?: boolean;
   highlight?: boolean;
+  /** Customer picks one of these for the pack; the pick is added to the item name in the order */
+  choices?: string[];
 }
 
 export const UtsabComboLandingPage: React.FC = () => {
@@ -86,6 +89,23 @@ export const UtsabComboLandingPage: React.FC = () => {
       badge: '🚚 ফ্রি হোম ডেলিভারি',
       freeDelivery: true,
       highlight: true
+    },
+    {
+      id: 'opt-tin-pitha',
+      productId: 'tin-pitha-combo',
+      name: 'গ্রামীণ ৩ পিঠা কম্বো – ১ কেজি',
+      nameEnglish: 'Gramin 3 Pitha Combo (1 kg)',
+      description: 'নকশি ৫০০ গ্রাম + ঝিনুক ২৫০ গ্রাম + পুলি পিঠা অথবা নারিকেল নাড়ু ২৫০ গ্রাম',
+      weight: '1 kg',
+      weightKg: 1,
+      price: 990,
+      // No struck-through "old" price: this pack is new at 990
+      originalPrice: 0,
+      savings: 0,
+      image: tinPithaComboImg,
+      badge: '🚚 ফ্রি হোম ডেলিভারি',
+      freeDelivery: true,
+      choices: ['পুলি পিঠা', 'নারিকেল নাড়ু']
     },
     {
       id: 'opt-char-pitha',
@@ -139,6 +159,10 @@ export const UtsabComboLandingPage: React.FC = () => {
   const [selectedItems, setSelectedItems] = useState<{ [pkgId: string]: number }>({
     'opt-utsab-1kg': 1
   });
+
+  // Picked choice per package (packages with `choices` start on the first one)
+  const [selectedChoices, setSelectedChoices] = useState<{ [pkgId: string]: string }>({});
+  const getChoice = (pkg: ComboPackageOption) => selectedChoices[pkg.id] || pkg.choices?.[0];
 
   // Customer review screenshot carousel
   const reviewSlides = [
@@ -313,13 +337,15 @@ export const UtsabComboLandingPage: React.FC = () => {
       .map(id => {
         const pkg = packages.find(p => p.id === id);
         if (!pkg || !selectedItems[id]) return null;
+        const choice = getChoice(pkg);
         return {
           ...pkg,
+          name: choice ? `${pkg.name} (${choice})` : pkg.name,
           quantity: selectedItems[id]
         };
       })
       .filter(Boolean) as (ComboPackageOption & { quantity: number })[];
-  }, [selectedItems, packages]);
+  }, [selectedItems, selectedChoices, packages]);
 
   // Calculations
   const subtotal = useMemo(() => {
@@ -788,6 +814,34 @@ export const UtsabComboLandingPage: React.FC = () => {
                       )}
                     </div>
                   </div>
+
+                  {/* Choice inside the pack (puli or naru): picking one also selects the pack */}
+                  {option.choices && (
+                    <div className="w-full sm:basis-full flex flex-wrap items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                      <span className="text-xs font-bold font-serif-bangla text-[#3A2A1E]">কোনটা নিবেন?</span>
+                      {option.choices.map(choice => {
+                        const isPicked = isSelected && getChoice(option) === choice;
+                        return (
+                          <button
+                            key={choice}
+                            type="button"
+                            aria-pressed={isPicked}
+                            onClick={() => {
+                              setSelectedChoices(prev => ({ ...prev, [option.id]: choice }));
+                              if (!isSelected) handleToggleItem(option.id);
+                            }}
+                            className={`px-3 py-2 rounded-xl text-xs font-bold font-serif-bangla border transition-colors cursor-pointer ${
+                              isPicked
+                                ? 'bg-[#D85A30] text-white border-[#D85A30]'
+                                : 'bg-white text-[#3A2A1E] border-[#D85A30]/40 hover:border-[#D85A30]'
+                            }`}
+                          >
+                            {isPicked ? '✓ ' : ''}{choice}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
 
                   {/* Delivery charge note: shown once a paid-delivery pack (500g) is selected */}
                   {isSelected && !option.freeDelivery && !isFreeDeliveryQualified && (
