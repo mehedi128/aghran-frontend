@@ -192,7 +192,7 @@ export const ProductDetailView: React.FC = () => {
                   </h4>
                 </div>
                 <p className="text-xs sm:text-sm font-semibold font-serif-bangla text-[#2E7D32] mt-1 leading-snug">
-                  এই স্পেশাল উৎসব কম্বো প্যাকটি অর্ডার করলে সমগ্র বাংলাদেশে ডেলিভারি সম্পূর্ণ ফ্রি পাবেন। কোনো হিডেন চার্জ নেই!
+                  এই স্পেশাল কম্বো প্যাকটি অর্ডার করলে সমগ্র বাংলাদেশে ডেলিভারি সম্পূর্ণ ফ্রি পাবেন। কোনো হিডেন চার্জ নেই!
                 </p>
               </div>
             </div>
@@ -474,21 +474,25 @@ export const ProductDetailView: React.FC = () => {
 
           {activeTab === 'reviews' && (
             <div className="space-y-6">
-              <div className="flex items-center gap-6 p-4 bg-[#FAEEDA] rounded-2xl">
-                <div className="text-center">
-                  <div className="text-3xl font-black text-[#D85A30]">{product.rating}</div>
-                  <div className="flex items-center text-amber-500 justify-center my-1">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                    ))}
+              {product.reviewCount > 0 ? (
+                <div className="flex items-center gap-6 p-4 bg-[#FAEEDA] rounded-2xl">
+                  <div className="text-center">
+                    <div className="text-3xl font-black text-[#D85A30]">{product.rating}</div>
+                    <div className="flex items-center text-amber-500 justify-center my-1">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="w-3.5 h-3.5 fill-current" />
+                      ))}
+                    </div>
+                    <div className="text-[11px] text-[#888780]">Based on {product.reviewCount} reviews</div>
                   </div>
-                  <div className="text-[11px] text-[#888780]">Based on {product.reviewCount} reviews</div>
+                  <div className="text-xs text-[#3A2A1E] border-l border-[#D85A30]/20 pl-6 space-y-1">
+                    <div>100% of customers recommend this product for authentic homemade flavor.</div>
+                    <div className="text-[#639922] font-semibold">✓ Verified purchases across Bangladesh</div>
+                  </div>
                 </div>
-                <div className="text-xs text-[#3A2A1E] border-l border-[#D85A30]/20 pl-6 space-y-1">
-                  <div>100% of customers recommend this product for authentic homemade flavor.</div>
-                  <div className="text-[#639922] font-semibold">✓ Verified purchases across Bangladesh</div>
-                </div>
-              </div>
+              ) : (
+                <p className="text-sm text-[#888780] font-serif-bangla">এখনও কোনো রিভিউ নেই।</p>
+              )}
             </div>
           )}
         </div>

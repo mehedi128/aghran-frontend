@@ -6,6 +6,7 @@ import nokshiPithaImage1 from '../assets/images/nokshi_pitha_village_17874665076
 import nokshiPithaImage2 from '../assets/images/nokshi_pitha_clay_1787466525945.webp';
 import narikelPuliImage1 from '../assets/images/narikel_puli_pitha_1.webp';
 import narikelPuliImage2 from '../assets/images/narikel_puli_pitha_2.webp';
+import nokshiJhinukComboImage from '../assets/images/nokshi_jhinuk_combo.webp';
 import jhinukPithaImage1 from '../assets/images/jn0.webp';
 import jhinukPithaImage2 from '../assets/images/jn1.webp';
 import phulNokshiImage1 from '../assets/images/pn0.webp';
@@ -206,6 +207,47 @@ export const INITIAL_PRODUCTS: Product[] = [
     origin: 'অঘ্রাণ হেরিটেজ কিচেন',
     shelfLife: '২০-২৫ দিন (এয়ারটাইট বক্সে সংরক্ষণ করুন)',
     storageAdvice: 'শুকনো ও স্বাভাবিক তাপমাত্রায় বাতাস ঢুকবে না এমন এয়ারটাইট বক্সে বা কাঁচের বয়ামে সংরক্ষণ করুন যাতে মচমচে ভাব দীর্ঘ দিন অটুট থাকে।'
+  },
+
+  {
+    id: 'char-pitha-combo',
+    slug: 'char-pitha-combo',
+    nameBangla: 'চার পিঠা কম্বো (1.25 KG)',
+    nameEnglish: 'Four Pitha Combo (1.25 kg)',
+    category: 'pitha',
+    categoryBangla: 'ঐতিহ্যবাহী পিঠা',
+    categoryEnglish: 'Traditional Pitha',
+    price: 1290,
+    weight: '1.25 kg',
+    variants: [],
+    descriptionBangla: 'নকশি ৫০০ গ্রাম + শিরিষ ২৫০ গ্রাম + পয়সা ২৫০ গ্রাম + ঝিনুক ২৫০ গ্রাম নিয়ে মোট ১ কেজি ২৫০ গ্রামের চার পিঠা কম্বো। এক প্যাকেই চার রকমের পিঠা। সাথে থাকছে ফ্রি ডেলিভারি!',
+    descriptionEnglish: 'Four Pitha Combo (1.25 kg) with Nokshi Pitha 500g, Shirish Pitha 250g, Poysha Pitha 250g and Jhinuk Pitha 250g. Free Delivery across Bangladesh.',
+    shortDescription: 'নকশি ৫০০ গ্রাম + শিরিষ ২৫০ গ্রাম + পয়সা ২৫০ গ্রাম + ঝিনুক ২৫০ গ্রাম (মোট ১.২৫ কেজি)।',
+    ingredients: [
+      'নকশি পিঠা (৫০০ গ্রাম)',
+      'শিরিষ পিঠা (২৫০ গ্রাম)',
+      'পয়সা পিঠা (২৫০ গ্রাম)',
+      'ঝিনুক পিঠা (২৫০ গ্রাম)'
+    ],
+    features: [
+      'এক প্যাকে চার রকমের পিঠা',
+      'কোনো প্রকার কেমিক্যাল বা কৃত্রিম রঙ নেই',
+      'সম্পূর্ণ ফ্রি হোম ডেলিভারি'
+    ],
+    stockStatus: 'In Stock',
+    stockCount: 50,
+    // New product: no reviews yet, so the rating is hidden until there are real ones
+    rating: 0,
+    reviewCount: 0,
+    images: [
+      nokshiJhinukComboImage
+    ],
+    isFeatured: true,
+    freeDelivery: true,
+    badge: 'নতুন',
+    origin: 'অঘ্রাণ হেরিটেজ কিচেন',
+    shelfLife: 'এয়ারটাইট বক্সে সংরক্ষণ করুন',
+    storageAdvice: 'শুকনো স্থানে বাতাস ঢুকবে না এমন এয়ারটাইট বক্সে রাখুন।'
   },
 
   {

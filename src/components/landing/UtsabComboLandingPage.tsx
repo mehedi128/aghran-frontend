@@ -107,15 +107,15 @@ export const UtsabComboLandingPage: React.FC = () => {
       bestValue: true
     },
     {
-      id: 'opt-combo-2kg',
-      productId: 'pitha-combo-pack',
-      name: 'নকশি ও ঝিনুক খেজুর গুড় স্পেশাল (২ কেজি)',
-      nameEnglish: 'Nokshi & Jhinuk Khejur Gur Special (2 kg)',
-      description: 'খাঁটি খেজুর গুড়ে তৈরি — নকশি ১ কেজি + ঝিনুক ১ কেজি (মোট ২ কেজি)',
-      weight: '2 kg',
-      weightKg: 2,
-      price: 1699,
-      // No struck-through "old" price: this khejur gur pack is new at 1699
+      id: 'opt-char-pitha',
+      productId: 'char-pitha-combo',
+      name: 'চার পিঠা কম্বো (১.২৫ কেজি)',
+      nameEnglish: 'Four Pitha Combo (1.25 kg)',
+      description: 'নকশি ৫০০ গ্রাম + শিরিষ ২৫০ গ্রাম + পয়সা ২৫০ গ্রাম + ঝিনুক ২৫০ গ্রাম',
+      weight: '1.25 kg',
+      weightKg: 1.25,
+      price: 1290,
+      // No struck-through "old" price: this pack is new at 1290
       originalPrice: 0,
       savings: 0,
       image: nokshiJhinukComboImg,
@@ -165,9 +165,9 @@ export const UtsabComboLandingPage: React.FC = () => {
     { src: reviewWhatsappImg, alt: 'হোয়াটসঅ্যাপে গ্রাহকের রিভিউ' },
     { src: reviewFacebookImg, alt: 'ফেসবুকে গ্রাহকের রিকমেন্ডেশন' }
   ];
-  // Slides visible at once: 2 on phones, 3 from the sm breakpoint (tablet/desktop) up
+  // Slides visible at once: 1 on phones (screenshots must be readable), 3 from the sm breakpoint (tablet/desktop) up
   const getReviewsPerView = () =>
-    typeof window !== 'undefined' && window.matchMedia('(min-width: 640px)').matches ? 3 : 2;
+    typeof window !== 'undefined' && window.matchMedia('(min-width: 640px)').matches ? 3 : 1;
   const [reviewsPerView, setReviewsPerView] = useState(getReviewsPerView);
   const [reviewIndex, setReviewIndex] = useState(0);
   const [reviewTouchX, setReviewTouchX] = useState<number | null>(null);
@@ -487,7 +487,7 @@ export const UtsabComboLandingPage: React.FC = () => {
                 ♨️ অর্ডারের পর তাজা বানিয়ে পাঠানো হয়
               </p>
               <p className="inline-block max-w-full bg-[#D32F2F] text-white font-serif-bangla font-black text-base leading-snug min-[380px]:text-lg sm:text-2xl md:text-3xl px-4 py-2 sm:px-7 sm:py-2.5 rounded-full shadow-lg ring-2 ring-white/70 animate-pulse">
-                🚚 সারা বাংলাদেশে <span className="text-[#FFE066]">ফ্রি</span> হোম ডেলিভারি
+                🚚 ১ কেজি নিলেই ডেলিভারি <span className="text-[#FFE066]">ফ্রি</span>
               </p>
             </div>
           </div>
@@ -505,6 +505,21 @@ export const UtsabComboLandingPage: React.FC = () => {
             <div className="absolute bottom-3 right-3 bg-black/70 text-white text-xs sm:text-sm font-black px-3 py-1 rounded-xl backdrop-blur-xs font-serif-bangla shadow-md">
               ৪টি পিঠার ১ কেজি সমাহার
             </div>
+          </div>
+
+          {/* TRUST STRIP: the main reasons to buy, visible before any long scroll */}
+          <div className="grid grid-cols-2 gap-2 max-w-2xl mx-auto">
+            {[
+              { icon: Truck, text: 'ঢাকা ১–২ দিন, বাইরে ২–৪ দিন' },
+              { icon: ShieldCheck, text: 'নষ্ট পেলে রিপ্লেস' },
+              { icon: Lock, text: 'হাতে পেয়ে টাকা দিন' },
+              { icon: CheckCircle2, text: 'হোমমেড, প্রিজারভেটিভ মুক্ত' }
+            ].map(({ icon: Icon, text }) => (
+              <div key={text} className="flex items-center gap-2 bg-white rounded-xl border border-[#2E7D32]/25 px-3 py-2.5 text-left">
+                <Icon className="w-4 h-4 text-[#2E7D32] shrink-0" />
+                <span className="font-serif-bangla font-bold text-xs sm:text-sm text-[#3A2A1E] leading-snug">{text}</span>
+              </div>
+            ))}
           </div>
 
           {/* 24-HOUR COUNTDOWN TIMER SECTION */}
@@ -576,164 +591,66 @@ export const UtsabComboLandingPage: React.FC = () => {
               </h2>
             </div>
 
-            <div className="grid grid-cols-2 gap-3.5 sm:gap-5 max-w-2xl mx-auto pt-2">
+            <div className="grid grid-cols-4 gap-1.5 sm:gap-4 max-w-2xl mx-auto pt-2">
               {/* Item 1: Nokshi Pitha */}
-              <div className="bg-white rounded-2xl p-3 sm:p-4 border-2 border-[#D85A30]/20 text-center space-y-2 shadow-xs hover:shadow-md transition-all">
+              <div className="bg-white rounded-xl sm:rounded-2xl p-1.5 sm:p-3 border border-[#D85A30]/20 text-center space-y-1.5 shadow-xs hover:shadow-md transition-all">
                 <div className="aspect-square rounded-xl overflow-hidden bg-amber-50">
                   <img src={pataNokshiImg1} loading="lazy" decoding="async" alt="নকশি পিঠা" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div>
-                  <h4 className="font-serif-bangla font-black text-sm sm:text-base text-[#3A2A1E] leading-snug">
+                  <h4 className="font-serif-bangla font-black text-xs sm:text-base text-[#3A2A1E] leading-snug">
                     নকশি পিঠা
                   </h4>
-                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
+                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-1.5 sm:px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
                     ২৫০ গ্রাম
                   </span>
                 </div>
               </div>
 
               {/* Item 2: Jhinuk Pitha */}
-              <div className="bg-white rounded-2xl p-3 sm:p-4 border-2 border-[#D85A30]/20 text-center space-y-2 shadow-xs hover:shadow-md transition-all">
+              <div className="bg-white rounded-xl sm:rounded-2xl p-1.5 sm:p-3 border border-[#D85A30]/20 text-center space-y-1.5 shadow-xs hover:shadow-md transition-all">
                 <div className="aspect-square rounded-xl overflow-hidden bg-amber-50">
                   <img src={jhinukNokshiImg} loading="lazy" decoding="async" alt="ঝিনুক পিঠা" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div>
-                  <h4 className="font-serif-bangla font-black text-sm sm:text-base text-[#3A2A1E] leading-snug">
+                  <h4 className="font-serif-bangla font-black text-xs sm:text-base text-[#3A2A1E] leading-snug">
                     ঝিনুক পিঠা
                   </h4>
-                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
+                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-1.5 sm:px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
                     ২৫০ গ্রাম
                   </span>
                 </div>
               </div>
 
               {/* Item 3: Narikel Puli Pitha */}
-              <div className="bg-white rounded-2xl p-3 sm:p-4 border-2 border-[#D85A30]/20 text-center space-y-2 shadow-xs hover:shadow-md transition-all">
+              <div className="bg-white rounded-xl sm:rounded-2xl p-1.5 sm:p-3 border border-[#D85A30]/20 text-center space-y-1.5 shadow-xs hover:shadow-md transition-all">
                 <div className="aspect-square rounded-xl overflow-hidden bg-amber-50">
                   <img src={puliPithaImg} loading="lazy" decoding="async" alt="নারিকেল পুলি পিঠা" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div>
-                  <h4 className="font-serif-bangla font-black text-sm sm:text-base text-[#3A2A1E] leading-snug">
+                  <h4 className="font-serif-bangla font-black text-xs sm:text-base text-[#3A2A1E] leading-snug">
                     নারিকেল পুলি
                   </h4>
-                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
+                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-1.5 sm:px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
                     ২৫০ গ্রাম
                   </span>
                 </div>
               </div>
 
               {/* Item 4: Narikel Naru */}
-              <div className="bg-white rounded-2xl p-3 sm:p-4 border-2 border-[#D85A30]/20 text-center space-y-2 shadow-xs hover:shadow-md transition-all">
+              <div className="bg-white rounded-xl sm:rounded-2xl p-1.5 sm:p-3 border border-[#D85A30]/20 text-center space-y-1.5 shadow-xs hover:shadow-md transition-all">
                 <div className="aspect-square rounded-xl overflow-hidden bg-amber-50">
                   <img src={narikelNaruImg} loading="lazy" decoding="async" alt="নারিকেল নাড়ু" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div>
-                  <h4 className="font-serif-bangla font-black text-sm sm:text-base text-[#3A2A1E] leading-snug">
+                  <h4 className="font-serif-bangla font-black text-xs sm:text-base text-[#3A2A1E] leading-snug">
                     নারিকেল নাড়ু
                   </h4>
-                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
+                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-1.5 sm:px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
                     ২৫০ গ্রাম
                   </span>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* GOOD-TO-KNOW INFO: one clean card, one row per fact (reads well on mobile) */}
-          <div className="max-w-2xl mx-auto bg-white rounded-2xl border border-[#2E7D32]/25 shadow-xs divide-y divide-[#2E7D32]/10 text-left">
-            {[
-              { title: 'ডেলিভারি', text: 'ঢাকা ১–২ দিন, বাইরে ২–৪ দিন' },
-              { title: 'সংরক্ষণ', text: 'এয়ারটাইট বক্সে ২০–২৫ দিন', note: 'নারিকেল পুলি ৭ দিন' },
-              { title: 'রিপ্লেস', text: 'নষ্ট অবস্থায় পেলে রিপ্লেস' },
-              { title: 'হোমমেড', text: 'প্রিজারভেটিভ মুক্ত' }
-            ].map(row => (
-              <div key={row.title} className="flex items-baseline justify-between gap-3 px-4 py-3">
-                <span className="font-serif-bangla font-black text-sm sm:text-base text-[#1B5E20] shrink-0">{row.title}</span>
-                <span className="text-right">
-                  <span className="block font-serif-bangla font-bold text-sm sm:text-base text-[#3A2A1E] leading-snug">{row.text}</span>
-                  {row.note && (
-                    <span className="block font-serif-bangla text-[11px] sm:text-xs text-[#706050] leading-snug mt-0.5">{row.note}</span>
-                  )}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          {/* REAL CUSTOMER REVIEW SCREENSHOTS SECTION */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#D85A30]/20 space-y-6 shadow-sm mt-6">
-            <div className="text-center space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 bg-[#FAF6EE] text-[#D85A30] text-xs font-black px-3.5 py-1 rounded-full border border-[#D85A30]/20">
-                <Star className="w-3.5 h-3.5 fill-[#D85A30] text-[#D85A30]" />
-                <span>গ্রাহকদের মূল্যবান প্রতিক্রিয়া (Customer Reviews)</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-black font-serif-bangla text-[#3A2A1E]">
-                আমাদের উৎসব কম্বো খেয়ে সম্মানিত গ্রাহকরা যা বলছেন
-              </h2>
-              <p className="text-xs sm:text-sm text-[#888780] font-serif-bangla max-w-lg mx-auto">
-                সারা দেশ থেকে শত শত পরিবার অঘ্রাণের খাঁটি পিঠার স্বাদ গ্রহণ করেছেন।
-              </p>
-            </div>
-
-            <div
-              className="relative pt-2"
-              onTouchStart={(e) => setReviewTouchX(e.touches[0].clientX)}
-              onTouchEnd={(e) => {
-                if (reviewTouchX === null) return;
-                const dx = e.changedTouches[0].clientX - reviewTouchX;
-                if (Math.abs(dx) > 40) goToReview(reviewIndex + (dx < 0 ? 1 : -1));
-                setReviewTouchX(null);
-              }}
-            >
-              <div className="overflow-hidden rounded-2xl">
-                <div
-                  className="flex transition-transform duration-500 ease-out"
-                  style={{ transform: `translateX(-${(reviewIndex * 100) / reviewsPerView}%)` }}
-                >
-                  {reviewSlides.map((r) => (
-                    <div key={r.alt} className="w-1/2 sm:w-1/3 shrink-0 px-1 sm:px-2">
-                      <div className="bg-[#FAF6EE]/60 rounded-2xl p-1.5 sm:p-2 border border-[#D85A30]/15 h-[300px] sm:h-[420px] md:h-[480px] flex items-center justify-center">
-                        <img
-                          src={r.src}
-                          alt={r.alt}
-                          loading="lazy"
-                          className="max-w-full max-h-full object-contain rounded-xl"
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {reviewPositions > 1 && (<>
-              <button
-                type="button"
-                aria-label="আগের রিভিউ"
-                onClick={() => goToReview(reviewIndex - 1)}
-                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white border border-[#D85A30]/30 shadow-md text-[#D85A30] flex items-center justify-center hover:bg-[#FAF6EE] active:scale-95"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                type="button"
-                aria-label="পরের রিভিউ"
-                onClick={() => goToReview(reviewIndex + 1)}
-                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-9 h-9 rounded-full bg-white border border-[#D85A30]/30 shadow-md text-[#D85A30] flex items-center justify-center hover:bg-[#FAF6EE] active:scale-95"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-
-              <div className="flex items-center justify-center gap-2 pt-4">
-                {Array.from({ length: reviewPositions }, (_, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    aria-label={`রিভিউ ${i + 1}`}
-                    onClick={() => goToReview(i)}
-                    className={`h-2 rounded-full transition-all ${i === reviewIndex ? 'w-6 bg-[#D85A30]' : 'w-2 bg-[#D85A30]/30'}`}
-                  />
-                ))}
-              </div>
-              </>)}
             </div>
           </div>
 
@@ -744,22 +661,22 @@ export const UtsabComboLandingPage: React.FC = () => {
           </h1>
 
           {/* Action Buttons: Call & WhatsApp */}
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 pt-2 pb-2">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-4 max-w-xl mx-auto">
             <a
               href="tel:+8801752421224"
-              className="inline-flex items-center justify-center gap-2.5 bg-[#D85A30] hover:bg-[#b84218] text-white font-bold text-sm sm:text-base px-6 py-3.5 sm:px-8 sm:py-4 rounded-2xl transition-all shadow-md hover:shadow-lg active:scale-95"
+              className="inline-flex items-center justify-center gap-2 bg-[#D85A30] hover:bg-[#b84218] text-white font-bold text-sm sm:text-base px-2 py-3 sm:px-6 sm:py-4 rounded-2xl transition-all shadow-md hover:shadow-lg active:scale-95"
             >
               <Phone className="w-5 h-5" />
-              <span>কল করুন: 01752-421224</span>
+              <span>01752-421224</span>
             </a>
             <a
               href="https://wa.me/8801752421224?text=আমি উৎসব কম্বো প্যাক (১ কেজি) অর্ডার করতে চাই"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 bg-[#19910f] hover:bg-[#157a0d] text-white font-bold text-sm sm:text-base px-6 py-3.5 sm:px-8 sm:py-4 rounded-2xl transition-all shadow-md hover:shadow-lg active:scale-95"
+              className="inline-flex items-center justify-center gap-2 bg-[#19910f] hover:bg-[#157a0d] text-white font-bold text-sm sm:text-base px-2 py-3 sm:px-6 sm:py-4 rounded-2xl transition-all shadow-md hover:shadow-lg active:scale-95"
             >
               <MessageCircle className="w-5 h-5" />
-              <span>হোয়াটসঅ্যাপে মেসেজ করুন</span>
+              <span>হোয়াটসঅ্যাপ</span>
             </a>
           </div>
 
@@ -1223,6 +1140,104 @@ export const UtsabComboLandingPage: React.FC = () => {
             </div>
           </div>
         </form>
+
+        {/* GOOD-TO-KNOW INFO: one clean card, one row per fact (reads well on mobile) */}
+        <div className="max-w-2xl mx-auto bg-white rounded-2xl border border-[#2E7D32]/25 shadow-xs divide-y divide-[#2E7D32]/10 text-left">
+          {[
+            { title: 'ডেলিভারি', text: 'ঢাকা ১–২ দিন, বাইরে ২–৪ দিন' },
+            { title: 'সংরক্ষণ', text: 'এয়ারটাইট বক্সে ২০–২৫ দিন', note: 'নারিকেল পুলি ৭ দিন' },
+            { title: 'রিপ্লেস', text: 'নষ্ট অবস্থায় পেলে রিপ্লেস' },
+            { title: 'হোমমেড', text: 'প্রিজারভেটিভ মুক্ত' }
+          ].map(row => (
+            <div key={row.title} className="flex items-baseline justify-between gap-3 px-4 py-3">
+              <span className="font-serif-bangla font-black text-sm sm:text-base text-[#1B5E20] shrink-0">{row.title}</span>
+              <span className="text-right">
+                <span className="block font-serif-bangla font-bold text-sm sm:text-base text-[#3A2A1E] leading-snug">{row.text}</span>
+                {row.note && (
+                  <span className="block font-serif-bangla text-[11px] sm:text-xs text-[#706050] leading-snug mt-0.5">{row.note}</span>
+                )}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* REAL CUSTOMER REVIEW SCREENSHOTS SECTION */}
+        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#D85A30]/20 space-y-6 shadow-sm mt-6">
+          <div className="text-center space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 bg-[#FAF6EE] text-[#D85A30] text-xs font-black px-3.5 py-1 rounded-full border border-[#D85A30]/20">
+              <Star className="w-3.5 h-3.5 fill-[#D85A30] text-[#D85A30]" />
+              <span>গ্রাহকদের মূল্যবান প্রতিক্রিয়া (Customer Reviews)</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-black font-serif-bangla text-[#3A2A1E]">
+              আমাদের পিঠা খেয়ে সম্মানিত গ্রাহকরা যা বলছেন
+            </h2>
+            <p className="text-xs sm:text-sm text-[#888780] font-serif-bangla max-w-lg mx-auto">
+              সারা দেশ থেকে শত শত পরিবার অঘ্রাণের খাঁটি পিঠার স্বাদ গ্রহণ করেছেন।
+            </p>
+          </div>
+
+          <div
+            className="relative pt-2"
+            onTouchStart={(e) => setReviewTouchX(e.touches[0].clientX)}
+            onTouchEnd={(e) => {
+              if (reviewTouchX === null) return;
+              const dx = e.changedTouches[0].clientX - reviewTouchX;
+              if (Math.abs(dx) > 40) goToReview(reviewIndex + (dx < 0 ? 1 : -1));
+              setReviewTouchX(null);
+            }}
+          >
+            <div className="overflow-hidden rounded-2xl">
+              <div
+                className="flex transition-transform duration-500 ease-out"
+                style={{ transform: `translateX(-${(reviewIndex * 100) / reviewsPerView}%)` }}
+              >
+                {reviewSlides.map((r) => (
+                  <div key={r.alt} className="w-full sm:w-1/3 shrink-0 px-1 sm:px-2">
+                    <div className="bg-[#FAF6EE]/60 rounded-2xl p-1.5 sm:p-2 border border-[#D85A30]/15 h-[580px] sm:h-[420px] md:h-[480px] flex items-center justify-center">
+                      <img
+                        src={r.src}
+                        alt={r.alt}
+                        loading="lazy"
+                        className="max-w-full max-h-full object-contain rounded-xl"
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {reviewPositions > 1 && (<>
+            <button
+              type="button"
+              aria-label="আগের রিভিউ"
+              onClick={() => goToReview(reviewIndex - 1)}
+              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white border border-[#D85A30]/30 shadow-md text-[#D85A30] flex items-center justify-center hover:bg-[#FAF6EE] active:scale-95"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              aria-label="পরের রিভিউ"
+              onClick={() => goToReview(reviewIndex + 1)}
+              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-9 h-9 rounded-full bg-white border border-[#D85A30]/30 shadow-md text-[#D85A30] flex items-center justify-center hover:bg-[#FAF6EE] active:scale-95"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center justify-center gap-2 pt-4">
+              {Array.from({ length: reviewPositions }, (_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={`রিভিউ ${i + 1}`}
+                  onClick={() => goToReview(i)}
+                  className={`h-2 rounded-full transition-all ${i === reviewIndex ? 'w-6 bg-[#D85A30]' : 'w-2 bg-[#D85A30]/30'}`}
+                />
+              ))}
+            </div>
+            </>)}
+          </div>
+        </div>
 
         {/* FOOTER SECTION */}
         <footer className="mt-8 py-5 px-4 text-center bg-[#FFF5EB] border border-[#D85A30]/25 rounded-2xl shadow-sm">

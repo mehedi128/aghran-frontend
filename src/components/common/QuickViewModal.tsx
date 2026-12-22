@@ -108,11 +108,13 @@ export const QuickViewModal: React.FC = () => {
                 {product.categoryEnglish} ( {product.categoryBangla} )
               </span>
 
-              <div className="flex items-center gap-1 text-amber-500 text-xs font-bold">
-                <Star className="w-4 h-4 fill-current" />
-                <span className="text-[#3A2A1E]">{product.rating}</span>
-                <span className="text-[#888780]">({product.reviewCount} reviews)</span>
-              </div>
+              {product.reviewCount > 0 && (
+                <div className="flex items-center gap-1 text-amber-500 text-xs font-bold">
+                  <Star className="w-4 h-4 fill-current" />
+                  <span className="text-[#3A2A1E]">{product.rating}</span>
+                  <span className="text-[#888780]">({product.reviewCount} reviews)</span>
+                </div>
+              )}
             </div>
 
             {/* Title */}

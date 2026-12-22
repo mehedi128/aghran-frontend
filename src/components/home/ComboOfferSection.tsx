@@ -2,6 +2,7 @@ import React from 'react';
 import { ShoppingCart, Tag, Check, Zap, Truck } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import nokshiPithaComboImg from '../../assets/images/nokshi_pitha_village_1787466507600.webp';
+import nokshiJhinukComboImage from '../../assets/images/nokshi_jhinuk_combo.webp';
 import utsabComboImage from '../../assets/images/utsab_combo_pack_classic.webp';
 
 interface ComboOffer {
@@ -10,8 +11,8 @@ interface ComboOffer {
   titleEnglish: string;
   subtitle: string;
   price: number;
-  originalPrice: number;
-  savings: number;
+  originalPrice?: number;
+  savings?: number;
   items: string[];
   image: string;
   badge?: string;
@@ -39,6 +40,25 @@ export const ComboOfferSection: React.FC = () => {
         'ঝিনুক পিঠা (২৫০ গ্রাম)',
         'নারিকেল পুলি পিঠা (২৫০ গ্রাম)',
         'নারিকেল নাড়ু (২৫০ গ্রাম)',
+        'সারা দেশে ফ্রি হোম ডেলিভারি'
+      ],
+      category: 'pitha'
+    },
+
+    {
+      id: 'char-pitha-combo',
+      titleBangla: 'চার পিঠা কম্বো (1.25 KG)',
+      titleEnglish: 'Four Pitha Combo (1.25 kg)',
+      subtitle: 'নকশি ৫০০ গ্রাম + শিরিষ ২৫০ গ্রাম + পয়সা ২৫০ গ্রাম + ঝিনুক ২৫০ গ্রাম',
+      price: 1290,
+      badge: 'ফ্রি ডেলিভারি',
+      freeDelivery: true,
+      image: nokshiJhinukComboImage,
+      items: [
+        'নকশি পিঠা (৫০০ গ্রাম)',
+        'শিরিষ পিঠা (২৫০ গ্রাম)',
+        'পয়সা পিঠা (২৫০ গ্রাম)',
+        'ঝিনুক পিঠা (২৫০ গ্রাম)',
         'সারা দেশে ফ্রি হোম ডেলিভারি'
       ],
       category: 'pitha'
@@ -80,7 +100,7 @@ export const ComboOfferSection: React.FC = () => {
       categoryEnglish: 'Traditional Pitha & Combos',
       price: combo.price,
       originalPrice: combo.originalPrice,
-      discountPercentage: Math.round(((combo.originalPrice - combo.price) / combo.originalPrice) * 100),
+      discountPercentage: combo.originalPrice ? Math.round(((combo.originalPrice - combo.price) / combo.originalPrice) * 100) : undefined,
       weight: 'Combo Pack',
       descriptionBangla: combo.subtitle,
       descriptionEnglish: combo.subtitle,
@@ -160,10 +180,12 @@ export const ComboOfferSection: React.FC = () => {
                       {combo.badge}
                     </div>
                   )}
-                  <div className="absolute top-3 right-3 bg-[#639922] text-white text-xs font-black px-3 py-1 rounded-full shadow-md flex items-center gap-1">
-                    <Tag className="w-3.5 h-3.5" />
-                    <span>সেভ ৳{combo.savings}</span>
-                  </div>
+                  {combo.savings && (
+                    <div className="absolute top-3 right-3 bg-[#639922] text-white text-xs font-black px-3 py-1 rounded-full shadow-md flex items-center gap-1">
+                      <Tag className="w-3.5 h-3.5" />
+                      <span>সেভ ৳{combo.savings}</span>
+                    </div>
+                  )}
                 </a>
 
                 {/* Body Content */}
@@ -197,9 +219,11 @@ export const ComboOfferSection: React.FC = () => {
                   <span className="text-2xl font-bold text-[#D85A30]">
                     ৳{combo.price.toLocaleString()}
                   </span>
-                  <span className="text-sm text-[#888780] line-through font-normal">
-                    ৳{combo.originalPrice.toLocaleString()}
-                  </span>
+                  {combo.originalPrice && (
+                    <span className="text-sm text-[#888780] line-through font-normal">
+                      ৳{combo.originalPrice.toLocaleString()}
+                    </span>
+                  )}
                 </div>
 
                 {/* Included Items List */}
