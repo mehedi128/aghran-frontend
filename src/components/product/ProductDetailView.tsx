@@ -72,6 +72,7 @@ export const ProductDetailView: React.FC = () => {
     ? Math.round(((currentOriginalPrice - currentPrice) / currentOriginalPrice) * 100)
     : product.discountPercentage;
   const isFreeDelivery = product.freeDelivery || qualifiesForPithaFreeDelivery([{ product, selectedVariant, quantity }]);
+  const isNokshiPitha = product.slug.endsWith('-nokshi-pitha');
   const isOutOfStock = product.stockStatus === 'Stock Out';
 
   // Related products from same category
@@ -192,6 +193,21 @@ export const ProductDetailView: React.FC = () => {
                 </div>
                 <p className="text-xs sm:text-sm font-semibold font-serif-bangla text-[#2E7D32] mt-1 leading-snug">
                   এই স্পেশাল উৎসব কম্বো প্যাকটি অর্ডার করলে সমগ্র বাংলাদেশে ডেলিভারি সম্পূর্ণ ফ্রি পাবেন। কোনো হিডেন চার্জ নেই!
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Shelf life and storage */}
+          {isNokshiPitha && (
+            <div className="flex items-start gap-3 p-3.5 sm:p-4 rounded-2xl bg-white/70 border border-[#639922]/40" id="pdp-shelf-life">
+              <Clock className="w-5 h-5 text-[#4B7518] flex-shrink-0 mt-0.5" />
+              <div className="font-serif-bangla text-[#3A2A1E]">
+                <p className="text-sm sm:text-base font-bold leading-snug">
+                  এয়ারটাইট বক্সে ২০–২৫ দিন ভালো থাকে
+                </p>
+                <p className="text-xs sm:text-sm mt-1 leading-relaxed">
+                  উপহার দিতে বা প্রবাসে নিতেও হাতে সময় থাকে। {product.storageAdvice}
                 </p>
               </div>
             </div>
