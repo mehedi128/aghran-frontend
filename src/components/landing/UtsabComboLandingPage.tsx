@@ -36,7 +36,7 @@ import puliNaru1kgPreviewImg from '../../assets/images/utsab-opt/pkg_pulinaru1kg
 import puliNaru500gPreviewImg from '../../assets/images/utsab-opt/pkg_pulinaru500g.webp';
 
 // Brand logo
-import aghranLogoImg from '../../assets/images/aghran_logo_full.png';
+import aghranLogoImg from '../../assets/images/aghran_logo.svg';
 
 // Real customer review screenshots
 import reviewMessengerImg from '../../assets/images/utsab-opt/review_messenger.webp';
