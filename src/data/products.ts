@@ -64,7 +64,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFeatured: true,
     isTopSeller: true,
     badge: 'বেস্ট সেলিং',
-    origin: 'পিঠা-পার্ক বাই তানজিলা কিচেন',
+    origin: 'অঘ্রাণ হেরিটেজ কিচেন',
     shelfLife: '২০-২৫ দিন (এয়ারটাইট বক্সে সংরক্ষণ করুন)',
     storageAdvice: 'শুকনো ও নরমাল তাপমাত্রার এয়ারটাইট বক্সে সংরক্ষণ করুন। খাওয়ার আগে সামান্য গরম করে নিলে স্বাদ দ্বিগুণ হয়।'
   },
@@ -112,7 +112,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFeatured: true,
     isTopSeller: true,
     badge: 'বেস্ট সেলিং',
-    origin: 'পিঠা-পার্ক বাই তানজিলা কিচেন',
+    origin: 'অঘ্রাণ হেরিটেজ কিচেন',
     shelfLife: '২০-২৫ দিন (এয়ারটাইট বক্সে সংরক্ষণ করুন)',
     storageAdvice: 'শুকনো কাঁচের বা ফুড-গ্রেড এয়ারটাইট বয়ামে সংরক্ষণ করুন।'
   },
@@ -159,7 +159,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFeatured: true,
     isTopSeller: true,
     badge: 'বেস্ট সেলিং',
-    origin: 'পিঠা-পার্ক বাই তানজিলা কিচেন',
+    origin: 'অঘ্রাণ হেরিটেজ কিচেন',
     shelfLife: '২০-২৫ দিন (এয়ারটাইট বক্সে সংরক্ষণ করুন)',
     storageAdvice: 'বাতাস ঢুকবে না এমন জারে সংরক্ষণ করুন যাতে মচমচে ভাব অটুট থাকে।'
   },
@@ -203,7 +203,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isTopSeller: true,
     freeDelivery: true,
     badge: 'ফ্রি ডেলিভারি',
-    origin: 'পিঠা-পার্ক বাই তানজিলা কিচেন',
+    origin: 'অঘ্রাণ হেরিটেজ কিচেন',
     shelfLife: '২০-২৫ দিন (এয়ারটাইট বক্সে সংরক্ষণ করুন)',
     storageAdvice: 'শুকনো ও স্বাভাবিক তাপমাত্রায় বাতাস ঢুকবে না এমন এয়ারটাইট বক্সে বা কাঁচের বয়ামে সংরক্ষণ করুন যাতে মচমচে ভাব দীর্ঘ দিন অটুট থাকে।'
   },
@@ -248,7 +248,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isTopSeller: true,
     freeDelivery: true,
     badge: 'ফ্রি ডেলিভারি',
-    origin: 'পিঠা-পার্ক বাই তানজিলা কিচেন',
+    origin: 'অঘ্রাণ হেরিটেজ কিচেন',
     shelfLife: '২০-২৫ দিন (এয়ারটাইট বক্সে সংরক্ষণ করুন)',
     storageAdvice: 'শুকনো স্থানে এয়ারটাইট বক্সে রাখুন।'
   },
