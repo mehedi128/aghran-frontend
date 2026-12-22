@@ -8,6 +8,7 @@ import { useStore } from '../../context/StoreContext';
 import { ProductCard } from './ProductCard';
 import { trackViewContent } from '../../services/facebookTrackingService';
 import { getDefaultVariantIndex } from '../../utils/variant';
+import { qualifiesForPithaFreeDelivery } from '../../utils/delivery';
 
 export const ProductDetailView: React.FC = () => {
   const {
@@ -70,6 +71,7 @@ export const ProductDetailView: React.FC = () => {
   const currentDiscountPercentage = (currentOriginalPrice && currentPrice < currentOriginalPrice)
     ? Math.round(((currentOriginalPrice - currentPrice) / currentOriginalPrice) * 100)
     : product.discountPercentage;
+  const isFreeDelivery = product.freeDelivery || qualifiesForPithaFreeDelivery([{ product, selectedVariant, quantity }]);
   const isOutOfStock = product.stockStatus === 'Stock Out';
 
   // Related products from same category
@@ -165,7 +167,7 @@ export const ProductDetailView: React.FC = () => {
                 </span>
               )}
             </div>
-            {product.freeDelivery && (
+            {isFreeDelivery && (
               <span className="bg-[#1B5E20] text-white text-xs sm:text-sm font-black px-4 py-2 rounded-full flex items-center gap-2 shadow-md border border-[#4CAF50]/50 animate-pulse">
                 <Truck className="w-4 h-4 text-[#81C784]" />
                 <span>🚚 ফ্রি ডেলিভারি অফার</span>

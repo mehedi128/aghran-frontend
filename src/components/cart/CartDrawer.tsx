@@ -40,7 +40,9 @@ export const CartDrawer: React.FC = () => {
   };
 
   const freeShippingThreshold = 1500;
-  const progressPercent = Math.min(100, Math.round((cartSubtotal / freeShippingThreshold) * 100));
+  const progressPercent = cart.length > 0 && freeShippingRemaining === 0
+    ? 100
+    : Math.min(100, Math.round((cartSubtotal / freeShippingThreshold) * 100));
 
   return (
     <div
@@ -75,11 +77,11 @@ export const CartDrawer: React.FC = () => {
           <div className="flex items-center justify-between text-xs mb-1.5">
             {freeShippingRemaining > 0 ? (
               <span className="text-[#3A2A1E]">
-                Add <strong className="text-[#D85A30]">৳{freeShippingRemaining}</strong> more for <strong className="text-[#639922]">FREE Dhaka Delivery</strong>!
+                Add <strong className="text-[#D85A30]">৳{freeShippingRemaining}</strong> more for <strong className="text-[#639922]">FREE Delivery</strong> (অথবা ২ কেজি পিঠা নিন)
               </span>
             ) : (
               <span className="font-bold text-[#639922] flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5" /> Congratulations! You got FREE Delivery in Dhaka!
+                <Sparkles className="w-3.5 h-3.5" /> Congratulations! You got FREE Delivery!
               </span>
             )}
             <span className="text-[11px] font-extrabold text-[#D85A30]">{progressPercent}%</span>

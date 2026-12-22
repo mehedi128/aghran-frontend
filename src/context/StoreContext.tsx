@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import { Product, ProductVariant, CartItem, Order, CategoryId, DeliveryZone, Coupon } from '../types';
 import { INITIAL_PRODUCTS, SAMPLE_COUPONS } from '../data/products';
 import { sendOrderToGoogleSheet } from '../services/googleSheetsService';
+import { qualifiesForPithaFreeDelivery } from '../utils/delivery';
 import { notifyOrder } from '../services/orderNotificationService';
 import { trackAddToCart, trackInitiateCheckout, trackPurchase } from '../services/facebookTrackingService';
 
@@ -454,7 +455,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
   const cartSubtotal = cart.reduce((total, item) => total + (item.unitPrice * item.quantity), 0);
   
-  // Shipping calculation: Inside Dhaka ৳80, Outside Dhaka ৳130. Free above ৳1500 or with Free Delivery products!
+  // Shipping calculation: Inside Dhaka ৳80, Outside Dhaka ৳130. Free above ৳1500, with 2kg+ pitha, or with Free Delivery products!
   const freeShippingThreshold = 1500;
   const hasFreeDeliveryProduct = cart.some(item => 
     item.product.freeDelivery || 
@@ -462,7 +463,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     item.product.slug === 'combo-pitha-utsab' ||
     item.product.id === 'pitha-combo-pack' ||
     item.product.slug === 'pitha-combo-pack'
-  );
+  ) || qualifiesForPithaFreeDelivery(cart);
   const isFreeShipping = cartSubtotal >= freeShippingThreshold || hasFreeDeliveryProduct;
   const baseShipping = deliveryZone === 'dhaka' ? 80 : 130;
   const shippingFee = cart.length === 0 ? 0 : (isFreeShipping ? 0 : baseShipping);
