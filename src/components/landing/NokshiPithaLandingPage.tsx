@@ -254,7 +254,8 @@ export const NokshiPithaLandingPage: React.FC = () => {
     setSelectedItems(prev => {
       const next = { ...prev };
       delete next[optionId];
-      return next;
+      // Always keep at least one package selected
+      return Object.keys(next).length > 0 ? next : prev;
     });
   };
 
@@ -267,7 +268,8 @@ export const NokshiPithaLandingPage: React.FC = () => {
     setSelectedItems(prev => {
       const next = { ...prev };
       delete next[optionId];
-      return next;
+      // Always keep at least one package selected
+      return Object.keys(next).length > 0 ? next : prev;
     });
   };
 

@@ -359,7 +359,8 @@ export const ChalerGuraLandingPage: React.FC = () => {
     setSelectedItems(prev => {
       const next = { ...prev };
       delete next[pkgId];
-      return next;
+      // Always keep at least one package selected
+      return Object.keys(next).length > 0 ? next : prev;
     });
   };
 
