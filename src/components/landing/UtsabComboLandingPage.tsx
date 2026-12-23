@@ -596,62 +596,62 @@ export const UtsabComboLandingPage: React.FC = () => {
               </h2>
             </div>
 
-            <div className="grid grid-cols-4 gap-1.5 sm:gap-4 max-w-2xl mx-auto pt-2">
+            <div className="grid grid-cols-2 gap-3.5 sm:gap-5 max-w-2xl mx-auto pt-2">
               {/* Item 1: Nokshi Pitha */}
-              <div className="bg-white rounded-xl sm:rounded-2xl p-1.5 sm:p-3 border border-[#D85A30]/20 text-center space-y-1.5 shadow-xs hover:shadow-md transition-all">
+              <div className="bg-white rounded-2xl p-3 sm:p-4 border-2 border-[#D85A30]/20 text-center space-y-2 shadow-xs hover:shadow-md transition-all">
                 <div className="aspect-square rounded-xl overflow-hidden bg-amber-50">
                   <img src={pataNokshiImg1} loading="lazy" decoding="async" alt="নকশি পিঠা" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div>
-                  <h4 className="font-serif-bangla font-black text-xs sm:text-base text-[#3A2A1E] leading-snug">
+                  <h4 className="font-serif-bangla font-black text-sm sm:text-base text-[#3A2A1E] leading-snug">
                     নকশি পিঠা
                   </h4>
-                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-1.5 sm:px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
+                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
                     ২৫০ গ্রাম
                   </span>
                 </div>
               </div>
 
               {/* Item 2: Jhinuk Pitha */}
-              <div className="bg-white rounded-xl sm:rounded-2xl p-1.5 sm:p-3 border border-[#D85A30]/20 text-center space-y-1.5 shadow-xs hover:shadow-md transition-all">
+              <div className="bg-white rounded-2xl p-3 sm:p-4 border-2 border-[#D85A30]/20 text-center space-y-2 shadow-xs hover:shadow-md transition-all">
                 <div className="aspect-square rounded-xl overflow-hidden bg-amber-50">
                   <img src={jhinukNokshiImg} loading="lazy" decoding="async" alt="ঝিনুক পিঠা" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div>
-                  <h4 className="font-serif-bangla font-black text-xs sm:text-base text-[#3A2A1E] leading-snug">
+                  <h4 className="font-serif-bangla font-black text-sm sm:text-base text-[#3A2A1E] leading-snug">
                     ঝিনুক পিঠা
                   </h4>
-                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-1.5 sm:px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
+                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
                     ২৫০ গ্রাম
                   </span>
                 </div>
               </div>
 
               {/* Item 3: Narikel Puli Pitha */}
-              <div className="bg-white rounded-xl sm:rounded-2xl p-1.5 sm:p-3 border border-[#D85A30]/20 text-center space-y-1.5 shadow-xs hover:shadow-md transition-all">
+              <div className="bg-white rounded-2xl p-3 sm:p-4 border-2 border-[#D85A30]/20 text-center space-y-2 shadow-xs hover:shadow-md transition-all">
                 <div className="aspect-square rounded-xl overflow-hidden bg-amber-50">
                   <img src={puliPithaImg} loading="lazy" decoding="async" alt="নারিকেল পুলি পিঠা" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div>
-                  <h4 className="font-serif-bangla font-black text-xs sm:text-base text-[#3A2A1E] leading-snug">
+                  <h4 className="font-serif-bangla font-black text-sm sm:text-base text-[#3A2A1E] leading-snug">
                     নারিকেল পুলি
                   </h4>
-                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-1.5 sm:px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
+                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
                     ২৫০ গ্রাম
                   </span>
                 </div>
               </div>
 
               {/* Item 4: Narikel Naru */}
-              <div className="bg-white rounded-xl sm:rounded-2xl p-1.5 sm:p-3 border border-[#D85A30]/20 text-center space-y-1.5 shadow-xs hover:shadow-md transition-all">
+              <div className="bg-white rounded-2xl p-3 sm:p-4 border-2 border-[#D85A30]/20 text-center space-y-2 shadow-xs hover:shadow-md transition-all">
                 <div className="aspect-square rounded-xl overflow-hidden bg-amber-50">
                   <img src={narikelNaruImg} loading="lazy" decoding="async" alt="নারিকেল নাড়ু" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div>
-                  <h4 className="font-serif-bangla font-black text-xs sm:text-base text-[#3A2A1E] leading-snug">
+                  <h4 className="font-serif-bangla font-black text-sm sm:text-base text-[#3A2A1E] leading-snug">
                     নারিকেল নাড়ু
                   </h4>
-                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-1.5 sm:px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
+                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
                     ২৫০ গ্রাম
                   </span>
                 </div>
