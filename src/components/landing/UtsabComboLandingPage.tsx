@@ -160,6 +160,20 @@ export const UtsabComboLandingPage: React.FC = () => {
     'opt-utsab-1kg': 1
   });
 
+  // The pre-selected package, until the customer picks something. Picking another package then
+  // replaces it, so nobody orders the default by accident. Packages the customer picked add up.
+  const untouchedDefault = useRef<string | null>('opt-utsab-1kg');
+  const pickPackage = (pkgId: string, qty: number) => {
+    const defaultId = untouchedDefault.current;
+    untouchedDefault.current = null;
+    setSelectedItems(prev => {
+      const next = { ...prev };
+      if (defaultId && defaultId !== pkgId) delete next[defaultId];
+      next[pkgId] = qty;
+      return next;
+    });
+  };
+
   // Picked choice per package (packages with `choices` start on the first one)
   const [selectedChoices, setSelectedChoices] = useState<{ [pkgId: string]: string }>({});
   const getChoice = (pkg: ComboPackageOption) => selectedChoices[pkg.id] || pkg.choices?.[0];
@@ -302,9 +316,10 @@ export const UtsabComboLandingPage: React.FC = () => {
   // Toggle or select package
   const handleToggleItem = (pkgId: string) => {
     triggerInitiateCheckout();
-    setSelectedItems(prev => {
-      const current = prev[pkgId] || 0;
-      if (current > 0) {
+    if (!selectedItems[pkgId]) {
+      pickPackage(pkgId, 1);
+    } else {
+      setSelectedItems(prev => {
         // If it's the only one, don't allow unselecting all
         if (Object.keys(prev).filter(k => prev[k] > 0).length <= 1) {
           return prev;
@@ -312,10 +327,8 @@ export const UtsabComboLandingPage: React.FC = () => {
         const updated = { ...prev };
         delete updated[pkgId];
         return updated;
-      } else {
-        return { ...prev, [pkgId]: 1 };
-      }
-    });
+      });
+    }
     if (errors.items) {
       setErrors(prev => ({ ...prev, items: '' }));
     }
@@ -328,7 +341,7 @@ export const UtsabComboLandingPage: React.FC = () => {
       handleToggleItem(pkgId);
       return;
     }
-    setSelectedItems(prev => ({ ...prev, [pkgId]: Math.min(10, qty) }));
+    pickPackage(pkgId, Math.min(10, qty));
   };
 
   // Active selected list

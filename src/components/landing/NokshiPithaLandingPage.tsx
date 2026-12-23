@@ -177,6 +177,20 @@ export const NokshiPithaLandingPage: React.FC = () => {
     'opt-nokshi-2kg': 1
   });
 
+  // The pre-selected package, until the customer picks something. Picking another package then
+  // replaces it, so nobody orders the default by accident. Packages the customer picked add up.
+  const untouchedDefault = useRef<string | null>('opt-nokshi-2kg');
+  const pickPackage = (optionId: string, qty: number) => {
+    const defaultId = untouchedDefault.current;
+    untouchedDefault.current = null;
+    setSelectedItems(prev => {
+      const next = { ...prev };
+      if (defaultId && defaultId !== optionId) delete next[defaultId];
+      next[optionId] = qty;
+      return next;
+    });
+  };
+
   // Track InitiateCheckout once when customer starts interacting with packages or form
   const [hasTrackedCheckout, setHasTrackedCheckout] = useState(false);
   // AddPaymentInfo once, when the customer types the first character in name/phone/address
@@ -233,27 +247,27 @@ export const NokshiPithaLandingPage: React.FC = () => {
 
   // Toggle Item checkbox
   const handleToggleItem = (optionId: string) => {
+    if (!selectedItems[optionId]) {
+      pickPackage(optionId, 1);
+      return;
+    }
     setSelectedItems(prev => {
-      const current = prev[optionId] || 0;
-      if (current > 0) {
-        const next = { ...prev };
-        delete next[optionId];
-        return next;
-      } else {
-        return { ...prev, [optionId]: 1 };
-      }
+      const next = { ...prev };
+      delete next[optionId];
+      return next;
     });
   };
 
   // Modify quantity (+ / -)
   const handleQuantityChange = (optionId: string, newQty: number) => {
+    if (newQty > 0) {
+      pickPackage(optionId, newQty);
+      return;
+    }
     setSelectedItems(prev => {
-      if (newQty <= 0) {
-        const next = { ...prev };
-        delete next[optionId];
-        return next;
-      }
-      return { ...prev, [optionId]: newQty };
+      const next = { ...prev };
+      delete next[optionId];
+      return next;
     });
   };
 

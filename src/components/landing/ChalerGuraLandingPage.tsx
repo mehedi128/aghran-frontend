@@ -163,6 +163,20 @@ export const ChalerGuraLandingPage: React.FC = () => {
     'pkg-chal-5kg': 1
   });
 
+  // The pre-selected package, until the customer picks something. Picking another package then
+  // replaces it, so nobody orders the default by accident. Packages the customer picked add up.
+  const untouchedDefault = useRef<string | null>('pkg-chal-5kg');
+  const pickPackage = (pkgId: string, qty: number) => {
+    const defaultId = untouchedDefault.current;
+    untouchedDefault.current = null;
+    setSelectedItems(prev => {
+      const next = { ...prev };
+      if (defaultId && defaultId !== pkgId) delete next[defaultId];
+      next[pkgId] = qty;
+      return next;
+    });
+  };
+
   // Extra products section: productId -> chosen size & quantity (present = selected)
   const [addonSelections, setAddonSelections] = useState<{ [productId: string]: { size: AddonSize; quantity: number } }>({});
 
@@ -322,29 +336,30 @@ export const ChalerGuraLandingPage: React.FC = () => {
 
   // Toggle package
   const handleSelectPackage = (pkgId: string) => {
+    if (!selectedItems[pkgId]) {
+      pickPackage(pkgId, 1);
+      return;
+    }
     setSelectedItems(prev => {
-      const current = prev[pkgId] || 0;
-      if (current > 0) {
-        // If clicking already selected, keep it or allow deselection if more than 1 selected
-        const keys = Object.keys(prev).filter(k => prev[k] > 0);
-        if (keys.length === 1 && keys[0] === pkgId) return prev; // keep at least one
-        const next = { ...prev };
-        delete next[pkgId];
-        return next;
-      }
-      return { ...prev, [pkgId]: 1 };
+      // If clicking already selected, keep it or allow deselection if more than 1 selected
+      const keys = Object.keys(prev).filter(k => prev[k] > 0);
+      if (keys.length === 1 && keys[0] === pkgId) return prev; // keep at least one
+      const next = { ...prev };
+      delete next[pkgId];
+      return next;
     });
   };
 
   // Quantity modifier (+ / -)
   const handleQuantityChange = (pkgId: string, newQty: number) => {
+    if (newQty > 0) {
+      pickPackage(pkgId, newQty);
+      return;
+    }
     setSelectedItems(prev => {
-      if (newQty <= 0) {
-        const next = { ...prev };
-        delete next[pkgId];
-        return next;
-      }
-      return { ...prev, [pkgId]: newQty };
+      const next = { ...prev };
+      delete next[pkgId];
+      return next;
     });
   };
 
