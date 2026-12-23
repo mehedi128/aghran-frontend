@@ -12,7 +12,9 @@ import {
   Lock,
   ShoppingBag,
   X,
-  Images
+  Images,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { getNextOrderNumber } from '../../services/orderNumberService';
@@ -220,6 +222,38 @@ export const NokshiPithaLandingPage: React.FC = () => {
       });
     }
   };
+
+  // Customer review slider: 1 card on phones, 2 on tablets, all 3 from the lg breakpoint (desktop) up
+  const getReviewsPerView = () => {
+    if (window.matchMedia('(min-width: 1024px)').matches) return 3;
+    return window.matchMedia('(min-width: 640px)').matches ? 2 : 1;
+  };
+  const [reviewsPerView, setReviewsPerView] = useState(getReviewsPerView);
+  const [reviewIndex, setReviewIndex] = useState(0);
+  const [reviewTouchX, setReviewTouchX] = useState<number | null>(null);
+  const reviewPositions = Math.max(1, TESTIMONIALS.length - reviewsPerView + 1);
+  const goToReview = (i: number) => {
+    setReviewIndex(((i % reviewPositions) + reviewPositions) % reviewPositions);
+  };
+
+  useEffect(() => {
+    const queries = ['(min-width: 640px)', '(min-width: 1024px)'].map(q => window.matchMedia(q));
+    const onChange = () => setReviewsPerView(getReviewsPerView());
+    queries.forEach(mq => mq.addEventListener('change', onChange));
+    return () => queries.forEach(mq => mq.removeEventListener('change', onChange));
+  }, []);
+
+  // Keep the index valid when the number of visible cards changes
+  useEffect(() => {
+    if (reviewIndex >= reviewPositions) setReviewIndex(0);
+  }, [reviewPositions, reviewIndex]);
+
+  // Auto-advance every 4s when there is something to slide; restarts after any manual change
+  useEffect(() => {
+    if (reviewPositions <= 1) return;
+    const t = setTimeout(() => goToReview(reviewIndex + 1), 4000);
+    return () => clearTimeout(t);
+  }, [reviewIndex, reviewPositions]);
 
   // Photo Gallery State
   const [selectedGalleryImg, setSelectedGalleryImg] = useState<string | null>(null);
@@ -565,55 +599,106 @@ export const NokshiPithaLandingPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {TESTIMONIALS.map((t) => (
-                <div
-                  key={t.id}
-                  className="bg-[#FAF6EE]/60 rounded-2xl p-4 sm:p-5 border border-[#D85A30]/15 flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow"
-                >
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center text-amber-500">
-                        {[...Array(t.rating)].map((_, i) => (
-                          <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                        ))}
-                      </div>
-                      <span className="text-[10px] text-[#639922] bg-[#E8F5E9] px-2 py-0.5 rounded-full font-bold flex items-center gap-1">
-                        <CheckCircle2 className="w-3 h-3" />
-                        ভেরিফাইড ক্রেতা
-                      </span>
-                    </div>
+            <div
+              onTouchStart={(e) => setReviewTouchX(e.touches[0].clientX)}
+              onTouchEnd={(e) => {
+                if (reviewTouchX === null) return;
+                const dx = e.changedTouches[0].clientX - reviewTouchX;
+                if (Math.abs(dx) > 40) goToReview(reviewIndex + (dx < 0 ? 1 : -1));
+                setReviewTouchX(null);
+              }}
+            >
+              <div className="relative">
+                <div className="overflow-hidden">
+                  <div
+                    className="flex transition-transform duration-500 ease-out"
+                    style={{ transform: `translateX(-${(reviewIndex * 100) / reviewsPerView}%)` }}
+                  >
+                    {TESTIMONIALS.map((t) => (
+                      <div key={t.id} className="w-full sm:w-1/2 lg:w-1/3 shrink-0 px-1 sm:px-2">
+                      <div
+                        className="h-full bg-[#FAF6EE]/60 rounded-2xl p-4 sm:p-5 border border-[#D85A30]/15 flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow"
+                      >
+                        <div className="space-y-2.5">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center text-amber-500">
+                              {[...Array(t.rating)].map((_, i) => (
+                                <Star key={i} className="w-3.5 h-3.5 fill-current" />
+                              ))}
+                            </div>
+                            <span className="text-[10px] text-[#639922] bg-[#E8F5E9] px-2 py-0.5 rounded-full font-bold flex items-center gap-1">
+                              <CheckCircle2 className="w-3 h-3" />
+                              ভেরিফাইড ক্রেতা
+                            </span>
+                          </div>
 
-                    <p className="text-xs sm:text-[13px] font-serif-bangla text-[#3A2A1E] leading-relaxed italic">
-                      "{t.commentBangla || t.comment}"
-                    </p>
-                  </div>
+                          <p className="text-xs sm:text-[13px] font-serif-bangla text-[#3A2A1E] leading-relaxed italic">
+                            "{t.commentBangla || t.comment}"
+                          </p>
+                        </div>
 
-                  <div className="flex items-center gap-3 pt-3 border-t border-[#D85A30]/10">
-                    {t.avatarUrl ? (
-                      <img
-                        src={t.avatarUrl}
-                        alt={t.authorBangla || t.author}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-10 h-10 rounded-full object-cover border border-[#D85A30]/20 shrink-0"
-                      />
-                    ) : (
-                      <div className="w-10 h-10 rounded-full bg-[#D85A30]/10 text-[#D85A30] font-bold flex items-center justify-center text-xs shrink-0">
-                        {(t.authorBangla || t.author).charAt(0)}
+                        <div className="flex items-center gap-3 pt-3 border-t border-[#D85A30]/10">
+                          {t.avatarUrl ? (
+                            <img
+                              src={t.avatarUrl}
+                              alt={t.authorBangla || t.author}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-10 h-10 rounded-full object-cover border border-[#D85A30]/20 shrink-0"
+                            />
+                          ) : (
+                            <div className="w-10 h-10 rounded-full bg-[#D85A30]/10 text-[#D85A30] font-bold flex items-center justify-center text-xs shrink-0">
+                              {(t.authorBangla || t.author).charAt(0)}
+                            </div>
+                          )}
+                          <div className="min-w-0 flex-1">
+                            <h4 className="text-xs sm:text-sm font-bold text-[#3A2A1E] font-serif-bangla truncate">
+                              {t.authorBangla || t.author}
+                            </h4>
+                            <p className="text-[11px] text-[#888780] truncate">
+                              {t.location}
+                            </p>
+                          </div>
+                        </div>
                       </div>
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <h4 className="text-xs sm:text-sm font-bold text-[#3A2A1E] font-serif-bangla truncate">
-                        {t.authorBangla || t.author}
-                      </h4>
-                      <p className="text-[11px] text-[#888780] truncate">
-                        {t.location}
-                      </p>
-                    </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
-              ))}
+
+                {reviewPositions > 1 && (<>
+                  <button
+                    type="button"
+                    aria-label="আগের রিভিউ"
+                    onClick={() => goToReview(reviewIndex - 1)}
+                    className="absolute left-0 -translate-x-1/2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white border border-[#D85A30]/30 shadow-md text-[#D85A30] flex items-center justify-center hover:bg-[#FAF6EE] active:scale-95 cursor-pointer"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="পরের রিভিউ"
+                    onClick={() => goToReview(reviewIndex + 1)}
+                    className="absolute right-0 translate-x-1/2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white border border-[#D85A30]/30 shadow-md text-[#D85A30] flex items-center justify-center hover:bg-[#FAF6EE] active:scale-95 cursor-pointer"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>)}
+              </div>
+
+              {reviewPositions > 1 && (
+                <div className="flex items-center justify-center gap-2 pt-4">
+                  {Array.from({ length: reviewPositions }, (_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      aria-label={`রিভিউ ${i + 1}`}
+                      onClick={() => goToReview(i)}
+                      className={`h-2 rounded-full transition-all cursor-pointer ${i === reviewIndex ? 'w-6 bg-[#D85A30]' : 'w-2 bg-[#D85A30]/30'}`}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
