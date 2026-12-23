@@ -527,21 +527,6 @@ export const UtsabComboLandingPage: React.FC = () => {
             </div>
           </div>
 
-          {/* TRUST STRIP: the main reasons to buy, visible before any long scroll */}
-          <div className="grid grid-cols-2 gap-2 max-w-2xl mx-auto">
-            {[
-              { icon: Truck, text: 'ঢাকা ১–২ দিন, বাইরে ২–৪ দিন' },
-              { icon: ShieldCheck, text: 'নষ্ট পেলে রিপ্লেস' },
-              { icon: Lock, text: 'হাতে পেয়ে টাকা দিন' },
-              { icon: CheckCircle2, text: 'হোমমেড, প্রিজারভেটিভ মুক্ত' }
-            ].map(({ icon: Icon, text }) => (
-              <div key={text} className="flex items-center gap-2 bg-white rounded-xl border border-[#2E7D32]/25 px-3 py-2.5 text-left">
-                <Icon className="w-4 h-4 text-[#2E7D32] shrink-0" />
-                <span className="font-serif-bangla font-bold text-xs sm:text-sm text-[#3A2A1E] leading-snug">{text}</span>
-              </div>
-            ))}
-          </div>
-
           {/* 24-HOUR COUNTDOWN TIMER SECTION */}
           <div className="max-w-2xl mx-auto bg-gradient-to-br from-red-600 via-rose-600 to-red-700 rounded-3xl border-2 border-red-400/40 p-5 sm:p-6 shadow-xl shadow-red-600/25 space-y-4 text-center">
             <div className="flex items-center justify-center gap-2 text-xl sm:text-2xl font-black font-serif-bangla text-white drop-shadow-sm">
@@ -674,6 +659,107 @@ export const UtsabComboLandingPage: React.FC = () => {
             </div>
           </div>
 
+        </div>
+
+        {/* GOOD-TO-KNOW INFO: one clean card, one row per fact (reads well on mobile) */}
+        <div className="max-w-2xl mx-auto bg-white rounded-2xl border border-[#2E7D32]/25 shadow-xs divide-y divide-[#2E7D32]/10 text-left">
+          {[
+            { title: 'ডেলিভারি', text: 'ঢাকা ১–২ দিন, বাইরে ২–৪ দিন' },
+            { title: 'সংরক্ষণ', text: 'এয়ারটাইট বক্সে ২০–২৫ দিন', note: 'নারিকেল পুলি ৭ দিন' },
+            { title: 'রিপ্লেস', text: 'নষ্ট অবস্থায় পেলে রিপ্লেস' },
+            { title: 'হোমমেড', text: 'প্রিজারভেটিভ মুক্ত' }
+          ].map(row => (
+            <div key={row.title} className="flex items-baseline justify-between gap-3 px-4 py-3">
+              <span className="font-serif-bangla font-black text-sm sm:text-base text-[#1B5E20] shrink-0">{row.title}</span>
+              <span className="text-right">
+                <span className="block font-serif-bangla font-bold text-sm sm:text-base text-[#3A2A1E] leading-snug">{row.text}</span>
+                {row.note && (
+                  <span className="block font-serif-bangla text-[11px] sm:text-xs text-[#706050] leading-snug mt-0.5">{row.note}</span>
+                )}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* REAL CUSTOMER REVIEW SCREENSHOTS SECTION */}
+        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#D85A30]/20 space-y-6 shadow-sm mt-6">
+          <div className="text-center space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 bg-[#FAF6EE] text-[#D85A30] text-xs font-black px-3.5 py-1 rounded-full border border-[#D85A30]/20">
+              <Star className="w-3.5 h-3.5 fill-[#D85A30] text-[#D85A30]" />
+              <span>গ্রাহকদের মূল্যবান প্রতিক্রিয়া (Customer Reviews)</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-black font-serif-bangla text-[#3A2A1E]">
+              আমাদের পিঠা খেয়ে সম্মানিত গ্রাহকরা যা বলছেন
+            </h2>
+            <p className="text-xs sm:text-sm text-[#888780] font-serif-bangla max-w-lg mx-auto">
+              সারা দেশ থেকে শত শত পরিবার অঘ্রাণের খাঁটি পিঠার স্বাদ গ্রহণ করেছেন।
+            </p>
+          </div>
+
+          <div
+            className="relative pt-2"
+            onTouchStart={(e) => setReviewTouchX(e.touches[0].clientX)}
+            onTouchEnd={(e) => {
+              if (reviewTouchX === null) return;
+              const dx = e.changedTouches[0].clientX - reviewTouchX;
+              if (Math.abs(dx) > 40) goToReview(reviewIndex + (dx < 0 ? 1 : -1));
+              setReviewTouchX(null);
+            }}
+          >
+            <div className="overflow-hidden rounded-2xl">
+              <div
+                className="flex transition-transform duration-500 ease-out"
+                style={{ transform: `translateX(-${(reviewIndex * 100) / reviewsPerView}%)` }}
+              >
+                {reviewSlides.map((r) => (
+                  <div key={r.alt} className="w-full sm:w-1/3 shrink-0 px-1 sm:px-2">
+                    <div className="bg-[#FAF6EE]/60 rounded-2xl p-1.5 sm:p-2 border border-[#D85A30]/15 h-[580px] sm:h-[420px] md:h-[480px] flex items-center justify-center">
+                      <img
+                        src={r.src}
+                        alt={r.alt}
+                        loading="lazy"
+                        className="max-w-full max-h-full object-contain rounded-xl"
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {reviewPositions > 1 && (<>
+            <button
+              type="button"
+              aria-label="আগের রিভিউ"
+              onClick={() => goToReview(reviewIndex - 1)}
+              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white border border-[#D85A30]/30 shadow-md text-[#D85A30] flex items-center justify-center hover:bg-[#FAF6EE] active:scale-95"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              aria-label="পরের রিভিউ"
+              onClick={() => goToReview(reviewIndex + 1)}
+              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-9 h-9 rounded-full bg-white border border-[#D85A30]/30 shadow-md text-[#D85A30] flex items-center justify-center hover:bg-[#FAF6EE] active:scale-95"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center justify-center gap-2 pt-4">
+              {Array.from({ length: reviewPositions }, (_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={`রিভিউ ${i + 1}`}
+                  onClick={() => goToReview(i)}
+                  className={`h-2 rounded-full transition-all ${i === reviewIndex ? 'w-6 bg-[#D85A30]' : 'w-2 bg-[#D85A30]/30'}`}
+                />
+              ))}
+            </div>
+            </>)}
+          </div>
+        </div>
+
+        <div className="text-center space-y-4">
           {/* Simple Instruction Text */}
           <h1 className="text-lg sm:text-xl md:text-2xl font-bold font-serif-bangla text-[#3A2A1E] leading-relaxed max-w-3xl mx-auto px-2 pt-4">
             নিচে নাম, মোবাইল ও ঠিকানা দিয়ে <span className="text-[#B84218] font-black">অর্ডার কনফার্ম করুন</span>।
@@ -1153,104 +1239,6 @@ export const UtsabComboLandingPage: React.FC = () => {
             </div>
           </div>
         </form>
-
-        {/* GOOD-TO-KNOW INFO: one clean card, one row per fact (reads well on mobile) */}
-        <div className="max-w-2xl mx-auto bg-white rounded-2xl border border-[#2E7D32]/25 shadow-xs divide-y divide-[#2E7D32]/10 text-left">
-          {[
-            { title: 'ডেলিভারি', text: 'ঢাকা ১–২ দিন, বাইরে ২–৪ দিন' },
-            { title: 'সংরক্ষণ', text: 'এয়ারটাইট বক্সে ২০–২৫ দিন', note: 'নারিকেল পুলি ৭ দিন' },
-            { title: 'রিপ্লেস', text: 'নষ্ট অবস্থায় পেলে রিপ্লেস' },
-            { title: 'হোমমেড', text: 'প্রিজারভেটিভ মুক্ত' }
-          ].map(row => (
-            <div key={row.title} className="flex items-baseline justify-between gap-3 px-4 py-3">
-              <span className="font-serif-bangla font-black text-sm sm:text-base text-[#1B5E20] shrink-0">{row.title}</span>
-              <span className="text-right">
-                <span className="block font-serif-bangla font-bold text-sm sm:text-base text-[#3A2A1E] leading-snug">{row.text}</span>
-                {row.note && (
-                  <span className="block font-serif-bangla text-[11px] sm:text-xs text-[#706050] leading-snug mt-0.5">{row.note}</span>
-                )}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        {/* REAL CUSTOMER REVIEW SCREENSHOTS SECTION */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#D85A30]/20 space-y-6 shadow-sm mt-6">
-          <div className="text-center space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 bg-[#FAF6EE] text-[#D85A30] text-xs font-black px-3.5 py-1 rounded-full border border-[#D85A30]/20">
-              <Star className="w-3.5 h-3.5 fill-[#D85A30] text-[#D85A30]" />
-              <span>গ্রাহকদের মূল্যবান প্রতিক্রিয়া (Customer Reviews)</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-black font-serif-bangla text-[#3A2A1E]">
-              আমাদের পিঠা খেয়ে সম্মানিত গ্রাহকরা যা বলছেন
-            </h2>
-            <p className="text-xs sm:text-sm text-[#888780] font-serif-bangla max-w-lg mx-auto">
-              সারা দেশ থেকে শত শত পরিবার অঘ্রাণের খাঁটি পিঠার স্বাদ গ্রহণ করেছেন।
-            </p>
-          </div>
-
-          <div
-            className="relative pt-2"
-            onTouchStart={(e) => setReviewTouchX(e.touches[0].clientX)}
-            onTouchEnd={(e) => {
-              if (reviewTouchX === null) return;
-              const dx = e.changedTouches[0].clientX - reviewTouchX;
-              if (Math.abs(dx) > 40) goToReview(reviewIndex + (dx < 0 ? 1 : -1));
-              setReviewTouchX(null);
-            }}
-          >
-            <div className="overflow-hidden rounded-2xl">
-              <div
-                className="flex transition-transform duration-500 ease-out"
-                style={{ transform: `translateX(-${(reviewIndex * 100) / reviewsPerView}%)` }}
-              >
-                {reviewSlides.map((r) => (
-                  <div key={r.alt} className="w-full sm:w-1/3 shrink-0 px-1 sm:px-2">
-                    <div className="bg-[#FAF6EE]/60 rounded-2xl p-1.5 sm:p-2 border border-[#D85A30]/15 h-[580px] sm:h-[420px] md:h-[480px] flex items-center justify-center">
-                      <img
-                        src={r.src}
-                        alt={r.alt}
-                        loading="lazy"
-                        className="max-w-full max-h-full object-contain rounded-xl"
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {reviewPositions > 1 && (<>
-            <button
-              type="button"
-              aria-label="আগের রিভিউ"
-              onClick={() => goToReview(reviewIndex - 1)}
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white border border-[#D85A30]/30 shadow-md text-[#D85A30] flex items-center justify-center hover:bg-[#FAF6EE] active:scale-95"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              aria-label="পরের রিভিউ"
-              onClick={() => goToReview(reviewIndex + 1)}
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-9 h-9 rounded-full bg-white border border-[#D85A30]/30 shadow-md text-[#D85A30] flex items-center justify-center hover:bg-[#FAF6EE] active:scale-95"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-
-            <div className="flex items-center justify-center gap-2 pt-4">
-              {Array.from({ length: reviewPositions }, (_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  aria-label={`রিভিউ ${i + 1}`}
-                  onClick={() => goToReview(i)}
-                  className={`h-2 rounded-full transition-all ${i === reviewIndex ? 'w-6 bg-[#D85A30]' : 'w-2 bg-[#D85A30]/30'}`}
-                />
-              ))}
-            </div>
-            </>)}
-          </div>
-        </div>
 
         {/* FOOTER SECTION */}
         <footer className="mt-8 py-5 px-4 text-center bg-[#FFF5EB] border border-[#D85A30]/25 rounded-2xl shadow-sm">
