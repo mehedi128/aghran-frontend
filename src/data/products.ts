@@ -8,6 +8,7 @@ import narikelPuliImage1 from '../assets/images/narikel_puli_pitha_1.webp';
 import narikelPuliImage2 from '../assets/images/narikel_puli_pitha_2.webp';
 import charPithaComboImage from '../assets/images/char_pitha_combo.webp';
 import tinPithaComboImage from '../assets/images/tin_pitha_combo.webp';
+import syringePithaImage from '../assets/images/syringe_pitha.webp';
 import jhinukPithaImage1 from '../assets/images/jn0.webp';
 import jhinukPithaImage2 from '../assets/images/jn1.webp';
 import phulNokshiImage1 from '../assets/images/pn0.webp';
@@ -334,6 +335,48 @@ export const INITIAL_PRODUCTS: Product[] = [
     ],
     isFeatured: true,
     freeDelivery: true,
+    badge: 'নতুন',
+    origin: 'অঘ্রাণ হেরিটেজ কিচেন',
+    shelfLife: 'এয়ারটাইট বক্সে সংরক্ষণ করুন',
+    storageAdvice: 'শুকনো স্থানে বাতাস ঢুকবে না এমন এয়ারটাইট বক্সে রাখুন।'
+  },
+
+  {
+    id: 'syringe-pitha',
+    slug: 'syringe-pitha',
+    nameBangla: 'সিরিঞ্জ পিঠা',
+    nameEnglish: 'সিরিঞ্জ পিঠা (Syringe Pitha)',
+    category: 'pitha',
+    categoryBangla: 'ঐতিহ্যবাহী পিঠা',
+    categoryEnglish: 'Traditional Pitha',
+    price: 400,
+    weight: '500g Pack',
+    variants: [
+      { id: 'v-syringe-500g', name: '500g', weight: '500g', price: 400, inStock: true },
+      { id: 'v-syringe-1kg', name: '1kg', weight: '1kg', price: 750, inStock: true }
+    ],
+    descriptionBangla: 'প্রাকৃতিক সবজির রস, বিটরুট, গাজর ও পালং শাকের রসে তৈরি। কোনো কৃত্রিম রং নয়, স্বাস্থ্যসম্মত ও সুস্বাদু সিরিঞ্জ পিঠা।',
+    descriptionEnglish: 'Syringe Pitha coloured naturally with beetroot, carrot and spinach juice. No artificial colours.',
+    shortDescription: 'বিটরুট, গাজর ও পালং শাকের রসে তৈরি, কোনো কৃত্রিম রং নেই।',
+    ingredients: [
+      'বিটরুটের রস',
+      'গাজরের রস',
+      'পালং শাকের রস'
+    ],
+    features: [
+      'প্রাকৃতিক সবজির রসে তৈরি',
+      'কোনো কৃত্রিম রং নেই',
+      'স্বাস্থ্যসম্মত ও সুস্বাদু'
+    ],
+    stockStatus: 'In Stock',
+    stockCount: 50,
+    // New product: no reviews yet, so the rating is hidden until there are real ones
+    rating: 0,
+    reviewCount: 0,
+    images: [
+      syringePithaImage
+    ],
+    isFeatured: true,
     badge: 'নতুন',
     origin: 'অঘ্রাণ হেরিটেজ কিচেন',
     shelfLife: 'এয়ারটাইট বক্সে সংরক্ষণ করুন',
