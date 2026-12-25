@@ -355,9 +355,9 @@ export const INITIAL_PRODUCTS: Product[] = [
       { id: 'v-syringe-500g', name: '500g', weight: '500g', price: 400, inStock: true },
       { id: 'v-syringe-1kg', name: '1kg', weight: '1kg', price: 750, inStock: true }
     ],
-    descriptionBangla: 'প্রাকৃতিক সবজির রস, বিটরুট, গাজর ও পালং শাকের রসে তৈরি। কোনো কৃত্রিম রং নয়, স্বাস্থ্যসম্মত ও সুস্বাদু সিরিঞ্জ পিঠা।',
-    descriptionEnglish: 'Syringe Pitha coloured naturally with beetroot, carrot and spinach juice. No artificial colours.',
-    shortDescription: 'বিটরুট, গাজর ও পালং শাকের রসে তৈরি, কোনো কৃত্রিম রং নেই।',
+    descriptionBangla: 'প্রাকৃতিক সবজির রস, বিটরুট, গাজর ও পালং শাকের রসে তৈরি। কোনো কৃত্রিম রং নয়, স্বাস্থ্যসম্মত ও সুস্বাদু সিরিঞ্জ পিঠা। পিঠা কাঁচা পাঠানো হয়, ভেজে খেতে হবে।',
+    descriptionEnglish: 'Syringe Pitha coloured naturally with beetroot, carrot and spinach juice. No artificial colours. Delivered raw, fry before eating.',
+    shortDescription: 'বিটরুট, গাজর ও পালং শাকের রসে তৈরি, কোনো কৃত্রিম রং নেই। কাঁচা পিঠা, ভেজে খেতে হবে।',
     ingredients: [
       'বিটরুটের রস',
       'গাজরের রস',
@@ -366,7 +366,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     features: [
       'প্রাকৃতিক সবজির রসে তৈরি',
       'কোনো কৃত্রিম রং নেই',
-      'স্বাস্থ্যসম্মত ও সুস্বাদু'
+      'স্বাস্থ্যসম্মত ও সুস্বাদু',
+      'কাঁচা পিঠা, ভেজে খেতে হবে'
     ],
     stockStatus: 'In Stock',
     stockCount: 50,

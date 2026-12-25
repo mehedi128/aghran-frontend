@@ -73,6 +73,7 @@ export const ProductDetailView: React.FC = () => {
     : product.discountPercentage;
   const isFreeDelivery = product.freeDelivery || qualifiesForPithaFreeDelivery([{ product, selectedVariant, quantity }]);
   const isNokshiPitha = product.slug.endsWith('-nokshi-pitha');
+  const isRawPitha = product.slug === 'syringe-pitha';
   const isOutOfStock = product.stockStatus === 'Stock Out';
 
   // Related products from same category
@@ -210,6 +211,15 @@ export const ProductDetailView: React.FC = () => {
                   উপহার দিতে বা প্রবাসে নিতেও হাতে সময় থাকে। {product.storageAdvice}
                 </p>
               </div>
+            </div>
+          )}
+
+          {/* Sold raw: say so before the customer picks a size */}
+          {isRawPitha && (
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-white/70 border border-[#D85A30]/40 font-serif-bangla text-[#3A2A1E]" id="pdp-raw-notice">
+              <p className="text-sm sm:text-base font-bold leading-snug">
+                এটি কাঁচা পিঠা, ভেজে খেতে হবে
+              </p>
             </div>
           )}
 
@@ -466,7 +476,9 @@ export const ProductDetailView: React.FC = () => {
               <div className="p-4 bg-[#639922]/10 rounded-2xl space-y-2">
                 <h4 className="font-bold text-[#639922]">Aghran Freshness Recommendation:</h4>
                 <p className="text-[#3A2A1E]">
-                  For Pithas, warm gently on a pan or microwave for 20 seconds to revive maximum aroma. For spices, always use a clean dry spoon to maintain shelf freshness.
+                  {isRawPitha
+                    ? 'পিঠা কাঁচা পাঠানো হয়। খাওয়ার আগে তেলে ভেজে নিন।'
+                    : 'For Pithas, warm gently on a pan or microwave for 20 seconds to revive maximum aroma. For spices, always use a clean dry spoon to maintain shelf freshness.'}
                 </p>
               </div>
             </div>
