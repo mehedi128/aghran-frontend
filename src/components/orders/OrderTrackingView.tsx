@@ -204,13 +204,13 @@ export const OrderTrackingView: React.FC = () => {
 
             <div className="flex items-center gap-2">
               <a
-                href="tel:+8801712345678"
+                href="tel:+8801752421224"
                 className="bg-[#3A2A1E] text-[#FAF6EE] px-4 py-2 rounded-xl font-bold hover:bg-[#D85A30] transition-colors"
               >
-                Call: 01712-345678
+                Call: 01752-421224
               </a>
               <a
-                href="https://wa.me/8801712345678"
+                href="https://wa.me/8801752421224"
                 target="_blank"
                 rel="noreferrer"
                 className="bg-[#639922] text-[#FAF6EE] px-4 py-2 rounded-xl font-bold hover:bg-[#52811a] transition-colors flex items-center gap-1"

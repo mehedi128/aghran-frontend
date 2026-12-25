@@ -48,12 +48,12 @@ export const TopUtilityBar: React.FC = () => {
           </button>
 
           <a
-            href="tel:+8801712345678"
+            href="tel:+8801752421224"
             className="hidden lg:inline-flex items-center gap-1.5 text-[#FAC775] font-semibold hover:underline"
             id="top-helpline-link"
           >
             <Phone className="w-3.5 h-3.5" />
-            <span>Hotline: +880 1712-345678</span>
+            <span>Hotline: +880 1752-421224</span>
           </a>
 
           <div className="text-[#FAF6EE]/70 border-l border-[#FAF6EE]/20 pl-3">

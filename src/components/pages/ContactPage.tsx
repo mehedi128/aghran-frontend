@@ -57,12 +57,12 @@ export const ContactPage: React.FC = () => {
               Available every day from 9:00 AM to 10:00 PM (Bangladesh Time).
             </p>
             <div className="space-y-1 text-sm font-black text-[#D85A30]">
-              <a href="tel:+8801712345678" className="block hover:underline">
-                +880 1712-345678 (Hotline)
+              <a href="tel:+8801752421224" className="block hover:underline">
+                +880 1752-421224 (Hotline)
               </a>
-              <a href="https://wa.me/8801712345678" target="_blank" rel="noreferrer" className="block text-[#639922] hover:underline flex items-center gap-1">
+              <a href="https://wa.me/8801752421224" target="_blank" rel="noreferrer" className="block text-[#639922] hover:underline flex items-center gap-1">
                 <MessageSquare className="w-4 h-4" />
-                WhatsApp: +880 1712-345678
+                WhatsApp: +880 1752-421224
               </a>
             </div>
           </div>
