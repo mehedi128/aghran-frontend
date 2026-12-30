@@ -2,7 +2,8 @@ import { Order } from '../types';
 
 // Customer SMS (Textbee) and admin Telegram alert are sent by the /api/notify-order
 // server function. Bot token and SMS API key stay on the server, never in this bundle.
-export const notifyOrder = async (order: Order): Promise<void> => {
+// Resolves to true only when the shop's Telegram alert was really sent.
+export const notifyOrder = async (order: Order): Promise<boolean> => {
   try {
     const res = await fetch('/api/notify-order', {
       method: 'POST',
@@ -31,8 +32,12 @@ export const notifyOrder = async (order: Order): Promise<void> => {
     });
     if (!res.ok) {
       console.error('Order notification failed:', res.status, await res.text().catch(() => ''));
+      return false;
     }
+    const data = await res.json().catch(() => null);
+    return data?.telegram?.sent === true;
   } catch (err) {
     console.error('Failed to dispatch order notifications:', err);
+    return false;
   }
 };

@@ -4,6 +4,7 @@ import { INITIAL_PRODUCTS, SAMPLE_COUPONS } from '../data/products';
 import { sendOrderToGoogleSheet } from '../services/googleSheetsService';
 import { qualifiesForPithaFreeDelivery } from '../utils/delivery';
 import { notifyOrder } from '../services/orderNotificationService';
+import { createOrder } from '../utils/order';
 import { trackAddToCart, trackInitiateCheckout, trackPurchase } from '../services/facebookTrackingService';
 
 export type CurrentView = 
@@ -68,7 +69,7 @@ interface StoreContextType {
   applyCoupon: (code: string) => { success: boolean; message: string };
   placeOrder: (
     orderData: Omit<Order, 'id' | 'orderNumber' | 'createdAt' | 'status' | 'trackingSteps'>,
-    options?: { skipDefaultSheetSync?: boolean; customOrderNumber?: string }
+    options?: { skipDefaultSheetSync?: boolean; customOrderNumber?: string; skipNotify?: boolean }
   ) => Order;
   
   // Calculations
@@ -483,23 +484,9 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   // Place Order
   const placeOrder = (
     orderData: Omit<Order, 'id' | 'orderNumber' | 'createdAt' | 'status' | 'trackingSteps'>,
-    options?: { skipDefaultSheetSync?: boolean; customOrderNumber?: string }
+    options?: { skipDefaultSheetSync?: boolean; customOrderNumber?: string; skipNotify?: boolean }
   ): Order => {
-    const randomSuffix = Math.floor(10000 + Math.random() * 90000);
-    const newOrder: Order = {
-      ...orderData,
-      id: `ord-${Date.now()}`,
-      orderNumber: options?.customOrderNumber || `AGH-${randomSuffix}`,
-      createdAt: new Date().toISOString(),
-      status: 'Confirmed',
-      trackingSteps: [
-        { title: 'Order Placed & Verified', description: 'We received your order and sent SMS confirmation.', completed: true, date: 'Just Now' },
-        { title: 'Kitchen Handcrafting & Packing', description: 'Freshly prepared and packed in food-grade packaging.', completed: false },
-        { title: 'Quality Inspection', description: 'Passed 100% adulteration and hygiene check.', completed: false },
-        { title: 'Handed to Courier Partner', description: 'Dispatched for fast doorstep delivery.', completed: false },
-        { title: 'Delivered', description: 'Enjoy the authentic homemade taste!', completed: false }
-      ]
-    };
+    const newOrder = createOrder(orderData, options?.customOrderNumber);
 
     setRecentOrders(prev => [newOrder, ...prev]);
     setActiveOrder(newOrder);
@@ -522,7 +509,8 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     }
 
     // Customer SMS (GP SIM via Textbee) + admin Telegram alert, sent server-side by /api/notify-order
-    notifyOrder(newOrder);
+    // (skipped when the caller already sent it before confirming the order)
+    if (!options?.skipNotify) notifyOrder(newOrder);
 
     navigateTo('order-success');
     showToast('Order Placed Successfully!', `Order #${newOrder.orderNumber} is now confirmed.`);
