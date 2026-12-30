@@ -32,6 +32,10 @@
     font-family: 'Hind Siliguri', 'Tiro Bangla', sans-serif;
   }
 
+  /* Rounded heavy Bangla face for offer banners (has a real 800 weight, unlike Tiro Bangla) */
+  .font-offer-bangla {
+    font-family: "Baloo Da 2", "Hind Siliguri", sans-serif;
+  }
   .font-serif-bangla {
     font-family: 'Tiro Bangla', 'Hind Siliguri', serif;
   }

@@ -7,7 +7,6 @@ import {
   ShieldCheck, 
   Star, 
   Sparkles, 
-  Flame, 
   ArrowUpRight, 
   Lock,
   ShoppingBag,
@@ -199,33 +198,6 @@ export const UtsabComboLandingPage: React.FC = () => {
     return () => io.disconnect();
   }, []);
 
-
-  // 24-Hour Rolling Countdown Timer (Nokshi Pitha style)
-  const calculateTimeLeft = () => {
-    const now = new Date();
-    const midnight = new Date();
-    midnight.setHours(23, 59, 59, 999);
-    
-    const diff = midnight.getTime() - now.getTime();
-    if (diff <= 0) {
-      return { hours: 23, minutes: 59, seconds: 59 };
-    }
-    
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / (1000 * 60)) % 60);
-    const seconds = Math.floor((diff / 1000) % 60);
-
-    return { hours, minutes, seconds };
-  };
-
-  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft());
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
 
   // Meta Pixel Tracking on mount
   // PageView is already sent by the base pixel in index.html (and on SPA navigation); sending it here double-counted it.
@@ -468,14 +440,16 @@ export const UtsabComboLandingPage: React.FC = () => {
           {/* Highlighted Offer Banner */}
           <div className="relative max-w-3xl mx-auto rounded-3xl p-[3px] bg-gradient-to-r from-[#E59E27] via-[#FFE066] to-[#E59E27] shadow-xl">
             <div className="rounded-[22px] bg-gradient-to-br from-[#1B5E20] via-[#2E7D32] to-[#1B5E20] px-4 py-5 sm:px-8 sm:py-7 text-center space-y-3 sm:space-y-4">
-              <p className="font-serif-bangla font-black leading-snug text-2xl sm:text-4xl md:text-5xl text-white drop-shadow-md">
-                🎉 এক প্যাকে <span className="text-[#FFE066]">৪ রকমের</span> পিঠার আনন্দ
+              <p className="font-offer-bangla font-extrabold text-balance leading-tight text-[28px] sm:text-4xl md:text-5xl text-white drop-shadow-md">
+                🎉 এক প্যাকে <span className="text-[#FFE066] whitespace-nowrap">৩ পিঠা + নাড়ুর</span> আনন্দ
               </p>
-              <p className="font-serif-bangla font-bold text-sm min-[380px]:text-base sm:text-xl text-[#FFF3CC] leading-snug -mt-1">
-                ♨️ অর্ডারের পর তাজা বানিয়ে পাঠানো হয়
-              </p>
-              <p className="inline-block max-w-full bg-[#D32F2F] text-white font-serif-bangla font-black text-base leading-snug min-[380px]:text-lg sm:text-2xl md:text-3xl px-4 py-2 sm:px-7 sm:py-2.5 rounded-full shadow-lg ring-2 ring-white/70 animate-pulse">
-                🚚 ১ কেজি নিলেই ডেলিভারি <span className="text-[#FFE066]">ফ্রি</span>
+              <div>
+                <p className="inline-block max-w-full bg-[#FFE066] text-[#1B5E20] font-offer-bangla font-extrabold text-lg leading-snug min-[380px]:text-xl sm:text-2xl md:text-3xl px-4 py-1.5 sm:px-7 sm:py-2 rounded-xl shadow-lg">
+                  📦 ৪ আইটেম, মোট ৬০+ পিস
+                </p>
+              </div>
+              <p className="inline-block max-w-full bg-[#D32F2F] text-white font-offer-bangla font-extrabold text-[15px] leading-snug min-[375px]:text-base min-[400px]:text-lg sm:text-2xl md:text-3xl px-3 min-[375px]:px-4 py-2 sm:px-7 sm:py-2.5 rounded-full shadow-lg ring-2 ring-white/70">
+                🚚 ১ কেজি ১,০৯৯ টাকা, ডেলিভারি <span className="text-[#FFE066]">ফ্রি</span>
               </p>
             </div>
           </div>
@@ -491,53 +465,16 @@ export const UtsabComboLandingPage: React.FC = () => {
               className="w-full h-auto object-cover rounded-3xl group-hover:scale-102 transition-transform duration-500"
             />
             <div className="absolute bottom-3 right-3 bg-black/70 text-white text-xs sm:text-sm font-black px-3 py-1 rounded-xl backdrop-blur-xs font-serif-bangla shadow-md">
-              ৪টি পিঠার ১ কেজি সমাহার
+              ৩ পিঠা + নাড়ু, মোট ১ কেজি
             </div>
           </div>
 
-          {/* 24-HOUR COUNTDOWN TIMER SECTION */}
+          {/* NO-ADVANCE-PAYMENT REASSURANCE + ORDER BUTTON */}
           <div className="max-w-2xl mx-auto bg-gradient-to-br from-red-600 via-rose-600 to-red-700 rounded-3xl border-2 border-red-400/40 p-5 sm:p-6 shadow-xl shadow-red-600/25 space-y-4 text-center">
-            <div className="flex items-center justify-center gap-2 text-xl sm:text-2xl font-black font-serif-bangla text-white drop-shadow-sm">
-              <Flame className="w-6 h-6 sm:w-7 sm:h-7 text-yellow-300 animate-bounce shrink-0" />
-              <span>🔥 বিঃদ্রঃ উৎসব অফারটি সীমিত সময়ের জন্য 🔥</span>
-            </div>
-
-            {/* Countdown Boxes */}
-            <div className="flex items-center justify-center gap-2.5 sm:gap-4 font-mono">
-              {/* Hours Box */}
-              <div className="flex flex-col items-center justify-center bg-white text-red-600 px-3.5 py-2.5 sm:px-6 sm:py-3.5 rounded-2xl shadow-lg min-w-[72px] sm:min-w-[95px]">
-                <span className="text-2xl sm:text-4xl font-black tracking-tight leading-none text-red-600">
-                  {String(timeLeft.hours).padStart(2, '0')}
-                </span>
-                <span className="text-[11px] sm:text-xs font-sans font-bold tracking-wider uppercase text-gray-700 mt-1">
-                  Hours
-                </span>
-              </div>
-
-              <span className="text-xl sm:text-3xl font-black text-white -mt-3">:</span>
-
-              {/* Minutes Box */}
-              <div className="flex flex-col items-center justify-center bg-white text-red-600 px-3.5 py-2.5 sm:px-6 sm:py-3.5 rounded-2xl shadow-lg min-w-[72px] sm:min-w-[95px]">
-                <span className="text-2xl sm:text-4xl font-black tracking-tight leading-none text-red-600">
-                  {String(timeLeft.minutes).padStart(2, '0')}
-                </span>
-                <span className="text-[11px] sm:text-xs font-sans font-bold tracking-wider uppercase text-gray-700 mt-1">
-                  Minutes
-                </span>
-              </div>
-
-              <span className="text-xl sm:text-3xl font-black text-white -mt-3">:</span>
-
-              {/* Seconds Box */}
-              <div className="flex flex-col items-center justify-center bg-white text-red-600 px-3.5 py-2.5 sm:px-6 sm:py-3.5 rounded-2xl shadow-lg min-w-[72px] sm:min-w-[95px]">
-                <span className="text-2xl sm:text-4xl font-black tracking-tight leading-none text-red-600">
-                  {String(timeLeft.seconds).padStart(2, '0')}
-                </span>
-                <span className="text-[11px] sm:text-xs font-sans font-bold tracking-wider uppercase text-gray-700 mt-1">
-                  Seconds
-                </span>
-              </div>
-            </div>
+            <p className="font-offer-bangla font-extrabold text-balance leading-tight text-2xl sm:text-3xl text-white drop-shadow-sm">
+              💵 <span className="text-[#FFE066] whitespace-nowrap">১ টাকাও অগ্রিম নয়,</span>{' '}
+              <span className="inline-block whitespace-nowrap">হাতে পেয়ে টাকা দিন</span>
+            </p>
 
             {/* Order Now Button (#19910f) */}
             <div className="pt-2">
@@ -574,9 +511,12 @@ export const UtsabComboLandingPage: React.FC = () => {
                   <h4 className="font-serif-bangla font-black text-sm sm:text-base text-[#3A2A1E] leading-snug">
                     নকশি পিঠা
                   </h4>
-                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
-                    ২৫০ গ্রাম
-                  </span>
+                  <div className="flex items-center justify-center gap-2 mt-1.5">
+                    <span className="font-offer-bangla font-extrabold text-base sm:text-xl leading-tight text-[#1B5E20] bg-[#FFE066] px-2.5 py-1 rounded-lg shadow-xs whitespace-nowrap">
+                      ৪–৫ পিস
+                    </span>
+                    <span className="text-xs sm:text-sm font-bold text-[#D85A30] whitespace-nowrap">২৫০ গ্রাম</span>
+                  </div>
                 </div>
               </div>
 
@@ -589,9 +529,12 @@ export const UtsabComboLandingPage: React.FC = () => {
                   <h4 className="font-serif-bangla font-black text-sm sm:text-base text-[#3A2A1E] leading-snug">
                     ঝিনুক পিঠা
                   </h4>
-                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
-                    ২৫০ গ্রাম
-                  </span>
+                  <div className="flex items-center justify-center gap-2 mt-1.5">
+                    <span className="font-offer-bangla font-extrabold text-base sm:text-xl leading-tight text-[#1B5E20] bg-[#FFE066] px-2.5 py-1 rounded-lg shadow-xs whitespace-nowrap">
+                      ৩০+ পিস
+                    </span>
+                    <span className="text-xs sm:text-sm font-bold text-[#D85A30] whitespace-nowrap">২৫০ গ্রাম</span>
+                  </div>
                 </div>
               </div>
 
@@ -604,9 +547,12 @@ export const UtsabComboLandingPage: React.FC = () => {
                   <h4 className="font-serif-bangla font-black text-sm sm:text-base text-[#3A2A1E] leading-snug">
                     নারিকেল পুলি
                   </h4>
-                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
-                    ২৫০ গ্রাম
-                  </span>
+                  <div className="flex items-center justify-center gap-2 mt-1.5">
+                    <span className="font-offer-bangla font-extrabold text-base sm:text-xl leading-tight text-[#1B5E20] bg-[#FFE066] px-2.5 py-1 rounded-lg shadow-xs whitespace-nowrap">
+                      ১০ পিস
+                    </span>
+                    <span className="text-xs sm:text-sm font-bold text-[#D85A30] whitespace-nowrap">২৫০ গ্রাম</span>
+                  </div>
                 </div>
               </div>
 
@@ -619,9 +565,12 @@ export const UtsabComboLandingPage: React.FC = () => {
                   <h4 className="font-serif-bangla font-black text-sm sm:text-base text-[#3A2A1E] leading-snug">
                     নারিকেল নাড়ু
                   </h4>
-                  <span className="text-[11px] sm:text-xs font-bold text-[#D85A30] bg-[#FAF6EE] px-2.5 py-0.5 rounded-md inline-block mt-0.5 border border-[#D85A30]/15">
-                    ২৫০ গ্রাম
-                  </span>
+                  <div className="flex items-center justify-center gap-2 mt-1.5">
+                    <span className="font-offer-bangla font-extrabold text-base sm:text-xl leading-tight text-[#1B5E20] bg-[#FFE066] px-2.5 py-1 rounded-lg shadow-xs whitespace-nowrap">
+                      ১৮ পিস
+                    </span>
+                    <span className="text-xs sm:text-sm font-bold text-[#D85A30] whitespace-nowrap">২৫০ গ্রাম</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -632,6 +581,7 @@ export const UtsabComboLandingPage: React.FC = () => {
         {/* GOOD-TO-KNOW INFO: one clean card, one row per fact (reads well on mobile) */}
         <div className="max-w-2xl mx-auto bg-white rounded-2xl border border-[#2E7D32]/25 shadow-xs divide-y divide-[#2E7D32]/10 text-left">
           {[
+            { title: 'তাজা', text: 'অর্ডারের পর বানিয়ে পাঠানো হয়' },
             { title: 'ডেলিভারি', text: 'ঢাকা ১–২ দিন, বাইরে ২–৪ দিন' },
             { title: 'সংরক্ষণ', text: 'এয়ারটাইট বক্সে ২০–২৫ দিন', note: 'নারিকেল পুলি ৭ দিন' },
             { title: 'রিপ্লেস', text: 'নষ্ট অবস্থায় পেলে রিপ্লেস' },
@@ -974,7 +924,7 @@ export const UtsabComboLandingPage: React.FC = () => {
                   inputMode="tel"
                   value={formData.phone}
                   onChange={(e) => { triggerFormStart(); setFormData({ ...formData, phone: e.target.value }); }}
-                  placeholder="১১ ডিজিটের সচল মোবাইল নাম্বার (যেমন: 01712345678)"
+                  placeholder="01XXXXXXXXX"
                   className={`w-full px-4 py-3 rounded-xl border text-sm font-mono outline-none transition-all ${
                     errors.phone
                       ? 'border-red-500 bg-red-50/30 ring-1 ring-red-500'
