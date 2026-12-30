@@ -8,6 +8,7 @@ import narikelPuliImage1 from '../assets/images/narikel_puli_pitha_1.webp';
 import narikelPuliImage2 from '../assets/images/narikel_puli_pitha_2.webp';
 import charPithaComboImage from '../assets/images/char_pitha_combo.webp';
 import tinPithaComboImage from '../assets/images/tin_pitha_combo.webp';
+import puliNaruComboImage from '../assets/images/puli_naru_combo.webp';
 import syringePithaImage from '../assets/images/syringe_pitha.webp';
 import jhinukPithaImage1 from '../assets/images/jn0.webp';
 import jhinukPithaImage2 from '../assets/images/jn1.webp';
@@ -338,6 +339,90 @@ export const INITIAL_PRODUCTS: Product[] = [
     badge: 'নতুন',
     origin: 'অঘ্রাণ হেরিটেজ কিচেন',
     shelfLife: 'এয়ারটাইট বক্সে সংরক্ষণ করুন',
+    storageAdvice: 'শুকনো স্থানে বাতাস ঢুকবে না এমন এয়ারটাইট বক্সে রাখুন।'
+  },
+
+  {
+    id: 'puli-naru-combo-1kg',
+    slug: 'puli-naru-combo-1kg',
+    nameBangla: 'নারিকেল পুলি ও নাড়ু কম্বো (১ কেজি)',
+    nameEnglish: 'Narikel Puli & Naru Combo (1 kg)',
+    category: 'pitha',
+    categoryBangla: 'ঐতিহ্যবাহী পিঠা',
+    categoryEnglish: 'Traditional Pitha',
+    price: 1299,
+    originalPrice: 1499,
+    discountPercentage: 13,
+    weight: '1 kg',
+    variants: [
+      { id: 'puli-naru-combo-1kg-v1', name: '1 kg', weight: '1 kg', price: 1299, originalPrice: 1499, inStock: true }
+    ],
+    descriptionBangla: 'নারিকেল পুলি ৫০০ গ্রাম + নারিকেল নাড়ু ৫০০ গ্রাম নিয়ে মোট ১ কেজির কম্বো। সাথে থাকছে ফ্রি ডেলিভারি!',
+    descriptionEnglish: 'Narikel Puli 500g and Narikel Naru 500g in one 1 kg combo. Free Delivery across Bangladesh.',
+    shortDescription: 'নারিকেল পুলি ৫০০ গ্রাম + নারিকেল নাড়ু ৫০০ গ্রাম (মোট ১ কেজি)।',
+    ingredients: [
+      'নারিকেল পুলি (৫০০ গ্রাম)',
+      'নারিকেল নাড়ু (৫০০ গ্রাম)'
+    ],
+    features: [
+      'এক প্যাকে পুলি আর নাড়ু দুটোই',
+      'কোনো প্রকার কেমিক্যাল বা কৃত্রিম রঙ নেই',
+      'সম্পূর্ণ ফ্রি হোম ডেলিভারি'
+    ],
+    stockStatus: 'In Stock',
+    stockCount: 50,
+    // No reviews yet, so the rating is hidden until there are real ones
+    rating: 0,
+    reviewCount: 0,
+    images: [
+      puliNaruComboImage
+    ],
+    isFeatured: true,
+    freeDelivery: true,
+    origin: 'অঘ্রাণ হেরিটেজ কিচেন',
+    shelfLife: 'নারিকেল পুলি ৭ দিন, নাড়ু এয়ারটাইট বক্সে ২০–২৫ দিন',
+    storageAdvice: 'শুকনো স্থানে বাতাস ঢুকবে না এমন এয়ারটাইট বক্সে রাখুন।'
+  },
+
+  {
+    id: 'puli-naru-combo-500g',
+    slug: 'puli-naru-combo-500g',
+    nameBangla: 'নারিকেল পুলি ও নাড়ু কম্বো (৫০০ গ্রাম)',
+    nameEnglish: 'Narikel Puli & Naru Combo (500 g)',
+    category: 'pitha',
+    categoryBangla: 'ঐতিহ্যবাহী পিঠা',
+    categoryEnglish: 'Traditional Pitha',
+    price: 599,
+    originalPrice: 799,
+    discountPercentage: 25,
+    weight: '500 g',
+    variants: [
+      { id: 'puli-naru-combo-500g-v1', name: '500 g', weight: '500 g', price: 599, originalPrice: 799, inStock: true }
+    ],
+    descriptionBangla: 'নারিকেল পুলি ২৫০ গ্রাম + নারিকেল নাড়ু ২৫০ গ্রাম নিয়ে মোট ৫০০ গ্রামের কম্বো।',
+    descriptionEnglish: 'Narikel Puli 250g and Narikel Naru 250g in one 500 g combo.',
+    shortDescription: 'নারিকেল পুলি ২৫০ গ্রাম + নারিকেল নাড়ু ২৫০ গ্রাম (মোট ৫০০ গ্রাম)।',
+    ingredients: [
+      'নারিকেল পুলি (২৫০ গ্রাম)',
+      'নারিকেল নাড়ু (২৫০ গ্রাম)'
+    ],
+    features: [
+      'এক প্যাকে পুলি আর নাড়ু দুটোই',
+      'কোনো প্রকার কেমিক্যাল বা কৃত্রিম রঙ নেই',
+      'অল্প পরিমাণে দুটোই চেখে দেখার সুযোগ'
+    ],
+    stockStatus: 'In Stock',
+    stockCount: 50,
+    // No reviews yet, so the rating is hidden until there are real ones
+    rating: 0,
+    reviewCount: 0,
+    images: [
+      puliNaruComboImage
+    ],
+    isFeatured: true,
+    // Not free delivery: the normal delivery charge applies to this pack
+    origin: 'অঘ্রাণ হেরিটেজ কিচেন',
+    shelfLife: 'নারিকেল পুলি ৭ দিন, নাড়ু এয়ারটাইট বক্সে ২০–২৫ দিন',
     storageAdvice: 'শুকনো স্থানে বাতাস ঢুকবে না এমন এয়ারটাইট বক্সে রাখুন।'
   },
 

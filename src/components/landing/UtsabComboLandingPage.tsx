@@ -32,8 +32,6 @@ import narikelNaruImg from '../../assets/images/utsab-opt/item_naru.webp';
 import utsab1kgPreviewImg from '../../assets/images/utsab-opt/pkg_utsab1kg.webp';
 import charPithaComboImg from '../../assets/images/utsab-opt/pkg_charpitha.webp';
 import tinPithaComboImg from '../../assets/images/utsab-opt/pkg_tinpitha.webp';
-import puliNaru1kgPreviewImg from '../../assets/images/utsab-opt/pkg_pulinaru1kg.webp';
-import puliNaru500gPreviewImg from '../../assets/images/utsab-opt/pkg_pulinaru500g.webp';
 
 // Brand logo
 import aghranLogoImg from '../../assets/images/aghran_logo.svg';
@@ -122,36 +120,6 @@ export const UtsabComboLandingPage: React.FC = () => {
       badge: '🚚 ফ্রি হোম ডেলিভারি',
       freeDelivery: true,
       choices: ['পুলি পিঠা', 'নারিকেল নাড়ু']
-    },
-    {
-      id: 'opt-puli-naru-1kg',
-      productId: 'pitha-4',
-      name: 'নারিকেল পুলি ও নাড়ু কম্বো (১ কেজি)',
-      nameEnglish: 'Narikel Puli & Naru Combo (1 kg)',
-      description: 'নারিকেল পুলি ৫০০ গ্রাম + নারিকেল নাড়ু ৫০০ গ্রাম (মোট ১ কেজি)',
-      weight: '1 kg',
-      weightKg: 1,
-      price: 1299,
-      originalPrice: 1499,
-      savings: 200,
-      image: puliNaru1kgPreviewImg,
-      badge: '🚚 ফ্রি হোম ডেলিভারি',
-      freeDelivery: true
-    },
-    {
-      id: 'opt-puli-naru-500g',
-      productId: 'pitha-4',
-      name: 'নারিকেল পুলি ও নাড়ু কম্বো (৫০০ গ্রাম)',
-      nameEnglish: 'Narikel Puli & Naru Combo (500 g)',
-      description: 'নারিকেল পুলি ২৫০ গ্রাম + নারিকেল নাড়ু ২৫০ গ্রাম (মোট ৫০০ গ্রাম)',
-      weight: '500g',
-      weightKg: 0.5,
-      price: 599,
-      originalPrice: 799,
-      savings: 200,
-      image: puliNaru500gPreviewImg,
-      // Delivery charge applies to this pack (80 TK Dhaka / 120 TK outside)
-      freeDelivery: false
     }
   ], []);
 
